@@ -105,6 +105,6 @@ fig.suptitle("Truncation error of the order-$q$ attribution",
              fontsize=11, y=0.995)
 fig.tight_layout(rect=[0, 0, 1, 0.97])
 out = os.path.join(ROOT, "figs", "fig_trunc_cities.png")
-fig.savefig(out, dpi=200)
+fig.savefig(out, dpi=400)
 fig.savefig(out.replace(".png", ".pdf"))
 print("wrote", out)

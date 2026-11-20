@@ -38,7 +38,7 @@ METC = {"d3": "#4c72b0", "m8": "#c44e52"}
 def save(fig, name):
     for ext in ("png", "pdf"):
         p = os.path.join(FIGS, "%s.%s" % (name, ext))
-        fig.savefig(p, bbox_inches="tight")
+        fig.savefig(p, bbox_inches="tight", dpi=400)
     plt.close(fig)
     print("wrote", name)
 

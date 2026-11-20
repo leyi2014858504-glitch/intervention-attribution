@@ -69,5 +69,5 @@ fig.legend(handles=handles, loc="lower center", ncol=4, fontsize=7.0,
            frameon=False, bbox_to_anchor=(0.5, -0.005))
 fig.tight_layout(rect=(0, 0.04, 1, 1))
 for ext in ("png", "pdf"):
-    fig.savefig(os.path.join(FIG, "fig_alloc." + ext), dpi=300, bbox_inches="tight")
+    fig.savefig(os.path.join(FIG, "fig_alloc." + ext), dpi=400, bbox_inches="tight")
 print("wrote figs/fig_alloc.png/.pdf")
