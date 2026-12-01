@@ -1,8 +1,8 @@
 # intervention-attribution
 
 Code and data companion for the manuscript **"Exact response tables reveal
-high-order interactions in time-resolved ozone control"** (submitted to
-*Advances in Atmospheric Sciences*).
+high-order interactions in time-resolved ozone control"** (target journal:
+*Environmental Modelling & Software*).
 
 Sector-level ozone control is posed as a **finite cooperative game**. Players
 are (precursor sector x 3-h time-window) binary emission switches, the value
@@ -124,7 +124,7 @@ runs).
 - Chemistry: WSL2 Ubuntu, gfortran + KPP 3.5.0; builds live in `/root/kpp7*`
   (created by `build_kpp7.sh`), campaign workers are sharded copies.
 - Analysis: Python 3 with `numpy`, `scipy`, `matplotlib`; no other dependencies.
-- Manuscript: MiKTeX (pdflatex + bibtex) for the AAS template.
+- Manuscript: MiKTeX (pdflatex + bibtex).
 - Integration: 3 simulated days, 300-s outer step, first 48 h spin-up; MDA8 from
   hourly means with 8-h right-endpoint windows.
 
