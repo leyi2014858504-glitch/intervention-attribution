@@ -62,17 +62,19 @@ def trunc_curve(m, n):
 
 
 def read_n16(label, col):
-    v = np.zeros(65536)
+    v = np.full(65536, np.nan)
     for K in range(1, 13):
-        p = os.path.join(W, "n16_v_%s_m8_%d.csv" % (label, K))
+        p = os.path.join(W, "n16_vh_%s_m8_%d.csv" % (label, K))
         if not os.path.exists(p):
-            continue
+            raise SystemExit("missing shard: %s" % p)
         with open(p) as fh:
             for row in csv.DictReader(fh):
                 mm = int(row["name"][1:])
                 val = row.get(col, "")
                 if val not in ("", "NaN"):
                     v[mm] = float(val)
+    if np.isnan(v).any():
+        raise SystemExit("%s %s: %d rows missing" % (label, col, int(np.isnan(v).sum())))
     return v
 
 
