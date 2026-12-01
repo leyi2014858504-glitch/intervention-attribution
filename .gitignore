@@ -4,6 +4,10 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 
+# credentials / private keys — never commit
+*.pem
+_daqi.pem
+
 # ------------------------------------------------- KPP / Fortran build output
 *.mod
 *.o
