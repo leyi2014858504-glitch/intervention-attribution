@@ -68,8 +68,20 @@ while read -r b; do
     vals=""
     for h in $(seq 40 71); do vals="$vals,NaN"; done
   fi
-  echo "$nm$vals,${nf:-NA},$rc,${nrow:-0}" >> $O
-  echo "$nm" >> $DONE
+  # strict status gate: mark DONE only if rc=0, NFAIL=0, a full 864-step
+  # trajectory and finite hourly means.  Failed solves are logged and left out
+  # of the table and the DONE ledger so a re-run retries them.
+  ok=1
+  [ "$rc" = "0" ] || ok=0
+  [ "${nf:-NA}" = "0" ] || ok=0
+  [ "${nrow:-0}" = "864" ] || ok=0
+  case "$vals" in ""|*NaN*) ok=0 ;; esac
+  if [ "$ok" = "1" ]; then
+    echo "$nm$vals,${nf},$rc,${nrow}" >> $O
+    echo "$nm" >> $DONE
+  else
+    echo "$nm rc=$rc nfail=${nf:-NA} nrow=${nrow:-0} vals=${vals:-EMPTY} $(date)" >> $W/hm_fail_${TAG}_$K.log
+  fi
   n=$((n+1))
   [ $((n % 512)) -eq 0 ] && echo "$K: +$n $(date +%H:%M:%S)" >> $P
 done < /root/hm_chunk_${TAG}_$K.txt

@@ -1,8 +1,9 @@
 ! ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 !  LEGACY DRIVER - NOT THE PRODUCTION SOURCE.  Operator-splitting forcing
-!  used only for early G4 qualitative tests; superseded by the dummy-reaction
-!  drivers cb05_Main_kpp7.f90 (8 x 3h) and cb05_Main_kpp6.f90 (4 x 6h),
-!  which carry PAR 55 / TOL 25 / XYL 20, no primary PNA and C_H2O = 5e17.
+!  used only for early G4 qualitative tests, updated to the production
+!  chemistry (PAR 55 / TOL 25 / XYL 20, no primary PNA, CO on the traffic
+!  profile, C_H2O = 5e17); superseded by the dummy-reaction drivers
+!  cb05_Main_kpp7.f90 (8 x 3h) and cb05_Main_kpp6.f90 (4 x 6h).
 !
 !  cb05s_Main.f90 - SCENARIO driver for the CB05 standalone box (G4).
 !
@@ -182,11 +183,11 @@ kron: DO WHILE (T < TEND)
         E = 0.0d0
         E(ind_no)   = 0.75d0*ENOX*PPB2N/3600.0d0
         E(ind_no2)  = 0.25d0*ENOX*PPB2N/3600.0d0
-        E(ind_co)   = EMIS_CO*PPB2N/3600.0d0
-        E(ind_par)  = 0.50d0*EVOCE*PPB2N/3600.0d0
+        E(ind_co)   = EMIS_CO*tmpd*PPB2N/3600.0d0
+        E(ind_par)  = 0.55d0*EVOCE*PPB2N/3600.0d0
         E(ind_tol)  = 0.25d0*EVOCE*PPB2N/3600.0d0
         E(ind_xyl)  = 0.20d0*EVOCE*PPB2N/3600.0d0
-        E(ind_pna)  = 0.05d0*EVOCE*PPB2N/3600.0d0
+        E(ind_pna)  = 0.00d0*EVOCE*PPB2N/3600.0d0
 !        biogenic isoprene: light & temperature driven
         E(ind_isop) = EISOE*PPB2N/3600.0d0*(SDAY**1.5d0)
 

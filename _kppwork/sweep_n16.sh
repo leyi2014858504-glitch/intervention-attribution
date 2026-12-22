@@ -85,8 +85,20 @@ END{
   if(best>=0)printf "%.6f",best; else printf "NaN"
 }' traj.dat 2>/dev/null)
 EOF2
-  echo "$nm,${v:-NaN},${v8:-NaN},${nf:-NA},$rc,${nrow:-0}" >> $O
-  echo "$nm" >> $DONE
+  # strict status gate: a coalition is marked DONE only if the solve succeeded
+  # (rc=0, NFAIL=0, full 864-step trajectory, finite metrics).  Failed solves are
+  # logged and kept out of both the table and the DONE ledger so a re-run retries them.
+  ok=1
+  [ "$rc" = "0" ] || ok=0
+  [ "${nf:-NA}" = "0" ] || ok=0
+  [ "${nrow:-0}" = "864" ] || ok=0
+  case "${v:-NaN}${v8:-NaN}" in *NaN*) ok=0 ;; esac
+  if [ "$ok" = "1" ]; then
+    echo "$nm,${v},${v8},${nf},$rc,${nrow}" >> $O
+    echo "$nm" >> $DONE
+  else
+    echo "$nm rc=$rc nfail=${nf:-NA} nrow=${nrow:-0} v=${v:-NaN} v8=${v8:-NaN} $(date)" >> $W/n16_fail_${TAG}_$K.log
+  fi
   n=$((n+1))
   [ $((n % 512)) -eq 0 ] && echo "$K: +$n $(date +%H:%M:%S)" >> $P
 done < /root/n16_chunk_${TAG}_$K.txt
