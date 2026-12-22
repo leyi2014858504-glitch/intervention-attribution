@@ -30,7 +30,7 @@ FLIP_FLOOR = 0.01
 
 def load_frac(label):
     d = {}
-    for f in sorted(glob.glob(os.path.join(HERE, "hddm_v_%s_*.csv" % label))):
+    for f in sorted(glob.glob(os.path.join(HERE, "hddm_h_v_%s_*.csv" % label))):
         for row in csv.DictReader(open(f)):
             if row["v_ppb"] in ("", "NaN") or row["v_mda8"] in ("", "NaN"):
                 continue
@@ -41,7 +41,7 @@ def load_frac(label):
 def load_truth(label):
     raw = {}
     for K in range(1, 13):
-        p = os.path.join(HERE, "n16_v_%s_m8_%d.csv" % (label, K))
+        p = os.path.join(HERE, "n16_vh_%s_m8_%d.csv" % (label, K))
         if not os.path.exists(p):
             continue
         for row in csv.DictReader(open(p)):

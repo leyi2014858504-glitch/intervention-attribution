@@ -5,13 +5,14 @@ W(k) = sum_{|A|=k} |m(A)| / |A|   (Shapley-weighted spectral mass, k=1 normalise
 R_q  = fraction of the absolute-mass total captured by orders <= q.
 
 Zero chemistry runs: released oracle tables only.
-  n=16  _kppwork/n16_v_<scen>_m8.csv    (v_ppb = d3_mean, v_mda8)
-  n=12  _kppwork/co_v.csv (d3_mean), _kppwork/co_v_m8_*.csv (MDA8)
-  n=8   _kppwork/scen_v.csv (d3_mean), sub-lattice of the n=16 MDA8 table
+  n=16  _kppwork/n16_vh_<scen>_m8.csv   (v_ppb = d3_mean, v_mda8)
+  n=12  _kppwork/co_vh_m8_*.csv         (both metrics)
+  n=8   sub-lattice of the n=16 table (paired 3-h windows = one 6-h window)
 Also prints the exact W(k)/W(1) at k=3,4,5 and their sum-share (the
 "0.4-0.6 of k=1" phrase check).  Writes results_cum_share.txt.
 """
 import csv
+import glob
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -70,13 +71,20 @@ def read_scen(path, col):
 
 def read_n16(scen, col):
     v = {}
-    path = os.path.join(HERE, "n16_v_%s_m8.csv" % scen)
+    path = os.path.join(HERE, "n16_vh_%s_m8.csv" % scen)
     with open(path) as fh:
         for row in csv.DictReader(fh):
             val = row.get(col, "")
             if val in ("", "NaN"):
                 continue
             v[int(row["name"][1:])] = float(val)
+    return v
+
+
+def read_co12(scen, col):
+    v = {}
+    for p in sorted(glob.glob(os.path.join(HERE, "co_vh_m8_*.csv"))):
+        v.update(read_scen(p, col).get(scen, {}))
     return v
 
 
@@ -101,26 +109,15 @@ def main():
     add("Cumulative spectral-mass share  R_q = sum_{k<=q} W(k) / sum_k W(k)")
     add("W(k) = sum_{|A|=k} |m(A)|/|A|  (Shapley-weighted spectral mass, k=1 normalised)")
     add("Zero chemistry runs: released oracle tables only.")
-    for metric, col, src in (("MDA8", "v_mda8", "m8"), ("d3_mean", "v_ppb", "d3")):
+    for metric, col in (("MDA8", "v_mda8"), ("d3_mean", "v_ppb")):
         add("")
         add("=" * 78)
         add("metric = %s" % metric)
         add("=" * 78)
         for scen in SCEN:
             v16 = read_n16(scen, col)
-            if src == "m8":
-                v12 = {}
-                for K in range(1, 7):
-                    p = os.path.join(HERE, "co_v_m8_%d.csv" % K)
-                    if os.path.exists(p):
-                        v12.update(read_scen(p, col).get(scen, {}))
-                v8 = {m: v16[embed8(m)] for m in range(NP[8])}
-            else:
-                v12 = read_scen(os.path.join(HERE, "co_v.csv"), col).get(scen, {})
-                v8 = read_scen(os.path.join(HERE, "scen_v.csv"), col).get(scen, {})
-                dmax = max(abs(v16[embed8(m)] - v8[m]) for m in range(NP[8]))
-                add("  [%s] n=8 sub-lattice crosscheck vs scen_v.csv: max|d| = %.2e"
-                    % (scen, dmax))
+            v12 = read_co12(scen, col)
+            v8 = {m: v16[embed8(m)] for m in range(NP[8])}
             add("")
             add("scenario %s" % scen)
             for n in (8, 12, 16):

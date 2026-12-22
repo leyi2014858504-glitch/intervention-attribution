@@ -12,8 +12,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-D = os.environ.get("ATMOS_DIR", "/mnt/d/atmos")
-FIG = os.path.join(D, "figs")
+D = os.environ.get("ATMOS_DIR", "D:/atmos")
+FIG = os.path.join(D, "ems_submission")
 GAMES = ("r_sat", "r_lim1", "dallas_2016w", "deerpark_2017s")
 TITLE = {"r_sat": "r_sat", "r_lim1": "r_lim1",
          "dallas_2016w": "Dallas", "deerpark_2017s": "Deer Park"}
@@ -29,7 +29,7 @@ with open(os.path.join(D, "results_three_kernels_players.csv"), newline="") as f
              float(r["shapley_ppb"]), float(r["owen_time_ppb"]),
              float(r["owen_species_ppb"])))
 
-fig, axes = plt.subplots(2, 2, figsize=(7.2, 5.4))
+fig, axes = plt.subplots(2, 2, figsize=(6.6, 5.0))
 for ax, g in zip(axes.ravel(), GAMES):
     data = sorted(rows[g])
     x = np.arange(16)
@@ -69,5 +69,5 @@ fig.legend(handles=handles, loc="lower center", ncol=4, fontsize=7.0,
            frameon=False, bbox_to_anchor=(0.5, -0.005))
 fig.tight_layout(rect=(0, 0.04, 1, 1))
 for ext in ("png", "pdf"):
-    fig.savefig(os.path.join(FIG, "fig_alloc." + ext), dpi=300, bbox_inches="tight")
+    fig.savefig(os.path.join(FIG, "fig_alloc." + ext), dpi=400, bbox_inches="tight")
 print("wrote figs/fig_alloc.png/.pdf")

@@ -103,7 +103,7 @@ ax.set_title("Spectral mass by order: synthetic vs anchored slices",
              fontsize=10.5)
 fig.tight_layout()
 out = os.path.join(ROOT, "figs", "fig3b_cities.png")
-fig.savefig(out, dpi=200)
+fig.savefig(out, dpi=400)
 fig.savefig(out.replace(".png", ".pdf"))
 print("wrote", out)
 for lab in curves:

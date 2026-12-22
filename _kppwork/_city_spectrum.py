@@ -43,9 +43,10 @@ def mass_by_order(m, n):
 
 
 def read_n16(label, col):
+    """Exact 2**16 table of the city slice (hourly campaign, 8 x 3 h windows)."""
     v = np.zeros(65536)
     for K in range(1, 13):
-        p = os.path.join(W, "n16_v_%s_m8_%d.csv" % (label, K))
+        p = os.path.join(W, "n16_vh_%s_m8_%d.csv" % (label, K))
         if not os.path.exists(p):
             continue
         with open(p) as fh:

@@ -1,4 +1,10 @@
 ! ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+!  LEGACY DRIVER - NOT THE PRODUCTION SOURCE.  The 4 x 6h dummy-reaction
+!  driver, kept for history and updated to the production chemistry: PAR 55 /
+!  TOL 25 / XYL 20, no primary PNA, CO on the traffic profile, C_H2O = 5e17.
+!  Production drivers: cb05_Main_kpp7.f90 (8 x 3h), cb05_Main_kpp6.f90 (4 x 6h)
+!  and cb05_Main_kppa.f90 (anchor knobs).
+!
 !  cb05d_Main.f90 - SCENARIO driver, DUMMY-REACTION forcing (replaces the
 !  operator-splitting driver cb05s_Main.f90).
 !
@@ -80,7 +86,7 @@ PROGRAM cb05_Driver
       WKEND  = .FALSE.
       DUMMYF = .TRUE.
       CONSTJ = .FALSE.
-      C_H2O  = 5.0d+18
+      C_H2O  = 5.0d+17
       KDIL_DAY   = 1500.0d0
       KDIL_NIGHT = 24.0d0*3600.0d0
       BG_O3  = 30.0d0
@@ -212,11 +218,11 @@ kron: DO WHILE (T < TEND)
 
            E_NO   = 0.75d0*ENOX*PPB2N/3600.0d0
            E_NO2  = 0.25d0*ENOX*PPB2N/3600.0d0
-           E_CO   = EMIS_CO*COW(IW)*PPB2N/3600.0d0
-           E_PAR  = 0.50d0*EVOCE*PPB2N/3600.0d0
+           E_CO   = EMIS_CO*COW(IW)*tmpd*PPB2N/3600.0d0
+           E_PAR  = 0.55d0*EVOCE*PPB2N/3600.0d0
            E_TOL  = 0.25d0*EVOCE*PPB2N/3600.0d0
            E_XYL  = 0.20d0*EVOCE*PPB2N/3600.0d0
-           E_PNA  = 0.05d0*EVOCE*PPB2N/3600.0d0
+           E_PNA  = 0.00d0*EVOCE*PPB2N/3600.0d0
            E_ISOP = EISOE*PPB2N/3600.0d0*(SDAY**1.5d0)
 
            CBG_O3   = BG_O3*PPB2N

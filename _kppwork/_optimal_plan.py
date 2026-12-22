@@ -159,5 +159,5 @@ fig.legend(handles=[Patch(facecolor="#c44e52", label="switched off"),
            bbox_to_anchor=(0.5, -0.01))
 fig.tight_layout(rect=(0, 0.05, 1, 1))
 for ext in ("png", "pdf"):
-    fig.savefig(os.path.join(FIG, "fig_optimal." + ext), dpi=300, bbox_inches="tight")
+    fig.savefig(os.path.join(FIG, "fig_optimal." + ext), dpi=400, bbox_inches="tight")
 print("wrote results_optimal_plan.txt/.csv and figs/fig_optimal.png/.pdf")

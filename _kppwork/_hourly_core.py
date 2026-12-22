@@ -30,7 +30,7 @@ def zeta(f, n):
 
 
 def load16(tag, col):
-    v = np.zeros(FULL)
+    v = np.full(FULL, np.nan)
     p = os.path.join(W, "n16_vh_%s_m8.csv" % tag)
     files = [p] if os.path.exists(p) else [
         os.path.join(W, "n16_vh_%s_m8_%d.csv" % (tag, k)) for k in range(1, 13)]

@@ -32,7 +32,8 @@ BASE_KEYS = ["TEND_S", "DT_S", "STATE_IN", "EMIS_NOX", "EMIS_VOC", "EMIS_ISO",
 # "dummy" deliberately omits COW so its namelists stay 8-player.
 EXTRA_KEYS = {"dummy": ["DUMMYF", "CONSTJ", "C_H2O"],
               "co": ["DUMMYF", "CONSTJ", "C_H2O", "COW"],
-              "anchor": ["DUMMYF", "CONSTJ", "C_H2O"],
+              "anchor": ["DUMMYF", "CONSTJ", "C_H2O", "PHOT_SCALE", "PAR_FACTOR", "TOL_FACTOR", "XYL_FACTOR", "ISOP_FACTOR",
+                         "FRAC_PAR", "FRAC_TOL", "FRAC_XYL", "BGFRAC_PAR", "BGFRAC_TOL", "BGFRAC_XYL"],
               "scale": ["DUMMYF", "CONSTJ", "C_H2O", "COW"]}
 
 DEFAULTS = dict(
@@ -45,7 +46,10 @@ DEFAULTS = dict(
     KDIL_DAY=1500.0, KDIL_NIGHT=86400.0,
     BG_O3=30.0, BG_NO2=5.0, BG_NO=1.0, BG_CO=120.0, BG_VOC=20.0, BG_ISO=0.2,
     TMIN_K=288.0, TMAX_K=301.0,
-    DUMMYF=True, CONSTJ=False, C_H2O=5.0e18,
+    DUMMYF=True, CONSTJ=False, C_H2O=5.0e17, PHOT_SCALE=1.0,
+    PAR_FACTOR=1.0, TOL_FACTOR=1.0, XYL_FACTOR=1.0, ISOP_FACTOR=1.0,
+    FRAC_PAR=0.55, FRAC_TOL=0.25, FRAC_XYL=0.20,
+    BGFRAC_PAR=0.50, BGFRAC_TOL=0.25, BGFRAC_XYL=0.25,
 )
 
 def _fmt(v):
@@ -59,11 +63,27 @@ def _fmt(v):
         return repr(v)
     return str(v)
 
+def _check_voc_split(p):
+    """The Fortran driver multiplies the fractions straight into EVOCE and BG_VOC and does
+    no normalisation, so a non-unit sum silently rescales total VOC. Validate here."""
+    for tag, keys in (("emissions", ("FRAC_PAR", "FRAC_TOL", "FRAC_XYL")),
+                      ("background", ("BGFRAC_PAR", "BGFRAC_TOL", "BGFRAC_XYL"))):
+        vals = [float(p[k]) for k in keys]
+        if any(v < 0.0 for v in vals):
+            raise ValueError("%s VOC split has a negative fraction: %s" % (tag, dict(zip(keys, vals))))
+        s = sum(vals)
+        if abs(s - 1.0) > 1e-6:
+            raise ValueError("%s VOC split sums to %.9f, not 1.0 (would rescale total VOC): %s"
+                             % (tag, s, dict(zip(keys, vals))))
+
+
 def nml_text(cfg, backend=None):
     """RUNCFG namelist text for a scenario config, with the backend's keys."""
     backend = backend or DEFAULT_BACKEND
     p = dict(DEFAULTS)
     p.update(cfg)
+    if backend == "anchor":
+        _check_voc_split(p)
     keys = BASE_KEYS + EXTRA_KEYS.get(backend, [])
     return "&RUNCFG\n" + "".join("  %s = %s,\n" % (k, _fmt(p[k])) for k in keys) + "/\n"
 

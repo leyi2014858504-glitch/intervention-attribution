@@ -1,0 +1,31 @@
+Nocturnal-sink test: comparison = published anchor
+anchor = results_fit_<label>_night2.txt (re-optimised with the pinned sink)
+
+========================================================================
+dallas_2016w   all-on MDA8 26.0221 -> 26.1917  (+0.1696 ppb)
+  window     published   proxy     delta
+  0-3         0.049     0.193    +0.144
+  3-6         0.079     0.282    +0.203
+  6-9         0.641     1.261    +0.620
+  9-12       -0.207     0.027    +0.234
+  12-15      -3.027    -2.879    +0.148
+  15-18       0.816     0.607    -0.209
+  18-21       0.312     0.391    +0.079
+  21-24       0.048     0.167    +0.119
+  NOx windows raising MDA8: 6/8 (published 6/8 Dallas, 0/8 Deer Park)
+  max |finite effect shift| = 0.620 ppb
+
+========================================================================
+deerpark_2017s   all-on MDA8 31.0353 -> 32.7807  (+1.7454 ppb)
+  window     published   proxy     delta
+  0-3        -0.443    -0.342    +0.101
+  3-6        -0.676    -0.541    +0.135
+  6-9        -2.456    -2.108    +0.348
+  9-12       -0.944    -1.176    -0.232
+  12-15      -0.953    -0.928    +0.025
+  15-18      -0.421    -0.318    +0.103
+  18-21      -0.692    -0.476    +0.216
+  21-24      -0.358    -0.264    +0.094
+  NOx windows raising MDA8: 0/8 (published 6/8 Dallas, 0/8 Deer Park)
+  max |finite effect shift| = 0.348 ppb
+

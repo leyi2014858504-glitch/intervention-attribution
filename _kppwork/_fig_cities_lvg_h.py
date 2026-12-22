@@ -101,7 +101,7 @@ fig.legend(h, lab, loc="lower center", ncol=3, fontsize=9, frameon=False,
            bbox_to_anchor=(0.5, -0.005))
 fig.tight_layout(rect=[0, 0.035, 1, 0.97])
 out = os.path.join(FIG, "fig_cities_lvg.png")
-fig.savefig(out, dpi=200, bbox_inches="tight")
+fig.savefig(out, dpi=400, bbox_inches="tight")
 fig.savefig(out.replace(".png", ".pdf"), bbox_inches="tight")
 print("wrote", out)
 

@@ -1,0 +1,69 @@
+Diurnal audit of the four baselines (production build, 5-day runs)
+profile factor (weekday): min 0.450  peak 1.750  daily mean 0.796
+unit chain: E[ppb/h] * profile * N_AIR/1e9 / 3600 -> molec cm-3 s-1
+splits: NO/NO2 0.75/0.25; VOC -> PAR/TOL/XYL 0.55/0.25/0.20 by mixing ratio
+
+A. Day-to-day drift (daily means, days 3/4/5)
+game             sp         day3      day4      day5   drift%
+r_sat            o3       15.670    15.668    15.668    -0.01
+r_sat            nox      96.983    96.990    96.990     0.01
+r_sat            no2      67.762    67.753    67.753    -0.01
+r_sat            par      57.659    57.648    57.648    -0.02
+r_sat            isop      0.260     0.260     0.260     0.03
+
+r_lim1           o3       42.187    42.184    42.184    -0.01
+r_lim1           nox      33.192    33.195    33.195     0.01
+r_lim1           no2      31.502    31.505    31.505     0.01
+r_lim1           par      81.070    81.062    81.062    -0.01
+r_lim1           isop      0.103     0.103     0.103     0.01
+
+dallas_2016w     o3       15.342    15.332    15.332    -0.07
+dallas_2016w     nox      14.729    14.738    14.738     0.06
+dallas_2016w     no2      12.314    12.318    12.319     0.03
+dallas_2016w     par      13.744    13.687    13.686    -0.42
+dallas_2016w     isop      0.045     0.045     0.045     0.07
+
+deerpark_2017s   o3       23.548    23.483    23.481    -0.29
+deerpark_2017s   nox       2.193     2.197     2.198     0.19
+deerpark_2017s   no2       2.100     2.104     2.104     0.19
+deerpark_2017s   par      30.179    29.991    29.984    -0.65
+deerpark_2017s   isop      0.031     0.031     0.031     0.16
+
+B. Nocturnal storage and a bounded five-fold slower night exchange
+exchange-only retention over 12 h at tau=86400 s = 0.607
+game                 NOx18     NOx06     ratio   K5_NOx06    K5_MDA8
+r_sat               50.758   134.033     2.641    203.816     47.076
+r_lim1              18.729    52.790     2.819     36.833    127.364
+dallas_2016w         7.396    19.896     2.690     21.341     39.542
+deerpark_2017s       1.584     3.367     2.126      1.835     46.420
+
+C. Night-time ozone loss and modelled MDA8 under the five-fold slower night
+game                 O3_18     O3_06     ratio      MDA8        K5
+r_sat               22.464     0.150     0.007    41.909    47.076
+r_lim1              55.914     3.387     0.061    84.484   127.364
+dallas_2016w        25.383     3.285     0.129    26.613    39.542
+deerpark_2017s      26.752    14.861     0.556    30.389    46.420
+
+D. City composite against the observed hourly mean
+dallas_2016w
+  h        O3mod      O3obs     NOxmod     NOxobs
+  0        9.569     14.143     17.194     15.564
+  3        6.064     13.571     18.183     12.279
+  6        3.285     10.857     19.896     24.071
+  9       11.053     12.143     28.061     23.700
+  12      18.372     19.643      8.398     11.750
+  15      32.062     20.429      1.591     12.815
+  18      25.383     14.143      7.396     14.950
+  21      14.260     13.857     15.987     11.979
+
+deerpark_2017s
+  h        O3mod      O3obs     NOxmod     NOxobs
+  0       19.308     20.500      2.733      2.036
+  3       16.935     12.357      2.977      6.738
+  6       14.861     14.571      3.367      9.300
+  9       30.226     31.286      1.725      3.514
+  12      28.844     36.786      1.242      2.283
+  15      28.527     34.462      0.739      2.067
+  18      26.752     30.929      1.584      2.536
+  21      22.286     22.857      2.820      3.293
+

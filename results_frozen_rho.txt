@@ -1,0 +1,18 @@
+Frozen-window control: does removing the argmax restore rho_anti?
+control = 8-h mean over the span that wins at the all-on state
+rho per player over 40 antithetic chain pairs; factor = (1+rho)/2
+
+================================================================================
+dallas_2016w   coalitions 1019 (MDA8) / 1019 (frozen)
+================================================================================
+  MDA8    rho: median -0.177   min -0.578   max +0.586 | variance factor median 0.411
+  frozen  rho: median -0.664   min -0.971   max -0.550 | variance factor median 0.168
+  selector share of marginal variance: median 60.7%   min -1.6%   max 67.3%
+
+================================================================================
+deerpark_2017s   coalitions 1019 (MDA8) / 1019 (frozen)
+================================================================================
+  MDA8    rho: median -0.134   min -0.896   max +0.323 | variance factor median 0.433
+  frozen  rho: median -0.922   min -0.967   max -0.872 | variance factor median 0.039
+  selector share of marginal variance: median 38.3%   min -67.2%   max 96.4%
+

@@ -97,6 +97,6 @@ fig.suptitle("Finite single-window shutdown effects at the anchored city slices"
              fontsize=10, y=0.985)
 fig.tight_layout(rect=[0, 0, 1, 0.965])
 out = os.path.join(ROOT, "figs", "fig_cities_24win.png")
-fig.savefig(out, dpi=200)
+fig.savefig(out, dpi=400)
 fig.savefig(out.replace(".png", ".pdf"))
 print("wrote", out)

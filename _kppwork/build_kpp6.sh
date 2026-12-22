@@ -5,8 +5,8 @@
 #
 # BACKWARD-COMPAT GATE: the namelist below does NOT set COW, so it must
 # reproduce the frozen 8-player values bit for bit:
-#     r_sat  mask 0 = 21.182293 ppb      (all windows on)
-#     r_sat  mask 3 = 30.240258 ppb      (NOx W1+W2 off)
+#     r_sat  mask 0 = 15.615996 ppb      (all windows on)
+#     r_sat  mask 3 = 26.456660 ppb      (NOx W1+W2 off)
 set -e
 W=/mnt/d/atmos/_kppwork
 R=/root/kpp6
@@ -17,7 +17,11 @@ cd $R
 rm -f cb05.nml traj.dat state_out.dat run.log traj.dat.keep
 
 echo "=== driver swap + recompile (mechanism unchanged) ==="
-cp $W/cb05d_Main.f90 cb05_Main.f90
+# The driver below is the CANONICAL 12-player, 4 x 6h source: VOC split
+# 55/25/20/0 with no primary PNA emission, emission-scaled CO, C_H2O = 5e17.
+# (cb05d_Main.f90 in this directory is the superseded 50/25/20/5 driver and
+# must NOT be used to rebuild the production backends.)
+cp $W/cb05_Main_kpp6.f90 cb05_Main.f90
 dos2unix -q cb05_Main.f90
 touch cb05_Main.f90
 make -f Makefile_cb05 > mk6.log 2>&1 || true
@@ -35,7 +39,7 @@ run_one () {   # $1 = label, $2 = NOXW, $3 = VOCW  (COW line appended by caller)
   NOX_FACTOR = 1.0, VOC_FACTOR = 1.0,
   NOXW = $2, VOCW = $3,
 $4
-  WKEND = .FALSE., DUMMYF = .TRUE., CONSTJ = .FALSE., C_H2O = 5.0e18,
+  WKEND = .FALSE., DUMMYF = .TRUE., CONSTJ = .FALSE., C_H2O = 5.0e17,
   KDIL_DAY = 1500.0, KDIL_NIGHT = 86400.0,
   BG_O3 = 30.0, BG_NO2 = 5.0, BG_NO = 1.0, BG_CO = 120.0,
   BG_VOC = 20.0, BG_ISO = 0.2,
@@ -54,8 +58,8 @@ NML
 
 {
   echo "=== backward-compat gate (COW omitted -> defaults all ON) ==="
-  run_one "r_sat mask0 (expect 21.182293)" "1.0,1.0,1.0,1.0" "1.0,1.0,1.0,1.0" ""
-  run_one "r_sat mask3 (expect 30.240258)" "0.0,0.0,1.0,1.0" "1.0,1.0,1.0,1.0" ""
+  run_one "r_sat mask0 (expect 15.615996)" "1.0,1.0,1.0,1.0" "1.0,1.0,1.0,1.0" ""
+  run_one "r_sat mask3 (expect 26.456660)" "0.0,0.0,1.0,1.0" "1.0,1.0,1.0,1.0" ""
 
   echo ""
   echo "=== COW switch actually does something ==="

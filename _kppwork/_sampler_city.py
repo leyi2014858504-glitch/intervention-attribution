@@ -39,7 +39,7 @@ BUDGETS = (64, 128, 256, 512, 1024, 2048, 4096, 8192)
 
 def load_table(label, col):
     v = np.full(1 << 16, np.nan)
-    for f in sorted(glob.glob(os.path.join(HERE, "n16_v_%s_m8_*.csv" % label))):
+    for f in sorted(glob.glob(os.path.join(HERE, "n16_vh_%s_m8_*.csv" % label))):
         for row in csv.DictReader(open(f)):
             if row[col] in ("", "NaN"):
                 continue

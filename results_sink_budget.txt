@@ -1,0 +1,26 @@
+First-order sink budget with and without dry deposition
+k_dil = 1/tau_dil (fitted)   k_dep = v_d / H (literature v_d, observed H)
+share = k_dep / (k_dil + k_dep)
+
+==============================================================================
+dallas_2016w   KDIL_DAY = 2288 s (tau 0.64 h)   KDIL_NIGHT = 86400 s (tau 24.00 h)
+   median H: day 520 m   night 338 m
+   sp        v_d tau_dep_day  share_day tau_dep_night share_night
+   O3     0.003      48.1 h       1.3%      31.2 h      43.4%
+   O3     0.005      28.9 h       2.2%      18.8 h      56.1%
+   NO2    0.005      28.9 h       2.2%      18.8 h      56.1%
+   NO2    0.020       7.2 h       8.1%       4.7 h      83.7%
+   CO     0.000     481.5 h       0.1%     312.5 h       7.1%
+   CO     0.001     144.4 h       0.4%      93.8 h      20.4%
+
+==============================================================================
+deerpark_2017s   KDIL_DAY = 3318 s (tau 0.92 h)   KDIL_NIGHT = 86400 s (tau 24.00 h)
+   median H: day 755 m   night 230 m
+   sp        v_d tau_dep_day  share_day tau_dep_night share_night
+   O3     0.003      69.9 h       1.3%      21.3 h      53.0%
+   O3     0.005      41.9 h       2.2%      12.8 h      65.3%
+   NO2    0.005      41.9 h       2.2%      12.8 h      65.3%
+   NO2    0.020      10.5 h       8.1%       3.2 h      88.3%
+   CO     0.000     699.1 h       0.1%     213.0 h      10.1%
+   CO     0.001     209.7 h       0.4%      63.9 h      27.3%
+

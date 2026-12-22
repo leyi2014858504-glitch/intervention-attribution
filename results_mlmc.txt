@@ -1,0 +1,31 @@
+MLMC two-level test, both metrics, city n=16 games
+fine DT_S 300 s / coarse DT_S 1800 s, 1,019 coalitions per city
+
+============================================================================
+dallas_2016w   metric = MDA8   steps 1200
+============================================================================
+  Var(fine) 1.40210   Var(coarse) 1.39538   Var(fine-coarse) 0.00841  (0.60% of fine)
+  MLMC speed-up, step-scaled cost : 4.26x
+  MLMC speed-up, wall-clock cost  : 1.18x
+
+============================================================================
+dallas_2016w   metric = d3_mean   steps 1200
+============================================================================
+  Var(fine) 1.90545   Var(coarse) 1.93050   Var(fine-coarse) 0.02253  (1.18% of fine)
+  MLMC speed-up, step-scaled cost : 3.70x
+  MLMC speed-up, wall-clock cost  : 1.09x
+
+============================================================================
+deerpark_2017s   metric = MDA8   steps 1200
+============================================================================
+  Var(fine) 0.34810   Var(coarse) 0.32684   Var(fine-coarse) 0.00318  (0.91% of fine)
+  MLMC speed-up, step-scaled cost : 4.14x
+  MLMC speed-up, wall-clock cost  : 1.20x
+
+============================================================================
+deerpark_2017s   metric = d3_mean   steps 1200
+============================================================================
+  Var(fine) 0.17816   Var(coarse) 0.16876   Var(fine-coarse) 0.00155  (0.87% of fine)
+  MLMC speed-up, step-scaled cost : 4.15x
+  MLMC speed-up, wall-clock cost  : 1.19x
+

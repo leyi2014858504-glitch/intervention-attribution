@@ -136,6 +136,24 @@ def main():
     if fix_night:
         # pin the nocturnal sink (index 5) for the dry-deposition-style test
         x[5] = lo[5] = hi[5] = float(fix_night)
+    warm = os.environ.get("START_FIT")      # warm-start from results_fit_<label><warm>.txt
+    if warm is not None:
+        knobs = {}
+        with open(os.path.join(D, f"results_fit_{label}{warm}.txt"), encoding="utf-8") as fh:
+            for line in fh:
+                k, sep, v = line.partition("=")
+                if not sep:
+                    continue
+                try:
+                    knobs[k.strip()] = float(v)
+                except ValueError:
+                    continue
+        for i, nm in enumerate(["EMIS_NOX", "EMIS_VOC", "EMIS_ISO", "EMIS_CO",
+                                "KDIL_DAY", "KDIL_NIGHT", "BG_O3", "BG_CO"]):
+            if nm in knobs:
+                x[i] = knobs[nm]
+        if fix_night:
+            x[5] = float(fix_night)
 
     best = cost(x)
     print(f"  start cost = {best:.5f}")
