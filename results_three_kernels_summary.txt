@@ -1,0 +1,85 @@
+Three allocation kernels, exact from the n=16 response tables
+shapley = singleton partition; window = time-first Owen (8 x 2); species = species-first Owen (2 x 8)
+group_err = max |sum_i in group psi_i - quotient Shapley|; expected ~0 for Owen
+sign mismatches use a 1%-of-max|phi| floor
+
+=== dallas_2016w  MDA8 ===
+  total v(N)-v(0) = -8.0535 ppb   max|phi| = 4.4666 ppb
+  partition spread = 0.052; vs Shapley: window 0.015, species 0.054
+  sign mismatches: window-vs-Shapley 0, species-vs-Shapley 0, window-vs-species 0
+  efficiency errors: window 4.09e-14, species 3.55e-14; quotient errors: window 4.62e-14, species 3.29e-14
+  dominant |player|: Shapley NOx@12-15, time-first NOx@12-15, species-first NOx@12-15
+  shapley  trunc peak 426.2% at q=9; q1 24.3%, q2 25.8%, q5 112.3%, q10 274.1%
+  window   trunc peak 425.5% at q=9; q1 24.1%, q2 26.3%, q5 116.9%, q10 278.6%
+  species  trunc peak 389.3% at q=9; q1 24.5%, q2 31.0%, q5 80.1%, q10 245.0%
+
+=== dallas_2016w  d3_mean ===
+  total v(N)-v(0) = 0.8371 ppb   max|phi| = 4.0733 ppb
+  partition spread = 0.023; vs Shapley: window 0.006, species 0.023
+  sign mismatches: window-vs-Shapley 0, species-vs-Shapley 0, window-vs-species 0
+  efficiency errors: window 3.06e-14, species 9.77e-15; quotient errors: window 1.87e-14, species 1.02e-14
+  dominant |player|: Shapley NOx@12-15, time-first NOx@12-15, species-first NOx@12-15
+  shapley  trunc peak 26.1% at q=1; q1 26.1%, q2 13.9%, q5 2.0%, q10 0.1%
+  window   trunc peak 26.1% at q=1; q1 26.1%, q2 13.9%, q5 1.1%, q10 0.2%
+  species  trunc peak 26.0% at q=1; q1 26.0%, q2 16.2%, q5 7.4%, q10 0.1%
+
+=== deerpark_2017s  MDA8 ===
+  total v(N)-v(0) = -8.3579 ppb   max|phi| = 2.4058 ppb
+  partition spread = 0.105; vs Shapley: window 0.012, species 0.093
+  sign mismatches: window-vs-Shapley 0, species-vs-Shapley 0, window-vs-species 0
+  efficiency errors: window 1.78e-15, species 7.11e-15; quotient errors: window 1.95e-14, species 5.33e-15
+  dominant |player|: Shapley NOx@6-9, time-first NOx@6-9, species-first NOx@6-9
+  shapley  trunc peak 22.1% at q=10; q1 10.6%, q2 13.7%, q5 15.5%, q10 22.1%
+  window   trunc peak 17.4% at q=8; q1 10.7%, q2 12.3%, q5 14.8%, q10 16.8%
+  species  trunc peak 25.4% at q=2; q1 20.2%, q2 25.4%, q5 16.9%, q10 23.2%
+
+=== deerpark_2017s  d3_mean ===
+  total v(N)-v(0) = -4.5328 ppb   max|phi| = 1.3253 ppb
+  partition spread = 0.092; vs Shapley: window 0.013, species 0.079
+  sign mismatches: window-vs-Shapley 0, species-vs-Shapley 0, window-vs-species 0
+  efficiency errors: window 1.87e-14, species 2.13e-14; quotient errors: window 1.18e-14, species 1.95e-14
+  dominant |player|: Shapley NOx@6-9, time-first NOx@6-9, species-first NOx@12-15
+  shapley  trunc peak 7.6% at q=8; q1 5.7%, q2 1.6%, q5 3.1%, q10 2.3%
+  window   trunc peak 9.5% at q=8; q1 6.8%, q2 2.0%, q5 3.7%, q10 3.1%
+  species  trunc peak 9.7% at q=2; q1 6.8%, q2 9.7%, q5 3.0%, q10 2.0%
+
+=== r_sat  MDA8 ===
+  total v(N)-v(0) = 9.1560 ppb   max|phi| = 8.3731 ppb
+  partition spread = 0.451; vs Shapley: window 0.098, species 0.391
+  sign mismatches: window-vs-Shapley 0, species-vs-Shapley 0, window-vs-species 0
+  efficiency errors: window 7.64e-14, species 7.46e-14; quotient errors: window 7.43e-14, species 1.78e-13
+  dominant |player|: Shapley NOx@15-18, time-first NOx@15-18, species-first NOx@15-18
+  shapley  trunc peak 2450.0% at q=9; q1 49.0%, q2 35.3%, q5 490.9%, q10 2230.1%
+  window   trunc peak 1839.8% at q=8; q1 42.9%, q2 30.4%, q5 476.9%, q10 1739.1%
+  species  trunc peak 2847.6% at q=9; q1 105.3%, q2 88.7%, q5 415.5%, q10 2786.5%
+
+=== r_sat  d3_mean ===
+  total v(N)-v(0) = 30.8169 ppb   max|phi| = 14.1974 ppb
+  partition spread = 0.166; vs Shapley: window 0.045, species 0.125
+  sign mismatches: window-vs-Shapley 0, species-vs-Shapley 0, window-vs-species 0
+  efficiency errors: window 1.35e-13, species 1.74e-13; quotient errors: window 1.02e-13, species 1.78e-13
+  dominant |player|: Shapley NOx@18-21, time-first NOx@18-21, species-first NOx@18-21
+  shapley  trunc peak 141.9% at q=11; q1 51.6%, q2 8.4%, q5 24.8%, q10 87.7%
+  window   trunc peak 130.1% at q=11; q1 53.7%, q2 10.8%, q5 25.7%, q10 102.0%
+  species  trunc peak 169.2% at q=11; q1 45.0%, q2 22.2%, q5 29.4%, q10 127.4%
+
+=== r_lim1  MDA8 ===
+  total v(N)-v(0) = -33.0678 ppb   max|phi| = 6.9429 ppb
+  partition spread = 0.373; vs Shapley: window 0.068, species 0.354
+  sign mismatches: window-vs-Shapley 0, species-vs-Shapley 0, window-vs-species 0
+  efficiency errors: window 1.71e-13, species 9.95e-14; quotient errors: window 7.02e-14, species 6.75e-14
+  dominant |player|: Shapley VOC@6-9, time-first VOC@6-9, species-first VOC@6-9
+  shapley  trunc peak 1742.1% at q=9; q1 61.6%, q2 29.8%, q5 738.3%, q10 1624.3%
+  window   trunc peak 2485.4% at q=9; q1 68.2%, q2 31.3%, q5 893.4%, q10 2443.2%
+  species  trunc peak 2399.9% at q=10; q1 79.6%, q2 36.9%, q5 713.9%, q10 2399.9%
+
+=== r_lim1  d3_mean ===
+  total v(N)-v(0) = 4.3000 ppb   max|phi| = 11.0388 ppb
+  partition spread = 0.089; vs Shapley: window 0.023, species 0.080
+  sign mismatches: window-vs-Shapley 0, species-vs-Shapley 1, window-vs-species 1
+  efficiency errors: window 8.88e-14, species 1.70e-13; quotient errors: window 8.79e-14, species 1.63e-13
+  dominant |player|: Shapley NOx@18-21, time-first NOx@18-21, species-first NOx@18-21
+  shapley  trunc peak 279.3% at q=8; q1 15.5%, q2 5.3%, q5 77.0%, q10 109.4%
+  window   trunc peak 309.3% at q=8; q1 14.9%, q2 6.3%, q5 79.3%, q10 156.7%
+  species  trunc peak 294.4% at q=8; q1 15.7%, q2 9.4%, q5 54.2%, q10 150.4%
+
