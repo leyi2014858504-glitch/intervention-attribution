@@ -2,7 +2,7 @@
 
 Code and data companion for the manuscript **"Exact response tables reveal
 high-order interactions in time-resolved ozone control"** (target journal:
-*Environmental Modelling & Software*).
+*Journal of Environmental Management*).
 
 Sector-level ozone control is posed as a **finite cooperative game**. Players
 are (precursor sector x 3-h time-window) binary emission switches, the value
@@ -34,7 +34,8 @@ a host beyond the 0-D box.
 | file | content |
 |---|---|
 | `_kppwork/n16_vh_r_sat_m8.csv`, `..._r_lim1_m8.csv`, `..._dallas_2016w_m8.csv`, `..._deerpark_2017s_m8.csv` | the four n = 16 MDA8 oracles: 65,536 rows each, one row per coalition. Columns `name` (mask `m00000`–`m65535`; bits 0–7 = NOx windows 00–03 … 21–24, bits 8–15 = VOC windows), `v_ppb` (daily-mean surface O3, ppb) and `v_mda8` (MDA8, ppb), both absolute — game values are obtained by subtracting the all-on row `m00000` — plus `nfail`, `rc` |
-| `_kppwork/co_v_m8_*.csv` | n = 12 (NOx, VOC, CO at 6-h resolution) MDA8 shards behind the spectral ladder |
+| `_kppwork/co_v_m8_*.csv` | n = 12 (NOx, VOC, CO at 6-h resolution) MDA8 shards behind the n = 12 interaction spectrum |
+| `_kppwork/co_vh_m8_*.csv` | the same n = 12 game at 3-h resolution, hourly MDA8 shards behind the spectral ladder figure |
 | `_kppwork/n16_v_*.csv` | earlier n = 8 / n = 16 synthetic tables (d3_mean and MDA8 variants) |
 | `_kppwork/hddm_h_v_*.csv` | 512 central-difference runs per city slice (16 players × {1±δ}, plus 120 pairs × 4 corners, δ = 0.05), hourly MDA8 |
 | `results_three_kernels_players.csv` | Shapley / time-first Owen / species-first Owen per player, four games |
@@ -47,17 +48,38 @@ observations                anchoring                 campaigns                 
 -------------               ---------                 ---------                 --------
 AQS/PAMS (_aqs_*.py)        _fit_anchor.py            _gen16_city.py            _errv_full.py
   -> obs_*_cb05.csv    --->  -> results_fit_*.txt ---> _gen_hddm_city.py   --->  _city_spectrum.py
-Open-Meteo (_met_pull.py)   _scan_anchor.py             + sweep_n16.sh            _city_trunc.py
-  -> met_*.csv              _diag_fit.py                (KPP workers)             _optimal_plan.py
-                                                                                 _fig_*.py
+Open-Meteo (_met_pull.py)   _scan_anchor.py             + sweep_hm.sh            _city_trunc.py
+  -> met_*.csv              _diag_fit.py                (kpp7, 8 x 3h)           _optimal_plan.py
+                                                                                _fig_*.py
 ```
 
 Every campaign follows the same pattern: a `gen_*.py` writes one namelist per
 coalition (switch-off is exact: window emission multipliers 1 → 0, applied on all
 three simulated days), a `sweep_*.sh` runs the namelists on sharded KPP build
-directories with crash-resume, and an analysis script reads the merged table. The
-currency of all comparisons is **distinct coalition evaluations** (= chemistry
+directories with crash-resume (the ledger is rebuilt from the output table, so an
+interrupted sweep continues where it stopped), and an analysis script reads the
+merged table. `sweep_hm.sh` drives the shipped 8 × 3h / 24-player hourly campaigns
+(`n16_vh_*`), `sweep_co_hm.sh` the CO third-sector campaigns (`co_vh_m8_*`); the
+older 6-h runners `sweep_n16.sh` and `sweep_co_m8.sh` produce the smaller
+`n16_v_*` and `co_v_m8_*` tables kept for cross-checking. The currency of all
+comparisons is **distinct coalition evaluations** (= chemistry
 runs).
+
+## Model settings of the released tables
+
+All four `n16_vh_*` oracles and the `hddm_h_v_*` Taylor sets were produced with:
+
+- **Water vapour** `C_H2O = 5.0e17` molecule cm^-3 (2.0% by volume, ~65% RH at 25 C),
+  entering the mechanism as an active reactant (O(1D)+H2O, N2O5 hydrolysis, HONO,
+  HO2+HO2+H2O). The earlier 5.0e18 default (20.4% by volume) is superseded.
+- **VOC speciation** PAR 55% / TOL 25% / XYL 20% and **no primary PNA emission**
+  (`E_PNA = 0`); PNA is formed inside the mechanism only. The superseded
+  `cb05d_Main.f90` (50/25/20/5) is kept for history and is not a production source.
+- **CO emission** follows the same bimodal traffic profile as NOx and VOC.
+- **Windows** 8 x 3 h per sector (n = 16 for NOx + VOC, n = 24 with CO); hourly
+  mean output h40-h71 gives the 24 rolling 8-h windows and the 24-h mean.
+- **Anchor knobs** (`build_kppa.sh`, `/root/kppa`): PHOT_SCALE, PAR/TOL/XYL/ISOP
+  emission factors and PAR/TOL/XYL emission and background fractions on the namelist.
 
 ## Script map
 
@@ -66,12 +88,14 @@ runs).
 | script | role |
 |---|---|
 | `kpp_box.py` | box-model driver: config dict → namelist → KPP run → trajectory; scenario defaults, switch mechanics, MDA8 / d3_mean metric |
-| `build_kpp7.sh`, `cb05.kpp`, `cb05_sorg_aq.spc`, `cb05_sorg_aq.def`, `cb05_sorg_aq.eqn`, `cb05*_Main.f90` | CB05 mechanism and KPP build |
+| `build_kpp7.sh`, `build_kpp6.sh`, `build_kppa.sh` | build `/root/kpp7` (8 x 3h, n = 16/24), `/root/kpp6` (4 x 6h CO backend) and `/root/kppa` (anchor knobs); each runs a gate |
+| `cb05_Main_kpp7.f90`, `cb05_Main_kpp6.f90`, `cb05_Main_kppa.f90` | production drivers (PAR 55 / TOL 25 / XYL 20, no primary PNA, C_H2O = 5e17); `cb05d_Main.f90` / `cb05s_Main.f90` are legacy |
+| `cb05.kpp`, `cb05_sorg_aq.spc`, `cb05_sorg_aq.def`, `cb05_sorg_aq.eqn` | CB05 mechanism |
 | `gen_n16.py`, `gen_co_sweep.py` | namelist generators for the synthetic n = 16 and n = 12 (CO) campaigns |
 | `_gen16_city.py`, `_gen_hddm_city.py` | city-anchored n = 16 namelists and Taylor coefficients (8-knob anchored base) |
 | `_hourly_tables.py`, `_hourly_core.py`, `_hourly_summary.py` | hourly tables and the `n16_vh_*_m8.csv` oracles written from them |
 | `_make_co12_h.py`, `_n12_hourly.py`, `_make_tau2300.py` | n = 12 hourly shards; nocturnal-sink sensitivity build |
-| `sweep_n16.sh`, `sweep_co_m8.sh`, `sweep_hddm_city_h.sh` | parallel campaign runners |
+| `sweep_hm.sh`, `sweep_co_hm.sh`, `sweep_hddm_city_h.sh`, `sweep_n16.sh`, `sweep_co_m8.sh` | parallel campaign runners (hourly production first, 6-h legacy last) |
 
 ### Spectral and truncation diagnostics
 
@@ -81,6 +105,7 @@ runs).
 | `_city_spectrum.py`, `_city_trunc.py` | city-slice spectra and attribution-level trunc(q) |
 | `_n16_spectrum.py`, `_m8_spectrum.py` | Möbius spectrum / order masses for the synthetic games |
 | `_aw_complete.py`, `_aw_periods.py`, `_aw_spectrum.py`, `_aw_rank_check.py`, `_aw_tablecheck.py`, `_aw_trunc_max.py` | rolling 8-h mean A_w diagnostics behind the SI tables (additivity of the 24 windows, period sums, ranks) |
+| `_spec_stats.py` | PR, N50/N90, top-100, N>5%, and numerical rank of the 256 x 256 response table for the four n = 16 games, both metrics (SI Tables S2/S3) |
 | `_top_dividends.sh`, `_co_share.py`, `_cum_share.py` | named top dividends, CO-touching mass share, cumulative mass |
 
 ### Local vs exact, allocation, optimisation

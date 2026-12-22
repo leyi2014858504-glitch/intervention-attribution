@@ -1,0 +1,83 @@
+CO-touching share of spectral mass by order:  f_CO(k) = 1 - W_8(k)/W_12(k)
+W = RAW Shapley-weighted mass sum_{|A|=k}|m(A)|/|A| in ppb (no renormalisation)
+n=8 = n=12 restricted to CO-on (sub-lattice); premise re-verified below.
+
+==============================================================================
+metric = MDA8
+==============================================================================
+
+scenario r_sat  [MDA8]  CO-free coalitions checked: 256
+  sub-lattice gate: max|v12(CO-on) - v8| = 0.000e+00 ppb  OK
+      k       W_8(k)      W_12(k)    f_CO(k)  count share
+      1      63.1720      63.6499      0.75%       33.33%
+      2      31.4564      32.0025      1.71%       57.58%
+      3      29.1447      29.6968      1.86%       74.55%
+      4      27.0343      28.3465      4.63%       85.86%
+      5      22.3188      24.0160      7.07%       92.93%
+      6      10.2279      11.9184     14.18%       96.97%
+      7       2.9733       3.9723     25.15%       98.99%
+      8       0.7498       1.2452     39.78%       99.80%
+      9            -       0.1953  100.00%*     100.00%
+     10            -       0.0983  100.00%*     100.00%
+     11            -       0.0344  100.00%*     100.00%
+     12            -       0.0044  100.00%*     100.00%
+  (* for k>8 every order-k divisor must touch CO: f_CO = 1 by counting)
+  TOTAL mass share touching CO: 3.98%  (sum_k (W12-W8) / sum_k W12)
+
+scenario r_lim1  [MDA8]  CO-free coalitions checked: 256
+  sub-lattice gate: max|v12(CO-on) - v8| = 0.000e+00 ppb  OK
+      k       W_8(k)      W_12(k)    f_CO(k)  count share
+      1      46.3036      46.7710      1.00%       33.33%
+      2      48.9940      49.5089      1.04%       57.58%
+      3      26.0866      26.6653      2.17%       74.55%
+      4      30.6407      32.1252      4.62%       85.86%
+      5      29.3345      31.6447      7.30%       92.93%
+      6      15.5736      18.2244     14.55%       96.97%
+      7       6.2881       8.3434     24.63%       98.99%
+      8       0.7238       1.7186     57.88%       99.80%
+      9            -       0.3113  100.00%*     100.00%
+     10            -       0.0943  100.00%*     100.00%
+     11            -       0.0354  100.00%*     100.00%
+     12            -       0.0002  100.00%*     100.00%
+  (* for k>8 every order-k divisor must touch CO: f_CO = 1 by counting)
+  TOTAL mass share touching CO: 5.13%  (sum_k (W12-W8) / sum_k W12)
+
+==============================================================================
+metric = d3_mean
+==============================================================================
+
+scenario r_sat  [d3_mean]  CO-free coalitions checked: 256
+  sub-lattice gate: max|v12(CO-on) - v8| = 0.000e+00 ppb  OK
+      k       W_8(k)      W_12(k)    f_CO(k)  count share
+      1      40.4831      40.8756      0.96%       33.33%
+      2      18.5710      19.0298      2.41%       57.58%
+      3      14.1525      14.5495      2.73%       74.55%
+      4       9.4722      10.2492      7.58%       85.86%
+      5       8.2151       9.1156      9.88%       92.93%
+      6       2.9787       3.7059     19.62%       96.97%
+      7       1.5600       2.0516     23.96%       98.99%
+      8       0.0430       0.1619     73.44%       99.80%
+      9            -       0.0317  100.00%*     100.00%
+     10            -       0.0041  100.00%*     100.00%
+     11            -       0.0004  100.00%*     100.00%
+     12            -       0.0000  100.00%*     100.00%
+  (* for k>8 every order-k divisor must touch CO: f_CO = 1 by counting)
+  TOTAL mass share touching CO: 4.27%  (sum_k (W12-W8) / sum_k W12)
+
+scenario r_lim1  [d3_mean]  CO-free coalitions checked: 256
+  sub-lattice gate: max|v12(CO-on) - v8| = 0.000e+00 ppb  OK
+      k       W_8(k)      W_12(k)    f_CO(k)  count share
+      1      31.3792      31.7106      1.05%       33.33%
+      2      20.5954      20.9741      1.81%       57.58%
+      3       9.6281       9.9317      3.06%       74.55%
+      4      10.3880      11.1294      6.66%       85.86%
+      5      10.3026      11.2950      8.79%       92.93%
+      6       5.8834       6.9530     15.38%       96.97%
+      7       2.5457       3.3826     24.74%       98.99%
+      8       0.2660       0.6548     59.38%       99.80%
+      9            -       0.1324  100.00%*     100.00%
+     10            -       0.0122  100.00%*     100.00%
+     11            -       0.0006  100.00%*     100.00%
+     12            -       0.0000  100.00%*     100.00%
+  (* for k>8 every order-k divisor must touch CO: f_CO = 1 by counting)
+  TOTAL mass share touching CO: 5.24%  (sum_k (W12-W8) / sum_k W12)

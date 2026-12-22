@@ -1,4 +1,10 @@
 ! ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+!  LEGACY DRIVER - NOT THE PRODUCTION SOURCE.  Kept for the 4 x 6h history
+!  only: it still carries the superseded 50/25/20/5 VOC split (E_PNA = 0.05)
+!  and CO emission without the traffic profile.  The production drivers are
+!  cb05_Main_kpp7.f90 (8 x 3h) and cb05_Main_kpp6.f90 (4 x 6h), both with
+!  PAR 55 / TOL 25 / XYL 20, no primary PNA and C_H2O = 5e17.
+!
 !  cb05d_Main.f90 - SCENARIO driver, DUMMY-REACTION forcing (replaces the
 !  operator-splitting driver cb05s_Main.f90).
 !
@@ -80,7 +86,7 @@ PROGRAM cb05_Driver
       WKEND  = .FALSE.
       DUMMYF = .TRUE.
       CONSTJ = .FALSE.
-      C_H2O  = 5.0d+18
+      C_H2O  = 5.0d+17
       KDIL_DAY   = 1500.0d0
       KDIL_NIGHT = 24.0d0*3600.0d0
       BG_O3  = 30.0d0

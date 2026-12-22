@@ -163,3 +163,21 @@ _kppwork/calib_run.log
 _kppwork/fit_deerpark_2017s.log
 _kppwork/co_list.txt
 _kppwork/scen_list.txt
+
+# ---------------------------------------- hourly campaign intermediates (2026-12)
+# per-worker shards and rolling-window arrays: large and regenerable from the
+# merged oracles that ARE versioned (n16_vh_*_m8.csv, co_vh_m8_*.csv)
+/_kppwork/hm_v_*.csv
+/_kppwork/hm_prog_*.txt
+/_kppwork/hm_chunk_*.txt
+/_kppwork/hm_done_*.txt
+/_kppwork/n16_vh_*_m8_[0-9]*.csv
+/_kppwork/n16_h_*.csv
+/_kppwork/aw_v_*.csv
+/_kppwork/aw_h_*.npz
+/_kppwork/co_hm_v_*.csv
+# scratch probe campaigns
+/_kppwork/probe_*
+# analysis logs written by the rerun harness
+/_kppwork/an_*.log
+/_kppwork/fit_*.log

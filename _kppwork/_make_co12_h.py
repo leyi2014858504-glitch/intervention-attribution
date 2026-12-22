@@ -7,6 +7,8 @@ N = 12
 FULL = 1 << N
 
 hm = {}
+hm_mean = {}
+st = {}
 for k in range(1, 7):
     with open(os.path.join(W, "co_hm_v_%d.csv" % k)) as fh:
         for row in csv.DictReader(fh):
@@ -14,6 +16,9 @@ for k in range(1, 7):
             h = np.array([float(row["h%02d" % hh]) for hh in range(40, 72)])
             A = np.array([h[i - 7:i + 1].mean() for i in range(7, 32)])
             hm.setdefault(scen, {})[int(ms)] = A.max()
+            # v_ppb is the third-day 24-h mean, same definition as the n=16 tables
+            hm_mean.setdefault(scen, {})[int(ms)] = h[8:].mean()
+            st.setdefault(scen, {})[int(ms)] = (int(row["nfail"]), abs(int(row["rc"])))
 
 for scen in hm:
     assert len(hm[scen]) == FULL, (scen, len(hm[scen]))
@@ -27,8 +32,9 @@ for k, masks in enumerate(shards, 1):
         w.writerow(["name", "v_ppb", "v_mda8", "nfail", "rc"])
         for scen in ("r_sat", "r_lim1"):
             for mask in masks:
-                w.writerow(["%s_m%04d" % (scen, mask), "0",
-                            "%.6f" % hm[scen][mask], 0, 0])
+                nf, rc = st[scen][mask]
+                w.writerow(["%s_m%04d" % (scen, mask), "%.6f" % hm_mean[scen][mask],
+                            "%.6f" % hm[scen][mask], nf, rc])
 for scen in ("r_sat", "r_lim1"):
     print(scen, "all-on %.4f" % hm[scen][0])
 print("wrote co_vh_m8_1..6.csv")

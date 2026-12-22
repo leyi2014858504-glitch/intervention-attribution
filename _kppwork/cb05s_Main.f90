@@ -1,4 +1,9 @@
 ! ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+!  LEGACY DRIVER - NOT THE PRODUCTION SOURCE.  Operator-splitting forcing
+!  used only for early G4 qualitative tests; superseded by the dummy-reaction
+!  drivers cb05_Main_kpp7.f90 (8 x 3h) and cb05_Main_kpp6.f90 (4 x 6h),
+!  which carry PAR 55 / TOL 25 / XYL 20, no primary PNA and C_H2O = 5e17.
+!
 !  cb05s_Main.f90 - SCENARIO driver for the CB05 standalone box (G4).
 !
 !  Adds, on top of the pure-chemistry driver:
@@ -210,7 +215,7 @@ kron: DO WHILE (T < TEND)
         END DO
 !       fixed species live at the tail of C (INTEGRATE maps FIX=>C(NVAR+1:NSPEC));
 !       the driver-level FIX pointer is not associated here -> write C directly
-        C(ind_H2O) = 5.0d+18        ! water vapor ~2% of air (OH source via O1D+H2O)
+        C(ind_H2O) = 5.0d+17        ! water vapor ~2% of air (OH source via O1D+H2O)
         C(ind_M)   = C_M
 
 !~~~~> trajectory line

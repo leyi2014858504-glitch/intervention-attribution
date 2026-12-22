@@ -1,0 +1,26 @@
+Control variates from design features (zero extra chemistry)
+features: prefix size, morning-window membership, dominant-window membership
+E[x] is player-specific (a player is never in its own prefix)
+error = max_i |est - phi| / max_i |phi|, 24 seeds, median
+
+  slice            metric   budget     plain  adjusted      gain  R2 med
+  dallas_2016w     MDA8        256     8.65%     8.65%     1.00x   0.34
+  dallas_2016w     MDA8        512     7.51%     7.51%     1.00x   0.29
+  dallas_2016w     MDA8       1024     4.91%     4.91%     1.00x   0.28
+  dallas_2016w     MDA8       2048     2.93%     2.93%     1.00x   0.29
+
+  dallas_2016w     d3_mean     256     4.15%     4.15%     1.00x   0.35
+  dallas_2016w     d3_mean     512     3.83%     3.83%     1.00x   0.31
+  dallas_2016w     d3_mean    1024     2.68%     2.68%     1.00x   0.30
+  dallas_2016w     d3_mean    2048     1.61%     1.61%     1.00x   0.30
+
+  deerpark_2017s   MDA8        256     2.68%     2.68%     1.00x   0.52
+  deerpark_2017s   MDA8        512     2.37%     2.37%     1.00x   0.48
+  deerpark_2017s   MDA8       1024     1.81%     1.81%     1.00x   0.47
+  deerpark_2017s   MDA8       2048     0.91%     0.91%     1.00x   0.45
+
+  deerpark_2017s   d3_mean     256     0.88%     0.88%     1.00x   0.44
+  deerpark_2017s   d3_mean     512     0.65%     0.65%     1.00x   0.42
+  deerpark_2017s   d3_mean    1024     0.46%     0.46%     1.00x   0.41
+  deerpark_2017s   d3_mean    2048     0.31%     0.31%     1.00x   0.39
+

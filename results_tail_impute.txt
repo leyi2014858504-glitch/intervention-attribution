@@ -1,0 +1,20 @@
+Tail imputation pilot: t_hat_i = r(k) * w_i, learned vs uniform (Shapley-Taylor)
+error = max_i |t_i - t_hat_i| / max_i |phi_i|, MDA8, n=16
+budget of order-k pipeline = sum_{j<=k} C(16,j) + 1 runs
+
+=== k=2   budget = 138 runs ===
+scenario             uniform  prop_low    prop_1 ridge(LOSO)
+r_sat                  44.6%    120.6%    128.4%          25.9%
+r_lim1                 29.1%     32.3%     33.9%          25.4%
+dallas_2016w           39.8%    715.5%    254.6%          23.1%
+deerpark_2017s         17.0%     21.8%     21.0%          17.9%
+mean                   32.6%    222.5%    109.5%          23.1%
+
+=== k=5   budget = 6886 runs ===
+scenario             uniform  prop_low    prop_1 ridge(LOSO)
+r_sat                 158.1%    101.6%   1827.9%          85.6%
+r_lim1                114.5%   1424.3%     92.0%          18.8%
+dallas_2016w           27.4%     55.3%    382.8%          20.8%
+deerpark_2017s         29.9%     22.1%     45.4%          24.2%
+mean                   82.5%    400.8%    587.0%          37.4%
+

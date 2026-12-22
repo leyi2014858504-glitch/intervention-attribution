@@ -82,29 +82,27 @@ def read_vals(label, col):
     return v
 
 
-fig, axes = plt.subplots(2, 2, figsize=(10.2, 7.0), sharex=True)
+fig, axes = plt.subplots(2, 2, figsize=(6.6, 4.5), sharex=True)
 qs = np.arange(1, N + 1)
 for pi, (label, title) in enumerate(PANELS):
     ax = axes[pi // 2][pi % 2]
-    for col, name, c, lw in (("v_mda8", "MDA8", "#c0392b", 2.0),
-                             ("v_ppb", "d3_mean", "#7f8c8d", 1.3)):
+    for col, name, c, lw in (("v_mda8", "MDA8", "#c0392b", 1.5),
+                             ("v_ppb", "d3_mean", "#7f8c8d", 1.0)):
         v = read_vals(label, col)
         m = mobius_np(v)
-        ax.plot(qs, trunc_curve(m), color=c, lw=lw, marker="o", ms=3.2,
+        ax.plot(qs, trunc_curve(m), color=c, lw=lw, marker="o", ms=2.2,
                 label=name)
     ax.set_yscale("log")
-    ax.set_title(title, fontsize=10)
-    ax.grid(alpha=0.35, lw=0.5)
-    ax.tick_params(labelsize=8.5)
+    ax.set_title(title, fontsize=8)
+    ax.grid(alpha=0.35, lw=0.4)
+    ax.tick_params(labelsize=6.5)
     if pi % 2 == 0:
-        ax.set_ylabel("trunc($q$)  (% of max|$\\phi$|)", fontsize=9.5)
+        ax.set_ylabel("trunc($q$) (% of max$|\\phi|$)", fontsize=7.2)
     if pi // 2 == 1:
-        ax.set_xlabel("truncation order $q$", fontsize=9.5)
-    ax.legend(fontsize=8, frameon=False)
-fig.suptitle("Truncation error of the order-$q$ attribution",
-             fontsize=11, y=0.995)
-fig.tight_layout(rect=[0, 0, 1, 0.97])
-out = os.path.join(ROOT, "figs", "fig_trunc_cities.png")
+        ax.set_xlabel("truncation order $q$", fontsize=7.2)
+    ax.legend(fontsize=6.5, frameon=False)
+fig.tight_layout()
+out = os.path.join(ROOT, "ems_submission", "fig_trunc_cities.png")
 fig.savefig(out, dpi=400)
 fig.savefig(out.replace(".png", ".pdf"))
 print("wrote", out)

@@ -1,0 +1,26 @@
+Distance of each Owen partition from Shapley (MDA8)
+d = max_i |psi_i - phi_i| / max_i |phi_i|
+game               time 8x2        4x4 species 2x8   max|phi|
+r_sat                  9.8%      25.9%      39.1%     8.3731
+r_lim1                 6.8%      19.5%      35.4%     6.9429
+dallas_2016w           1.5%       9.2%       5.4%     4.4666
+deerpark_2017s         1.2%       7.0%       9.3%     2.4058
+
+Largest player movements between the two reported partitions (ppb)
+  r_sat            VOC@6-9 +3.78  NOx@6-9 -3.35  NOx@18-21 -3.29  VOC@18-21 +2.68
+  r_lim1           NOx@6-9 -2.59  NOx@15-18 +1.66  VOC@12-15 -1.15  NOx@12-15 +1.07
+  dallas_2016w     VOC@6-9 +0.23  NOx@6-9 -0.22  VOC@18-21 +0.13  NOx@9-12 -0.09
+  deerpark_2017s   NOx@6-9 +0.25  VOC@18-21 -0.15  NOx@18-21 +0.15  VOC@6-9 -0.14
+
+Sector totals (ppb): time-first vs species-first
+  r_sat            NOx +35.090 / +20.128   VOC -25.934 / -10.972   shift 14.96
+  r_lim1           NOx  -8.656 /  -8.891   VOC -24.412 / -24.176   shift  0.24
+  dallas_2016w     NOx  -7.187 /  -7.852   VOC  -0.867 /  -0.201   shift  0.67
+  deerpark_2017s   NOx  -7.420 /  -6.647   VOC  -0.937 /  -1.711   shift  0.77
+
+What moves: sector split vs window totals (ppb), time-first -> species-first
+game               max sector max window total
+r_sat                 +14.962         +2.240
+r_lim1                 +0.236         +2.166
+dallas_2016w           +0.665         +0.043
+deerpark_2017s         +0.773         +0.113

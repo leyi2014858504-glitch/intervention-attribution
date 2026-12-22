@@ -5,7 +5,12 @@
 set -u
 W=/mnt/d/atmos/_kppwork
 N=/root/nmlhddm
-NW=12
+NW=${NW:-12}
+# One row per run appended straight onto the Windows mount stalls the worker
+# loop under sustained load, so the shards live on the WSL disk and are copied
+# back once the label finishes.
+OUT=${OUT_DIR:-/root/hm_out}
+mkdir -p $OUT
 LABELS="dallas_2016w deerpark_2017s"
 
 if [ "${1:-}" = "runall" ]; then
@@ -19,8 +24,9 @@ if [ "${1:-}" = "runall" ]; then
       bash "$0" $K $T > $W/hddmh_worker_${T}_$K.out 2>&1 &
     done
     wait
-    n=$(cat $W/hddm_h_v_${T}_*.csv 2>/dev/null | grep -c '^[a-z]')
+    n=$(cat $OUT/hddm_h_v_${T}_*.csv 2>/dev/null | grep -c '^[a-z]')
     echo "[hddmh $T] workers done $(date) -- rows $n"
+    cp $OUT/hddm_h_v_${T}_*.csv $W/ 2>/dev/null && echo "[hddmh $T] shards copied to $W"
   done
   echo "[hddmh] ALL WORKERS EXITED $(date)"
   exit 0
@@ -29,7 +35,7 @@ fi
 K=$1
 TAG=$2
 D=/root/kpp7n$K
-O=$W/hddm_h_v_${TAG}_$K.csv
+O=$OUT/hddm_h_v_${TAG}_$K.csv
 [ -d $D ] || cp -r /root/kpp7 $D
 [ -f $O ] || echo "name,v_ppb,v_mda8,nfail,rc" > $O
 DONE=/root/hddmh_done_${TAG}_$K.txt
