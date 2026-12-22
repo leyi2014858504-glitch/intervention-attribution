@@ -36,7 +36,7 @@ a host beyond the 0-D box.
 | `_kppwork/n16_vh_r_sat_m8.csv`, `..._r_lim1_m8.csv`, `..._dallas_2016w_m8.csv`, `..._deerpark_2017s_m8.csv` | the four n = 16 MDA8 oracles: 65,536 rows each, one row per coalition. Columns `name` (mask `m00000`–`m65535`; bits 0–7 = NOx windows 00–03 … 21–24, bits 8–15 = VOC windows), `v_ppb` (daily-mean surface O3, ppb) and `v_mda8` (MDA8, ppb), both absolute — game values are obtained by subtracting the all-on row `m00000` — plus `nfail`, `rc` |
 | `_kppwork/co_v_m8_*.csv` | n = 12 (NOx, VOC, CO at 6-h resolution) MDA8 shards behind the n = 12 interaction spectrum |
 | `_kppwork/co_vh_m8_*.csv` | the same n = 12 game at 3-h resolution, hourly MDA8 shards behind the spectral ladder figure |
-| `_kppwork/n16_v_*.csv`, `co_v_m8_*.csv`, `co_v.csv`, `mobius_v_dummy.csv` | **superseded 5e18 tables** (20.4% water vapour, 50/25/20/5 VOC split): kept only for history; no number in the manuscript is computed from them. The released ladder uses `n16_vh_*` (n = 16), `co_vh_m8_*` (n = 12) and the 6-h sub-lattice of `n16_vh_*` (n = 8) |
+| `_kppwork/n16_vh_*.csv`, `co_vh_m8_*.csv` | the released n = 16 and n = 12 hourly oracles; the n = 8 game of the ladder is the 6-h sub-lattice of `n16_vh_*` (paired 3-h windows). The superseded 5e18 `n16_v_*` / `co_v_m8_*` / `co_v.csv` / `mobius_v_dummy.csv` tables were removed from the repository |
 | `_kppwork/hddm_h_v_*.csv` | 512 central-difference runs per city slice (16 players × {1±δ}, plus 120 pairs × 4 corners, δ = 0.05), hourly MDA8 |
 | `results_three_kernels_players.csv` | Shapley / time-first Owen / species-first Owen per player, four games |
 | `results_optimal_plan.csv` | exact budget-constrained optimum per game and budget pair |
@@ -60,9 +60,9 @@ directories with crash-resume (the ledger is rebuilt from the output table, so a
 interrupted sweep continues where it stopped), and an analysis script reads the
 merged table. `sweep_hm.sh` drives the shipped 8 × 3h / 24-player hourly campaigns
 (`n16_vh_*`), `sweep_co_hm.sh` the CO third-sector campaigns (`co_vh_m8_*`); the
-older 6-h runners `sweep_n16.sh` and `sweep_co_m8.sh` produce the superseded
-5e18 `n16_v_*` and `co_v_m8_*` tables, kept for history only and not used by any
-reported number. The currency of all
+older 6-h runners `sweep_n16.sh` and `sweep_co_m8.sh` are legacy; their
+superseded 5e18 `n16_v_*` and `co_v_m8_*` tables were removed from the
+repository. The currency of all
 comparisons is **distinct coalition evaluations** (= chemistry
 runs).
 
