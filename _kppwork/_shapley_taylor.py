@@ -50,20 +50,8 @@ def shapley(m):
 
 
 def read_vals(label, col):
-    if label in ("dallas_2016w", "deerpark_2017s"):
-        v = np.zeros(65536)
-        for K in range(1, 13):
-            p = os.path.join(W, "n16_v_%s_m8_%d.csv" % (label, K))
-            if not os.path.exists(p):
-                continue
-            with open(p) as fh:
-                for row in csv.DictReader(fh):
-                    val = row.get(col, "")
-                    if val not in ("", "NaN"):
-                        v[int(row["name"][1:])] = float(val)
-        return v
     v = np.zeros(65536)
-    with open(os.path.join(W, "n16_v_%s_m8.csv" % label)) as fh:
+    with open(os.path.join(W, "n16_vh_%s_m8.csv" % label)) as fh:
         for row in csv.DictReader(fh):
             val = row.get(col, "")
             if val not in ("", "NaN"):

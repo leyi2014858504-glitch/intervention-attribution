@@ -4,14 +4,14 @@ not ambient NOx and not a full-day steady state)
 hdr weights: O3 1.0, NOx 1.0, CO 0.25, PAR 0.20, each normalised by its daily mean
 
 game                NOx    VOC    ISO      CO    KDIL    BGO3    V/N   L_NOx     MDA8       d3   resp%
-r_sat             16.00  12.00   1.00    40.0    1500    30.0   0.75   5.33    49.14    18.48    -1.6
-r_lim1             8.00  18.00   1.00    40.0    1500    30.0   2.25   2.67    79.58    37.24   -39.8
-dallas_2016w       2.73   0.50   0.00     1.0    2288     7.1   0.18   1.39    26.02    14.90   -25.6
-deerpark_2017s     0.50   4.24  10.00     1.0    2317     5.0   8.48   0.26    31.04    24.12   -19.9
+r_sat             16.00  12.00   1.00    40.0    1500    30.0   0.75   5.33    41.86    15.67    11.9
+r_lim1             8.00  18.00   1.00    40.0    1500    30.0   2.25   2.67    84.09    42.19   -39.1
+dallas_2016w       2.73   0.50   0.00     1.0    2288     5.0   0.18   1.39    26.60    15.34   -27.7
+deerpark_2017s     0.50   4.24  10.00     1.0    3318     5.0   8.48   0.37    30.37    23.55   -27.5
 
 Sector composition of the first-order mass (MDA8, ppb) and mixed share
 game                |m1|NOx    |m1|VOC    VOC share mixed share
-r_sat                 37.12     28.681        43.6%      99.4%
-r_lim1                14.43     25.543        63.9%      98.6%
-dallas_2016w           5.18      0.822        13.7%      96.2%
-deerpark_2017s         6.94      0.236         3.3%      45.1%
+r_sat                 48.05     30.184        38.6%      99.4%
+r_lim1                 9.56     39.197        80.4%      99.6%
+dallas_2016w           5.99      0.381         6.0%      97.7%
+deerpark_2017s         8.15      0.969        10.6%      89.7%

@@ -20,13 +20,11 @@ WIN = ("0-3", "3-6", "6-9", "9-12", "12-15", "15-18", "18-21", "21-24")
 
 def load(tag):
     v = np.full(1 << N, np.nan)
-    for k in range(1, 13):
-        p = os.path.join(D, "_kppwork", "n16_v_%s_m8_v2_%d.csv" % (tag, k))
-        with open(p) as fh:
-            for row in csv.DictReader(fh):
-                val = row.get("v_mda8", "")
-                if val not in ("", "NaN"):
-                    v[int(row["name"][1:])] = float(val)
+    with open(os.path.join(D, "_kppwork", "n16_vh_%s_m8.csv" % tag)) as fh:
+        for row in csv.DictReader(fh):
+            val = row.get("v_mda8", "")
+            if val not in ("", "NaN"):
+                v[int(row["name"][1:])] = float(val)
     return v
 
 

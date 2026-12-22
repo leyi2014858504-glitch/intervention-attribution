@@ -21,9 +21,9 @@ CFG = {
     "r_lim1":     dict(NOX=8.0, VOC=18.0, ISO=1.0, CO=40.0, KDIL=1500.0,
                        BGO3=30.0, BGNO2=5.0, BGCO=120.0),
     "dallas_2016w": dict(NOX=2.7312, VOC=0.50, ISO=0.0, CO=1.0, KDIL=2288.0,
-                         BGO3=7.0625, BGNO2=2.0, BGCO=222.1875),
-    "deerpark_2017s": dict(NOX=0.50, VOC=4.2406, ISO=10.0, CO=1.0, KDIL=2317.09,
-                           BGO3=5.0, BGNO2=2.0, BGCO=143.4375),
+                         BGO3=5.0, BGNO2=2.0, BGCO=222.1875),
+    "deerpark_2017s": dict(NOX=0.50, VOC=4.2406, ISO=10.0, CO=1.0, KDIL=3318.07,
+                           BGO3=5.0, BGNO2=2.0, BGCO=150.0),
 }
 IDX = np.arange(1 << N)
 K = np.array([bin(x).count("1") for x in IDX])
@@ -31,16 +31,11 @@ K = np.array([bin(x).count("1") for x in IDX])
 
 def load(game, col):
     v = np.zeros(1 << N)
-    if game in ("r_sat", "r_lim1"):
-        files = [os.path.join(W, "n16_v_%s_m8.csv" % game)]
-    else:
-        files = [os.path.join(W, "n16_v_%s_m8_%d.csv" % (game, j)) for j in range(1, 13)]
-    for p in files:
-        with open(p) as fh:
-            for row in csv.DictReader(fh):
-                val = row.get(col, "")
-                if val not in ("", "NaN"):
-                    v[int(row["name"][1:])] = float(val)
+    with open(os.path.join(W, "n16_vh_%s_m8.csv" % game)) as fh:
+        for row in csv.DictReader(fh):
+            val = row.get(col, "")
+            if val not in ("", "NaN"):
+                v[int(row["name"][1:])] = float(val)
     return v
 
 
