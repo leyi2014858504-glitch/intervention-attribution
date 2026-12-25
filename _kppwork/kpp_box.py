@@ -30,11 +30,11 @@ BASE_KEYS = ["TEND_S", "DT_S", "STATE_IN", "EMIS_NOX", "EMIS_VOC", "EMIS_ISO",
 # ... and the ones only the dummy build knows about.  "co" is the same dummy
 # build plus the third intervention sector (COW), i.e. the 12-player game;
 # "dummy" deliberately omits COW so its namelists stay 8-player.
-EXTRA_KEYS = {"dummy": ["DUMMYF", "CONSTJ", "C_H2O"],
-              "co": ["DUMMYF", "CONSTJ", "C_H2O", "COW"],
-              "anchor": ["DUMMYF", "CONSTJ", "C_H2O", "PHOT_SCALE", "PAR_FACTOR", "TOL_FACTOR", "XYL_FACTOR", "ISOP_FACTOR",
+EXTRA_KEYS = {"dummy": ["DUMMYF", "CONSTJ", "C_H2O", "RH_H2O"],
+              "co": ["DUMMYF", "CONSTJ", "C_H2O", "RH_H2O", "COW"],
+              "anchor": ["DUMMYF", "CONSTJ", "C_H2O", "RH_H2O", "PHOT_SCALE", "PAR_FACTOR", "TOL_FACTOR", "XYL_FACTOR", "ISOP_FACTOR",
                          "FRAC_PAR", "FRAC_TOL", "FRAC_XYL", "BGFRAC_PAR", "BGFRAC_TOL", "BGFRAC_XYL"],
-              "scale": ["DUMMYF", "CONSTJ", "C_H2O", "COW"]}
+              "scale": ["DUMMYF", "CONSTJ", "C_H2O", "RH_H2O", "COW"]}
 
 DEFAULTS = dict(
     TEND_S=259200.0, DT_S=300.0, STATE_IN="none",
@@ -46,7 +46,7 @@ DEFAULTS = dict(
     KDIL_DAY=1500.0, KDIL_NIGHT=86400.0,
     BG_O3=30.0, BG_NO2=5.0, BG_NO=1.0, BG_CO=120.0, BG_VOC=20.0, BG_ISO=0.2,
     TMIN_K=288.0, TMAX_K=301.0,
-    DUMMYF=True, CONSTJ=False, C_H2O=5.0e17, PHOT_SCALE=1.0,
+    DUMMYF=True, CONSTJ=False, C_H2O=5.0e17, RH_H2O=-1.0, PHOT_SCALE=1.0,
     PAR_FACTOR=1.0, TOL_FACTOR=1.0, XYL_FACTOR=1.0, ISOP_FACTOR=1.0,
     FRAC_PAR=0.55, FRAC_TOL=0.25, FRAC_XYL=0.20,
     BGFRAC_PAR=0.50, BGFRAC_TOL=0.25, BGFRAC_XYL=0.25,

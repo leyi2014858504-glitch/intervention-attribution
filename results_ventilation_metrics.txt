@@ -1,0 +1,28 @@
+Ventilation metrics from the campaign meteorology (10 m wind, BL height)
+VI = u*H;  tau = L/u;  ACH = u/L
+day 07-19 local, night 19-07 local
+
+========================================================================
+dallas_2016w  (n day 168, night 168)
+  day   u 3.4 m/s   H 520 m   VI 1547 m2/s
+  night u 2.8 m/s   H 338 m   VI 998 m2/s
+  L(km)     tau_day  tau_night    ACH_day
+  5          1469 s     1782 s      2.5 /h
+  10         2939 s     3564 s      1.2 /h
+  20         5878 s     7129 s      0.6 /h
+  fitted tau_day 2288 s -> implied footprint L = 7.8 km
+  synthetic tau_day 1500 s -> implied footprint L = 5.1 km
+  model tau_night 86400 s at u_night -> implied L = 242 km
+
+========================================================================
+deerpark_2017s  (n day 168, night 168)
+  day   u 3.5 m/s   H 755 m   VI 2386 m2/s
+  night u 2.4 m/s   H 230 m   VI 465 m2/s
+  L(km)     tau_day  tau_night    ACH_day
+  5          1440 s     2069 s      2.5 /h
+  10         2880 s     4138 s      1.2 /h
+  20         5760 s     8276 s      0.6 /h
+  fitted tau_day 2317 s -> implied footprint L = 8.0 km
+  synthetic tau_day 1500 s -> implied footprint L = 5.2 km
+  model tau_night 86400 s at u_night -> implied L = 209 km
+

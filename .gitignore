@@ -181,3 +181,27 @@ _kppwork/scen_list.txt
 # analysis logs written by the rerun harness
 /_kppwork/an_*.log
 /_kppwork/fit_*.log
+
+# ---------------------------------------- repository tidy (2026-12-24)
+# one-off probe scripts, screenshots and scratch dumps moved out of the
+# pipeline tree; kept on disk for provenance, not versioned
+/_kppwork/scratch/
+# superseded material: old 5e18 diagnostics, template downloads, annotated
+# drafts and reference dumps
+/_archive/
+/*.docx
+/texput.log
+*.log
+# LaTeX build artifacts
+*.aux
+*.blg
+*.bbl
+*.spl
+*.synctex.gz
+# manuscript and submission trees (sources are kept with the submission,
+# not in this repository; see README)
+/ems_submission/
+/acp_submission/
+/aas_submission/
+/npj_submission/
+/aas_template/

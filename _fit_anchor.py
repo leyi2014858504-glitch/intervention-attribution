@@ -34,6 +34,10 @@ import kpp_box
 D = "/mnt/d/atmos"
 TARGETS = [("o3", "O3", 1.0), ("nox", "NOx", 1.0), ("co", "CO", 0.25), ("par", "PAR", 0.20)]
 
+# RH_H2O >= 0 prescribes water vapour at that relative humidity, evaluated at
+# the model temperature (Buck saturation pressure); -1 keeps C_H2O fixed.
+RH_H2O = float(os.environ.get("RH_H2O", "-1"))
+
 
 def read_obs(label):
     path = os.path.join(D, f"obs_{label}_cb05.csv")
@@ -84,7 +88,7 @@ def make_cost(label, obs, scale, tmin, tmax, tau, verbose=False):
                    EMIS_CO=emis_co, KDIL_DAY=kdil_day, KDIL_NIGHT=kdil_night,
                    BG_O3=bg_o3, BG_CO=bg_co,
                    BG_NO2=2.0, BG_NO=0.5, BG_VOC=20.0, BG_ISO=0.2,
-                   TMIN_K=tmin, TMAX_K=tmax)
+                   TMIN_K=tmin, TMAX_K=tmax, RH_H2O=RH_H2O)
         try:
             m = kpp_box.run_scenario(cfg, "fitrun", "anchor")
         except Exception:

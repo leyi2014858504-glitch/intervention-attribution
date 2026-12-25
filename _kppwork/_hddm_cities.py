@@ -24,6 +24,8 @@ import os
 
 import numpy as np
 
+from _hddm_base import apply_singles, load_base
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "results_hddm_cities.txt")
 DELTA = 0.05
@@ -95,7 +97,8 @@ def main():
     summary = []
     stats = []
     for label in LABELS:
-        frac = load_frac(label)
+        frac = apply_singles(load_frac(label), label)
+        bfix = load_base(label)
         raw, base_abs = load_truth(label)
         truth = raw
         if len(frac) != 512 or len(raw) != 1 << NPLAY:
@@ -110,7 +113,7 @@ def main():
             j = 1 if col == "v_mda8" else 0
             b = base_abs[j]
             tp = np.array([truth[m][j] - b for m in masks])
-            cen = b
+            cen = bfix[j]
             d1, d2 = derivatives(frac, cen, j)
             p1 = -(M @ d1)
             p2 = p1 + 0.5 * np.einsum("mi,ik,mk->m", M, d2, M)

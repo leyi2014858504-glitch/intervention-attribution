@@ -20,6 +20,8 @@ import os
 
 import numpy as np
 
+from _hddm_base import apply_singles, load_base
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "results_hddm_amplitude.txt")
 DELTA = 0.05
@@ -82,7 +84,8 @@ def main():
     add("")
 
     for label in LABELS:
-        frac = load_frac(label)
+        frac = apply_singles(load_frac(label), label)
+        bfix = load_base(label)
         raw, base_abs = load_truth(label)
         if len(frac) != 512 or len(raw) != 1 << NPLAY:
             add("!! %s incomplete -- skipped" % label)
@@ -95,7 +98,7 @@ def main():
         for j, mname in ((1, "MDA8"), (0, "d3_mean")):
             b = base_abs[j]
             tp = np.array([raw[m][j] - b for m in masks])
-            d1, d2 = derivatives(frac, b, j)
+            d1, d2 = derivatives(frac, bfix[j], j)
             p1 = -(M @ d1)
             p2 = p1 + 0.5 * np.einsum("mi,ik,mk->m", M, d2, M)
             scale = np.abs(tp).max() or 1.0

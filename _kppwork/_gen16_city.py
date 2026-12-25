@@ -57,6 +57,22 @@ def read_met_tminmax(label):
     return min(T) + 273.15, max(T) + 273.15
 
 
+def read_met_rh(label):
+    """Mean observed relative humidity (%) of the anchored slice."""
+    path = os.path.join(D, "met_%s.csv" % label)
+    rh = []
+    with open(path) as fh:
+        for r in fh:
+            p = r.strip().split(",")
+            if p[0] == "time":
+                continue
+            try:
+                rh.append(float(p[2]))
+            except (ValueError, IndexError):
+                pass
+    return sum(rh) / len(rh)
+
+
 def cfg_of(mask):
     """mask -> RUNCFG overrides.  Set bit = player OFF."""
     nox = [0.0 if (mask >> w) & 1 else 1.0 for w in range(NWIN)]
@@ -71,6 +87,11 @@ def build_base(label):
     # backgrounds the fit's cost function sets (see _dallas_lvg.py / _deerpark_lvg.py)
     base.update(BG_NO2=2.0, BG_NO=0.5, BG_VOC=20.0, BG_ISO=0.2,
                 TMIN_K=tmin, TMAX_K=tmax)
+    # Dallas runs below ~10 C for most of the slice, where a fixed 2.0 % H2O
+    # would be 1.7-3.8x saturation.  Prescribe the observed mean RH instead;
+    # Deer Park keeps the fixed C_H2O = 5e17 (its 2.0 % is 44-87 % RH).
+    if label.startswith("dallas"):
+        base["RH_H2O"] = read_met_rh(label)
     return base, anchor
 
 

@@ -28,9 +28,10 @@ touch cb05_Main.f90
 
 python3 - <<'PY'
 s = open('cb05_Main.f90').read()
-for key in ("FRAC_PAR = 0.55d0", "FRAC_TOL = 0.25d0", "FRAC_XYL = 0.20d0",
-            "E_PNA  = 0.00d0", "C_H2O  = 5.0d+17", "PHOT_SCALE = 1.0d0"):
-    assert key in s, key
+import re
+for pat in (r"FRAC_PAR\s*=\s*0\.55d0", r"FRAC_TOL\s*=\s*0\.25d0", r"FRAC_XYL\s*=\s*0\.20d0",
+            r"E_PNA\s*=\s*0\.00d0", r"C_H2O\s*=\s*5\.0d\+17", r"PHOT_SCALE\s*=\s*1\.0d0"):
+    assert re.search(pat, s), pat
 print("anchor driver checked: knobs at 55/25/20, no PNA, C_H2O = 5e17")
 PY
 

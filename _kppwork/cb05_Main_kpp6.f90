@@ -42,12 +42,13 @@ PROGRAM cb05_Driver
       REAL(kind=dp)    :: NOXW(4), VOCW(4), COW(4)
       LOGICAL          :: WKEND, DUMMYF, CONSTJ
       REAL(kind=dp)    :: C_H2O
+      REAL(kind=dp)    :: RH_H2O
       REAL(kind=dp)    :: KDIL_DAY, KDIL_NIGHT
       REAL(kind=dp)    :: BG_O3, BG_NO2, BG_NO, BG_CO, BG_VOC, BG_ISO
       REAL(kind=dp)    :: TMIN_K, TMAX_K
       NAMELIST /RUNCFG/ TEND_S, DT_S, STATE_IN, &
            EMIS_NOX, EMIS_VOC, EMIS_ISO, EMIS_CO, &
-           NOX_FACTOR, VOC_FACTOR, NOXW, VOCW, COW, WKEND, DUMMYF, CONSTJ, C_H2O, &
+           NOX_FACTOR, VOC_FACTOR, NOXW, VOCW, COW, WKEND, DUMMYF, CONSTJ, C_H2O, RH_H2O, &
            KDIL_DAY, KDIL_NIGHT, &
            BG_O3, BG_NO2, BG_NO, BG_CO, BG_VOC, BG_ISO, &
            TMIN_K, TMAX_K
@@ -60,6 +61,7 @@ PROGRAM cb05_Driver
       REAL(kind=dp) :: SV, T, T0, HH, SDAY, PPB2N
       REAL(kind=dp) :: ENOX, EVOCE, EISOE, tmpd
       REAL(kind=dp) :: JNOON(17), DVAL(NSPEC), RSTATE(20)
+      REAL(kind=dp) :: TC, ESAT
       INTEGER :: ICNTRL(20)
       REAL(kind=dp) :: RCNTRL(20)
       REAL(kind=dp) :: GA
@@ -81,6 +83,7 @@ PROGRAM cb05_Driver
       DUMMYF = .TRUE.
       CONSTJ = .FALSE.
       C_H2O  = 5.0d+17
+      RH_H2O = -1.0d0
       KDIL_DAY   = 1500.0d0
       KDIL_NIGHT = 24.0d0*3600.0d0
       BG_O3  = 30.0d0
@@ -248,7 +251,14 @@ kron: DO WHILE (T < TEND)
         END IF
 
 !~~~~> keep the fixed-species block consistent with the forcing
-        C(ind_H2O)  = C_H2O
+        IF (RH_H2O >= 0.0d0) THEN
+!          water vapour at the prescribed relative humidity (Buck, kPa)
+           TC   = TEMP - 273.15d0
+           ESAT = 0.61121d0*EXP((18.678d0 - TC/234.5d0)*TC/(257.14d0 + TC))
+           C(ind_H2O) = (RH_H2O/100.0d0)*(ESAT/101.325d0)*C_M
+        ELSE
+           C(ind_H2O) = C_H2O
+        END IF
         C(ind_M)    = C_M
         C(ind_FSRC) = 1.0d0
         C(ind_FBCK) = 1.0d0

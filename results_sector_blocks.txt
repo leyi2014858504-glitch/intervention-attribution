@@ -1,0 +1,13 @@
+Sector-level sufficiency check (MDA8, ppb), canonical n=16 tables
+block = all eight windows of one sector switched off together
+
+game           NOx block VOC block       sum     joint interaction   singles
+dallas_2016w      -7.265    -0.702    -7.967    -7.287     +0.680    -2.111
+   single sums: NOx -1.289   VOC -0.822   all -2.111   (joint minus all-singles -5.175)
+deerpark_2017s    -6.396    +0.380    -6.016    -6.250     -0.234    -6.707
+   single sums: NOx -6.943   VOC +0.236   all -6.707   (joint minus all-singles +0.457)
+r_sat             -0.014   -21.202   -21.217    -1.217    +19.999    +7.565
+   single sums: NOx +36.247   VOC -28.681   all +7.565   (joint minus all-singles -8.782)
+r_lim1           -30.096   -36.568   -66.664   -31.657    +35.007   -39.974
+   single sums: NOx -14.431   VOC -25.543   all -39.974   (joint minus all-singles +8.317)
+

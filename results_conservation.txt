@@ -1,0 +1,23 @@
+G3 elemental conservation check (closed 24-h box, cb05_Main.f90)
+t0:   D:\atmos\_kppwork\g3\cb05_t0.dat
+tend: D:\atmos\_kppwork\g3\cb05_tend.dat
+eqn:  D:\atmos\_kppwork\cb05_sorg_aq.eqn
+species: 102; active chemical reactions: 191 (304 total, 113 forcing excluded)
+
+Stoichiometric check of the element vectors on active reactions
+  N: unbalanced reactions 0/191, max |S^T m| = 5.551e-17, norm = 6.799e-17
+  C: unbalanced reactions 84/191, max |S^T m| = 20.481, norm = 34.473
+
+Total nitrogen (molecules/cm3)
+  t0   = 1.457774500000e+12
+  tend = 1.457774499511e+12
+  dN   = -4.885461e+02
+  relative closure error = -3.351315e-10  (-3.351315e-08 %)
+
+Total carbon, gas + SOA tracers (standard lumped-species C counts, molecules C/cm3)
+  t0   = 1.143170000000e+14
+  tend = 1.094237099628e+14
+  dC   = -4.893290e+12
+  relative closure error = -4.280457e-02  (-4.280 %)
+  carbon in SOA tracers at tend = 6.948214e+12 (6.35% of tend C)
+  gas-phase-only (no SOA tracers): t0 = 1.143170000000e+14, tend = 1.024754954719e+14, relative = -1.035848e-01 (-10.358 %)

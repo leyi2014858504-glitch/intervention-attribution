@@ -31,29 +31,29 @@ worst 8 coalitions by HDDM-2 relative error:
 
 ================================================================================================
 dallas_2016w   METRIC = d3_mean   max|truth| = 8.556   dominant player = NOx 18-21
-overall: flip1 = 12.05%  flip2 = 69.49%  median err1 = 9.7%  median err2 = 748.0%
+overall: flip1 = 12.02%  flip2 = 0.76%  median err1 = 9.7%  median err2 = 3.5%
 ================================================================================================
 structure                                n_coal   f1_std    lift1 |   n_coal   f2_std    lift2
-contains NOx 6-9 (bit 2)                  32768   10.48%   -1.57 |    32768   70.82%   +1.34
-contains VOC 6-9 (bit 10)                 32768   11.23%   -0.82 |    32768   67.40%   -2.09
-contains either 6-9 window                49152   11.25%   -0.80 |    49152   69.30%   -0.19
-contains dominant player bit 6 (NOx 18-21)    32768    4.14%   -7.91 |    32768   94.12%  +24.63
-contains any 6-15 h window                65280   12.07%   +0.02 |    65280   69.35%   -0.14
-mixed species (NOx and VOC)               65025   12.04%   -0.01 |    65025   69.72%   +0.23
-NOx only                                    255    9.29%   -2.76 |      255   87.74%  +18.26
-VOC only                                    255    0.00%  -12.05 |      255    0.00%  -69.49
-contains all four daytime NOx windows      4096   39.45%  +27.40 |     4096   33.80%  -35.69
-  (baseline standardised: flip1 = 12.05%, flip2 = 69.49%)
+contains NOx 6-9 (bit 2)                  32768   10.46%   -1.56 |    32768    1.53%   +0.77
+contains VOC 6-9 (bit 10)                 32768   11.19%   -0.83 |    32768    0.63%   -0.13
+contains either 6-9 window                49152   11.22%   -0.79 |    49152    1.01%   +0.24
+contains dominant player bit 6 (NOx 18-21)    32768    4.14%   -7.88 |    32768    1.48%   +0.72
+contains any 6-15 h window                65280   12.04%   +0.02 |    65280    0.76%   +0.00
+mixed species (NOx and VOC)               65025   12.01%   -0.01 |    65025    0.76%   -0.00
+NOx only                                    255    9.29%   -2.73 |      255    0.40%   -0.37
+VOC only                                    255    0.00%  -12.02 |      255    0.00%   -0.76
+contains all four daytime NOx windows      4096   39.45%  +27.44 |     4096    0.00%   -0.76
+  (baseline standardised: flip1 = 12.02%, flip2 = 0.76%)
 
 worst 8 coalitions by HDDM-2 relative error:
-  err=1469.1%  k=16  truth= +0.837  hd2=-124.854  flip=Y   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 9-12, NOx 12-15, NOx 15-18, NOx 18-21, NOx 21-24, VOC 0-3, VOC 3-6, VOC 6-9, VOC 9-12, VOC 12-15, VOC 15-18, VOC 18-21, VOC 21-24}
-  err=1400.6%  k=15  truth= +0.747  hd2=-119.083  flip=Y   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 9-12, NOx 12-15, NOx 18-21, NOx 21-24, VOC 0-3, VOC 3-6, VOC 6-9, VOC 9-12, VOC 12-15, VOC 15-18, VOC 18-21, VOC 21-24}
-  err=1397.6%  k=15  truth= -1.328  hd2=-120.902  flip=-   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 9-12, NOx 12-15, NOx 15-18, NOx 21-24, VOC 0-3, VOC 3-6, VOC 6-9, VOC 9-12, VOC 12-15, VOC 15-18, VOC 18-21, VOC 21-24}
-  err=1396.5%  k=15  truth= +2.551  hd2=-116.928  flip=Y   {NOx 0-3, NOx 3-6, NOx 9-12, NOx 12-15, NOx 15-18, NOx 18-21, NOx 21-24, VOC 0-3, VOC 3-6, VOC 6-9, VOC 9-12, VOC 12-15, VOC 15-18, VOC 18-21, VOC 21-24}
-  err=1392.6%  k=15  truth= +2.866  hd2=-116.284  flip=Y   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 12-15, NOx 15-18, NOx 18-21, NOx 21-24, VOC 0-3, VOC 3-6, VOC 6-9, VOC 9-12, VOC 12-15, VOC 15-18, VOC 18-21, VOC 21-24}
-  err=1391.7%  k=15  truth= +1.786  hd2=-117.282  flip=Y   {NOx 0-3, NOx 6-9, NOx 9-12, NOx 12-15, NOx 15-18, NOx 18-21, NOx 21-24, VOC 0-3, VOC 3-6, VOC 6-9, VOC 9-12, VOC 12-15, VOC 15-18, VOC 18-21, VOC 21-24}
-  err=1388.7%  k=15  truth= +1.238  hd2=-117.578  flip=Y   {NOx 3-6, NOx 6-9, NOx 9-12, NOx 12-15, NOx 15-18, NOx 18-21, NOx 21-24, VOC 0-3, VOC 3-6, VOC 6-9, VOC 9-12, VOC 12-15, VOC 15-18, VOC 18-21, VOC 21-24}
-  err=1388.4%  k=15  truth= +0.717  hd2=-118.068  flip=Y   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 9-12, NOx 12-15, NOx 15-18, NOx 18-21, VOC 0-3, VOC 3-6, VOC 6-9, VOC 9-12, VOC 12-15, VOC 15-18, VOC 18-21, VOC 21-24}
+  err= 34.2%  k= 9  truth= +0.842  hd2= +3.771  flip=-   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 9-12, NOx 12-15, NOx 15-18, NOx 18-21, NOx 21-24, VOC 12-15}
+  err= 34.1%  k= 8  truth= +0.843  hd2= +3.761  flip=-   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 9-12, NOx 12-15, NOx 15-18, NOx 18-21, NOx 21-24}
+  err= 33.7%  k=10  truth= +0.842  hd2= +3.725  flip=-   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 9-12, NOx 12-15, NOx 15-18, NOx 18-21, NOx 21-24, VOC 9-12, VOC 12-15}
+  err= 33.6%  k= 9  truth= +0.843  hd2= +3.717  flip=-   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 9-12, NOx 12-15, NOx 15-18, NOx 18-21, NOx 21-24, VOC 9-12}
+  err= 33.6%  k=10  truth= +0.842  hd2= +3.714  flip=-   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 9-12, NOx 12-15, NOx 15-18, NOx 18-21, NOx 21-24, VOC 0-3, VOC 12-15}
+  err= 33.6%  k=10  truth= +0.842  hd2= +3.714  flip=-   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 9-12, NOx 12-15, NOx 15-18, NOx 18-21, NOx 21-24, VOC 12-15, VOC 21-24}
+  err= 33.5%  k= 9  truth= +0.843  hd2= +3.705  flip=-   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 9-12, NOx 12-15, NOx 15-18, NOx 18-21, NOx 21-24, VOC 0-3}
+  err= 33.4%  k= 9  truth= +0.843  hd2= +3.704  flip=-   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 9-12, NOx 12-15, NOx 15-18, NOx 18-21, NOx 21-24, VOC 21-24}
 
 ================================================================================================
 deerpark_2017s   METRIC = MDA8   max|truth| = 8.358   dominant player = NOx 6-9
@@ -83,27 +83,27 @@ worst 8 coalitions by HDDM-2 relative error:
 
 ================================================================================================
 deerpark_2017s   METRIC = d3_mean   max|truth| = 4.793   dominant player = NOx 6-9
-overall: flip1 = 0.03%  flip2 = 0.14%  median err1 = 4.8%  median err2 = 986.0%
+overall: flip1 = 0.02%  flip2 = 0.00%  median err1 = 4.7%  median err2 = 1.0%
 ================================================================================================
 structure                                n_coal   f1_std    lift1 |   n_coal   f2_std    lift2
-contains NOx 6-9 (bit 2)                  32768    0.00%   -0.03 |    32768    0.00%   -0.14
-contains VOC 6-9 (bit 10)                 32768    0.00%   -0.03 |    32768    0.04%   -0.11
-contains either 6-9 window                49152    0.00%   -0.03 |    49152    0.02%   -0.12
-contains dominant player bit 2 (NOx 6-9)    32768    0.00%   -0.03 |    32768    0.00%   -0.14
-contains any 6-15 h window                65280    0.03%   +0.00 |    65280    0.11%   -0.04
-mixed species (NOx and VOC)               65025    0.03%   +0.00 |    65025    0.16%   +0.02
-NOx only                                    255    0.00%   -0.03 |      255    0.08%   -0.06
-VOC only                                    255    0.00%   -0.03 |      255    0.00%   -0.14
-contains all four daytime NOx windows      4096    0.00%   -0.03 |     4096    0.00%   -0.14
-  (baseline standardised: flip1 = 0.03%, flip2 = 0.14%)
+contains NOx 6-9 (bit 2)                  32768    0.00%   -0.02 |    32768    0.00%   +0.00
+contains VOC 6-9 (bit 10)                 32768    0.00%   -0.02 |    32768    0.00%   +0.00
+contains either 6-9 window                49152    0.00%   -0.02 |    49152    0.00%   +0.00
+contains dominant player bit 2 (NOx 6-9)    32768    0.00%   -0.02 |    32768    0.00%   +0.00
+contains any 6-15 h window                65280    0.02%   +0.00 |    65280    0.00%   +0.00
+mixed species (NOx and VOC)               65025    0.02%   +0.00 |    65025    0.00%   +0.00
+NOx only                                    255    0.00%   -0.02 |      255    0.00%   +0.00
+VOC only                                    255    0.00%   -0.02 |      255    0.00%   +0.00
+contains all four daytime NOx windows      4096    0.00%   -0.02 |     4096    0.00%   +0.00
+  (baseline standardised: flip1 = 0.02%, flip2 = 0.00%)
 
 worst 8 coalitions by HDDM-2 relative error:
-  err=1972.2%  k=16  truth= -4.533  hd2=-99.069  flip=-   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 9-12, NOx 12-15, NOx 15-18, NOx 18-21, NOx 21-24, VOC 0-3, VOC 3-6, VOC 6-9, VOC 9-12, VOC 12-15, VOC 15-18, VOC 18-21, VOC 21-24}
-  err=1850.0%  k=15  truth= -4.413  hd2=-93.090  flip=-   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 9-12, NOx 12-15, NOx 15-18, NOx 18-21, NOx 21-24, VOC 0-3, VOC 3-6, VOC 6-9, VOC 9-12, VOC 15-18, VOC 18-21, VOC 21-24}
-  err=1849.5%  k=15  truth= -3.146  hd2=-91.797  flip=-   {NOx 0-3, NOx 3-6, NOx 9-12, NOx 12-15, NOx 15-18, NOx 18-21, NOx 21-24, VOC 0-3, VOC 3-6, VOC 6-9, VOC 9-12, VOC 12-15, VOC 15-18, VOC 18-21, VOC 21-24}
-  err=1849.3%  k=15  truth= -4.360  hd2=-93.005  flip=-   {NOx 3-6, NOx 6-9, NOx 9-12, NOx 12-15, NOx 15-18, NOx 18-21, NOx 21-24, VOC 0-3, VOC 3-6, VOC 6-9, VOC 9-12, VOC 12-15, VOC 15-18, VOC 18-21, VOC 21-24}
-  err=1849.2%  k=15  truth= -4.447  hd2=-93.085  flip=-   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 9-12, NOx 12-15, NOx 15-18, NOx 18-21, NOx 21-24, VOC 0-3, VOC 3-6, VOC 6-9, VOC 12-15, VOC 15-18, VOC 18-21, VOC 21-24}
-  err=1849.2%  k=15  truth= -4.459  hd2=-93.095  flip=-   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 9-12, NOx 12-15, NOx 15-18, NOx 18-21, NOx 21-24, VOC 0-3, VOC 3-6, VOC 6-9, VOC 9-12, VOC 12-15, VOC 18-21, VOC 21-24}
-  err=1849.1%  k=15  truth= -3.816  hd2=-92.451  flip=-   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 12-15, NOx 15-18, NOx 18-21, NOx 21-24, VOC 0-3, VOC 3-6, VOC 6-9, VOC 9-12, VOC 12-15, VOC 15-18, VOC 18-21, VOC 21-24}
-  err=1849.0%  k=15  truth= -4.501  hd2=-93.128  flip=-   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 9-12, NOx 12-15, NOx 15-18, NOx 18-21, VOC 0-3, VOC 3-6, VOC 6-9, VOC 9-12, VOC 12-15, VOC 15-18, VOC 18-21, VOC 21-24}
+  err= 15.0%  k= 8  truth= -1.766  hd2= -1.047  flip=-   {VOC 0-3, VOC 3-6, VOC 6-9, VOC 9-12, VOC 12-15, VOC 15-18, VOC 18-21, VOC 21-24}
+  err= 14.7%  k= 9  truth= -2.893  hd2= -2.187  flip=-   {NOx 12-15, VOC 0-3, VOC 3-6, VOC 6-9, VOC 9-12, VOC 12-15, VOC 15-18, VOC 18-21, VOC 21-24}
+  err= 13.9%  k= 9  truth= -1.660  hd2= -0.996  flip=-   {NOx 21-24, VOC 0-3, VOC 3-6, VOC 6-9, VOC 9-12, VOC 12-15, VOC 15-18, VOC 18-21, VOC 21-24}
+  err= 13.1%  k=10  truth= -2.781  hd2= -2.151  flip=-   {NOx 12-15, NOx 21-24, VOC 0-3, VOC 3-6, VOC 6-9, VOC 9-12, VOC 12-15, VOC 15-18, VOC 18-21, VOC 21-24}
+  err= 12.8%  k= 9  truth= -1.705  hd2= -1.090  flip=-   {NOx 15-18, VOC 0-3, VOC 3-6, VOC 6-9, VOC 9-12, VOC 12-15, VOC 15-18, VOC 18-21, VOC 21-24}
+  err= 12.6%  k=10  truth= -2.882  hd2= -2.278  flip=-   {NOx 12-15, NOx 15-18, VOC 0-3, VOC 3-6, VOC 6-9, VOC 9-12, VOC 12-15, VOC 15-18, VOC 18-21, VOC 21-24}
+  err= 12.6%  k= 9  truth= -2.220  hd2= -1.617  flip=-   {NOx 9-12, VOC 0-3, VOC 3-6, VOC 6-9, VOC 9-12, VOC 12-15, VOC 15-18, VOC 18-21, VOC 21-24}
+  err= 12.3%  k=10  truth= -3.369  hd2= -2.778  flip=-   {NOx 9-12, NOx 12-15, VOC 0-3, VOC 3-6, VOC 6-9, VOC 9-12, VOC 12-15, VOC 15-18, VOC 18-21, VOC 21-24}
 

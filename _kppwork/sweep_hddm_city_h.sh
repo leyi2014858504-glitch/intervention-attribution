@@ -11,7 +11,7 @@ NW=${NW:-12}
 # back once the label finishes.
 OUT=${OUT_DIR:-/root/hm_out}
 mkdir -p $OUT
-LABELS="dallas_2016w deerpark_2017s"
+LABELS=${LABELS:-"dallas_2016w deerpark_2017s"}
 
 if [ "${1:-}" = "runall" ]; then
   for T in $LABELS; do

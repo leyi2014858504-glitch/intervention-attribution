@@ -1,0 +1,13 @@
+r_lim1 CO single-window finite effects (MDA8)
+base MDA8 = 79.579918
+
+CO 0-3  D_finite = -0.037469
+CO 3-6  D_finite = -0.046783
+CO 6-9  D_finite = -0.145700
+CO 9-12  D_finite = -0.027206
+CO 12-15  D_finite = -0.030054
+CO 15-18  D_finite = -0.051728
+CO 18-21  D_finite = -0.089101
+CO 21-24  D_finite = -0.037477
+
+CO d_i: -0.037 -0.047 -0.146 -0.027 -0.030 -0.052 -0.089 -0.037

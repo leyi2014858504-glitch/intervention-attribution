@@ -27,6 +27,8 @@ a host beyond the 0-D box.
 | `met_*.csv` | hourly meteorology per city-season (Open-Meteo): T2m, RH, pressure, wind, shortwave, boundary-layer height |
 | `obs_*_cb05.csv` | observation composites routed to CB05 species (PAMS speciated VOC + NOx/O3) per city-season |
 | `results_*.txt` | one file per reported diagnostic, written by the scripts below |
+| `_kppwork/scratch/` | one-off probe scripts, screenshots and scratch dumps moved out of the pipeline tree in the 2026-12 tidy; kept on disk for provenance, not part of the released pipeline |
+| `_archive/` | superseded material (5e18-era diagnostics, template downloads, annotated drafts); not used by any current result |
 | `_*`-prefixed files | scratch probes and one-off diagnostics; not part of the pipeline |
 
 ## Exact tables included
@@ -38,6 +40,7 @@ a host beyond the 0-D box.
 | `_kppwork/co_vh_m8_*.csv` | the same n = 12 game at 3-h resolution, hourly MDA8 shards behind the spectral ladder figure |
 | `_kppwork/n16_vh_*.csv`, `co_vh_m8_*.csv` | the released n = 16 and n = 12 hourly oracles; the n = 8 game of the ladder is the 6-h sub-lattice of `n16_vh_*` (paired 3-h windows). The superseded 5e18 `n16_v_*` / `co_v_m8_*` / `co_v.csv` / `mobius_v_dummy.csv` tables were removed from the repository |
 | `_kppwork/hddm_h_v_*.csv` | 512 central-difference runs per city slice (16 players × {1±δ}, plus 120 pairs × 4 corners, δ = 0.05), hourly MDA8 |
+| `_kppwork/hddm_h_base_*.csv`, `_kppwork/hddm_h_single_*.csv` | re-runs of the all-on state and the 32 single-window cases with the production d3 metric (mean of hourly means h48–h71). The first campaign pass stored `v_ppb` as the mean of all 5-min rows with t ≥ 48 h, a 0.015–0.020 ppb offset that contaminated the diagonal second difference; the cross terms are unaffected because a constant offset cancels |
 | `results_three_kernels_players.csv` | Shapley / time-first Owen / species-first Owen per player, four games |
 | `results_optimal_plan.csv` | exact budget-constrained optimum per game and budget pair |
 
@@ -114,6 +117,7 @@ All four `n16_vh_*` oracles and the `hddm_h_v_*` Taylor sets were produced with:
 | script | role |
 |---|---|
 | `_ddm_predictions.py`, `_ddm_step.py` | per-window T1 / T2 predictions from the 512 fractional runs; step-size check |
+| `_hddm_base.py`, `rerun_hddm_baseline_h.sh` | production d3 baseline for the city audit: re-runs the all-on state and the 32 single-window cases and writes `hddm_h_base_*.csv` / `hddm_h_single_*.csv`; `_hddm_cities.py`, `_hddm_strata.py` and `_hddm_amplitude.py` read them for the diagonal second difference |
 | `_hddm_cities.py`, `_hddm_amplitude.py`, `_hddm_strata.py` | T1/T2 scored on every coalition of the city games; error dependence on package composition |
 | `_frozen_window_check.py`, `_frozen_rho.py`, `_frozen_base.py` | validity of the frozen maximizing-window approximation |
 | `_error_structure.py`, `_single_vs_joint.py` | structure of the local error; single-window vs joint response |
@@ -131,6 +135,7 @@ All four `n16_vh_*` oracles and the `hddm_h_v_*` Taylor sets were produced with:
 | `_kernel_spread.py`, `_tail_impute.py`, `_mlmc.py`, `_mlmc_levels.py` | kernel discretisation spread, tail treatment, multi-level sampling arithmetic |
 | `_skill_audit.py`, `_surrogate_cv.py`, `_baselines_city.py`, `_sampler_city.py` | greedy/surrogate baselines and their cross-validated skill |
 | `_diurnal_audit.py`, `_mda8_wincheck.py`, `_grid_check.sh`, `_d3_conv.py` | metric-convention and spin-up checks (window containment, 5-min grid, 288 vs 289-point daily mean) |
+| `_g3_conservation.py` | G3 closed-box elemental check from `cb05_Main.f90` dumps (`g3/cb05_t0.dat`, `g3/cb05_tend.dat`): stoichiometric validation of the N/C vectors and total C/N closure errors (`results_conservation.txt`) |
 
 ### Figures and manuscript build
 
@@ -163,7 +168,9 @@ All four `n16_vh_*` oracles and the `hddm_h_v_*` Taylor sets were produced with:
    `_gen_hddm_city.py` + `sweep_hddm_city_h.sh` → `hddm_h_v_*.csv`.
 3. Diagnostics: `_errv_full.py`, `_city_spectrum.py`, `_city_trunc.py`,
    `_optimal_plan.py`, `_hddm_cities.py` (each reads the released oracle tables,
-   zero chemistry runs).
+   zero chemistry runs). G3 elemental closure: the closed-box dumps in `_kppwork/g3/`
+   come from `cb05_Main.f90` (24 h, 1800-s step, fixed photolysis, no forcing);
+   `python _kppwork/_g3_conservation.py` reproduces `results_conservation.txt`.
 4. Figures: `make_figs.py` and the `_fig_*.py` drivers above; outputs go to
    `figs/`.
 5. Manuscript: `_build_aas.py`, `_build_aas_si.py` (LaTeX sources are kept with
