@@ -31,6 +31,7 @@ END{
   printf "%.6f",best
 }'
 
+rm -rf $TMP/chunks $TMP/logs $TMP/base $TMP/*_fix_*.csv /root/kpp7f*
 mkdir -p $TMP/chunks $TMP/logs
 
 # all-on baseline

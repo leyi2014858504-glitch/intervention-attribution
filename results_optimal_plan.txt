@@ -21,11 +21,11 @@ r_lim1
 ==========================================================================
 Dallas
   budget NOx<=10%, VOC<=35%
-    exact : NOx 12-15, VOC 6-9, VOC 9-12                          R_N 7.2%  R_V 32.7%  dMDA8 -4.004 ppb
-    greedy: NOx 12-15, VOC 9-12, VOC 12-15, VOC 15-18                           dMDA8 -3.958 ppb  (gap +0.045)
+    exact : NOx 12-15, VOC 6-9, VOC 9-12                          R_N 7.2%  R_V 32.7%  dMDA8 -4.093 ppb
+    greedy: NOx 12-15, VOC 9-12, VOC 12-15, VOC 15-18                           dMDA8 -4.055 ppb  (gap +0.038)
   budget NOx<=20%, VOC<=50%
-    exact : NOx 9-12, NOx 12-15, VOC 3-6, VOC 6-9, VOC 9-12, VOC 21-24  R_N 18.0%  R_V 48.5%  dMDA8 -4.633 ppb
-    greedy: NOx 9-12, NOx 12-15, VOC 3-6, VOC 6-9, VOC 9-12, VOC 12-15                dMDA8 -4.631 ppb  (gap +0.002)
+    exact : NOx 9-12, NOx 12-15, VOC 3-6, VOC 6-9, VOC 9-12, VOC 12-15  R_N 18.0%  R_V 47.7%  dMDA8 -4.733 ppb
+    greedy: NOx 9-12, NOx 12-15, VOC 3-6, VOC 6-9, VOC 9-12, VOC 12-15                dMDA8 -4.733 ppb  (gap +0.000)
 ==========================================================================
 Deer Park
   budget NOx<=10%, VOC<=35%

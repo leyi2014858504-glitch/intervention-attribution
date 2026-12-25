@@ -12,7 +12,9 @@ import sys
 
 import numpy as np
 
-W = r"D:\atmos\_kppwork"
+W = os.environ.get("KPPWORK") or (
+    "/mnt/d/atmos/_kppwork" if os.path.isdir("/mnt/d/atmos/_kppwork")
+    else r"D:\atmos\_kppwork")
 FULL = 1 << 16
 H0, H1 = 40, 71
 

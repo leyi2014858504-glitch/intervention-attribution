@@ -1,12 +1,12 @@
-Error structure, Dallas dallas_2016w, MDA8, refit anchor (max|truth| = 8.062 ppb)
+Error structure, Dallas dallas_2016w, MDA8, refit anchor (max|truth| = 8.182 ppb)
 
 (a) sign error by coalition class
   class                                             n     DDM-1    HDDM-2
   contains dominant window                      32768     0.00%     0.00%
-  omits dominant, contains morning NOx          16384    32.10%    48.10%
-  omits dominant, omits morning NOx             16383     3.50%     4.32%
+  omits dominant, contains morning NOx          16384    27.62%    38.78%
+  omits dominant, omits morning NOx             16383     2.91%     2.74%
 
 (b) median absolute error (ppb) by NOx windows off, VOC pooled
   metric         1       2       3       4       5       6       7       8      span
-  DDM-1       0.12    0.42    0.57    0.83    0.92    0.73    1.43    4.85      0.77x
-  HDDM-2      0.11    0.23    0.52    1.25    1.91    2.76    2.31    0.12      0.32x
+  DDM-1       0.05    0.42    0.60    0.83    0.88    0.89    1.87    5.34      0.82x
+  HDDM-2      0.05    0.23    0.38    0.97    1.82    2.57    2.14    0.29      0.30x

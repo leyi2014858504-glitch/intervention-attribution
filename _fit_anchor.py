@@ -193,7 +193,7 @@ def main():
         cfg = dict(EMIS_NOX=x[0], EMIS_VOC=x[1], EMIS_ISO=x[2], EMIS_CO=x[3],
                    KDIL_DAY=x[4], KDIL_NIGHT=x[5], BG_O3=x[6], BG_CO=x[7],
                    BG_NO2=2.0, BG_NO=0.5, BG_VOC=20.0, BG_ISO=0.2,
-                   TMIN_K=tmin, TMAX_K=tmax)
+                   TMIN_K=tmin, TMAX_K=tmax, RH_H2O=RH_H2O)
         m = kpp_box.run_scenario(cfg, "fitbest", "anchor")
         traj = m["traj"]
         # metrics() defaults to a 24 h cut; the campaign table's MDA8 is defined

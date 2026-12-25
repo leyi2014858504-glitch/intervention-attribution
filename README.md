@@ -73,9 +73,7 @@ runs).
 
 All four `n16_vh_*` oracles and the `hddm_h_v_*` Taylor sets were produced with:
 
-- **Water vapour** `C_H2O = 5.0e17` molecule cm^-3 (2.0% by volume, ~65% RH at 25 C),
-  entering the mechanism as an active reactant (O(1D)+H2O, N2O5 hydrolysis, HONO,
-  HO2+HO2+H2O). The earlier 5.0e18 default (20.4% by volume) is superseded.
+- **Water vapour**: `C_H2O = 5.0e17` molecule cm^-3 (2.0% by volume, ~65% RH at 25 C; 44-87% RH across Deer Park summer) for the synthetic games and `deerpark_2017s`. For winter `dallas_2016w`, a fixed 2.0% mixing ratio would exceed saturation below ~17.5 C, so the released Dallas table and HDDM set prescribe the observed 14-day mean relative humidity (`RH_H2O = 70.845%`) via the Buck saturation vapour pressure at model temperature. Water vapour enters the mechanism as an active reactant (O(1D)+H2O, N2O5 hydrolysis, HONO, HO2+HO2+H2O). The earlier 5.0e18 default (20.4% by volume) is superseded.
 - **VOC speciation** PAR 55% / TOL 25% / XYL 20% and **no primary PNA emission**
   (`E_PNA = 0`); PNA is formed inside the mechanism only. The superseded
   `cb05d_Main.f90` (50/25/20/5) is kept for history and is not a production source.

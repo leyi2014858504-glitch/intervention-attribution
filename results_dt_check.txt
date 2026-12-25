@@ -1,0 +1,11 @@
+Outer-step check of the all-on hourly MDA8 (production build kpp7,
+hourly means h=40..71 then 8-h rolling windows ending 48..71).
+
+dallas_2016w   production (300 s) all-on hourly MDA8 = 26.7776
+   DT= 150 s  MDA8 26.7720  dMDA8 -0.0057 ppb (-0.021%)
+   DT= 300 s  MDA8 26.7776  dMDA8 -0.0000 ppb (-0.000%)
+   DT= 600 s  MDA8 26.7863  dMDA8 +0.0087 ppb (+0.032%)
+deerpark_2017s production (300 s) all-on hourly MDA8 = 30.3736
+   DT= 150 s  MDA8 30.3628  dMDA8 -0.0108 ppb (-0.036%)
+   DT= 300 s  MDA8 30.3736  dMDA8 +0.0000 ppb (+0.000%)
+   DT= 600 s  MDA8 30.3883  dMDA8 +0.0148 ppb (+0.049%)

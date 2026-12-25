@@ -3,27 +3,27 @@ P_window  = 8 groups of 2 {NOx@w, VOC@w}       (time-first)
 P_species = 2 groups of 8 {all NOx}, {all VOC}  (species-first)
 trunc(q) = max_i |psi_i - psi_i^{<=q}| / max_i |psi_i|
 
-=== dallas_2016w  MDA8 ===   max|phi| = 4.4666
-  window   psi: NOx0=-0.354 NOx1=-0.455 NOx2=-0.331 NOx3=-1.165 ...  max|psi|=4.4527  eff-err=-4.09e-14
-           VOC0=-0.064 VOC1=-0.082 VOC2=-0.272 VOC3=-0.075
-  species  psi: NOx0=-0.414 NOx1=-0.539 NOx2=-0.552 NOx3=-1.254 ...  max|psi|=4.4893  eff-err=-3.55e-14
-           VOC0=-0.010 VOC1=-0.012 VOC2=-0.039 VOC3=-0.028
-  partition spread |psi_win - psi_spc|_max / max|phi| = 0.052
-  vs Shapley: |psi_win - phi| = 0.015   |psi_spc - phi| = 0.054
-  trunc(window ):q<=1    24.1%  q<=2    26.3%  q<=3    40.2%  q<=4    63.4%  q<=5   116.9%  q<=6   152.0%  q<=7   271.9%  q<=8   376.6%  q<=9   425.5%  q<=10  278.6%  q<=11  110.7%  q<=12   29.5%  q<=13    7.4%  q<=14    1.3%  q<=15    0.0%  q<=16    0.0%
-  trunc(species):q<=1    24.5%  q<=2    31.0%  q<=3    46.4%  q<=4    47.1%  q<=5    80.1%  q<=6   140.4%  q<=7   248.5%  q<=8   378.4%  q<=9   389.3%  q<=10  245.0%  q<=11  100.9%  q<=12   24.7%  q<=13    6.3%  q<=14    1.4%  q<=15    0.0%  q<=16    0.0%
-  trunc(shapley):q<=1    24.3%  q<=2    25.8%  q<=3    41.1%  q<=4    62.0%  q<=5   112.3%  q<=6   143.0%  q<=7   260.2%  q<=8   381.5%  q<=9   426.2%  q<=10  274.1%  q<=11  107.0%  q<=12   24.5%  q<=13    5.6%  q<=14    1.3%  q<=15    0.0%  q<=16    0.0%
+=== dallas_2016w  MDA8 ===   max|phi| = 4.5620
+  window   psi: NOx0=-0.361 NOx1=-0.451 NOx2=-0.369 NOx3=-1.152 ...  max|psi|=4.5450  eff-err=1.78e-14
+           VOC0=-0.059 VOC1=-0.077 VOC2=-0.259 VOC3=-0.073
+  species  psi: NOx0=-0.416 NOx1=-0.526 NOx2=-0.569 NOx3=-1.229 ...  max|psi|=4.5782  eff-err=-9.06e-14
+           VOC0=-0.011 VOC1=-0.013 VOC2=-0.043 VOC3=-0.030
+  partition spread |psi_win - psi_spc|_max / max|phi| = 0.047
+  vs Shapley: |psi_win - phi| = 0.013   |psi_spc - phi| = 0.048
+  trunc(window ):q<=1    25.7%  q<=2    15.8%  q<=3    44.6%  q<=4    19.0%  q<=5    47.8%  q<=6   130.8%  q<=7   171.4%  q<=8   167.7%  q<=9   225.4%  q<=10  217.2%  q<=11  117.6%  q<=12   31.6%  q<=13    6.4%  q<=14    3.4%  q<=15    0.7%  q<=16    0.0%
+  trunc(species):q<=1    26.1%  q<=2    20.1%  q<=3    52.8%  q<=4    19.4%  q<=5    60.4%  q<=6   114.9%  q<=7   159.3%  q<=8   177.6%  q<=9   239.9%  q<=10  200.5%  q<=11  120.6%  q<=12   39.8%  q<=13    6.3%  q<=14    3.3%  q<=15    0.7%  q<=16    0.0%
+  trunc(shapley):q<=1    25.9%  q<=2    15.3%  q<=3    44.3%  q<=4    18.9%  q<=5    50.1%  q<=6   125.4%  q<=7   162.2%  q<=8   144.6%  q<=9   239.7%  q<=10  215.1%  q<=11  109.4%  q<=12   36.2%  q<=13    6.0%  q<=14    3.3%  q<=15    0.7%  q<=16    0.0%
 
-=== dallas_2016w  d3_mean ===   max|phi| = 4.0733
-  window   psi: NOx0=+0.427 NOx1=+0.119 NOx2=-0.033 NOx3=-0.767 ...  max|psi|=4.0728  eff-err=3.06e-14
-           VOC0=-0.037 VOC1=-0.047 VOC2=-0.145 VOC3=-0.036
-  species  psi: NOx0=+0.399 NOx1=+0.081 NOx2=-0.123 NOx3=-0.797 ...  max|psi|=4.0649  eff-err=-9.77e-15
-           VOC0=-0.014 VOC1=-0.017 VOC2=-0.050 VOC3=-0.021
-  partition spread |psi_win - psi_spc|_max / max|phi| = 0.023
-  vs Shapley: |psi_win - phi| = 0.006   |psi_spc - phi| = 0.023
-  trunc(window ):q<=1    26.1%  q<=2    13.9%  q<=3    17.2%  q<=4     3.2%  q<=5     1.1%  q<=6     0.5%  q<=7     1.1%  q<=8     0.9%  q<=9     0.3%  q<=10    0.2%  q<=11    0.1%  q<=12    0.1%  q<=13    0.0%  q<=14    0.0%  q<=15    0.0%  q<=16    0.0%
-  trunc(species):q<=1    26.0%  q<=2    16.2%  q<=3    20.4%  q<=4     4.6%  q<=5     7.4%  q<=6     0.8%  q<=7     0.9%  q<=8     0.9%  q<=9     0.3%  q<=10    0.1%  q<=11    0.1%  q<=12    0.0%  q<=13    0.0%  q<=14    0.0%  q<=15    0.0%  q<=16    0.0%
-  trunc(shapley):q<=1    26.1%  q<=2    13.9%  q<=3    17.1%  q<=4     3.1%  q<=5     2.0%  q<=6     0.7%  q<=7     1.1%  q<=8     0.8%  q<=9     0.3%  q<=10    0.1%  q<=11    0.1%  q<=12    0.0%  q<=13    0.0%  q<=14    0.0%  q<=15    0.0%  q<=16    0.0%
+=== dallas_2016w  d3_mean ===   max|phi| = 4.1742
+  window   psi: NOx0=+0.398 NOx1=+0.110 NOx2=-0.056 NOx3=-0.761 ...  max|psi|=4.1723  eff-err=2.56e-14
+           VOC0=-0.035 VOC1=-0.045 VOC2=-0.139 VOC3=-0.036
+  species  psi: NOx0=+0.371 NOx1=+0.074 NOx2=-0.139 NOx3=-0.791 ...  max|psi|=4.1667  eff-err=7.11e-15
+           VOC0=-0.013 VOC1=-0.016 VOC2=-0.046 VOC3=-0.021
+  partition spread |psi_win - psi_spc|_max / max|phi| = 0.022
+  vs Shapley: |psi_win - phi| = 0.006   |psi_spc - phi| = 0.021
+  trunc(window ):q<=1    24.3%  q<=2    10.2%  q<=3    17.0%  q<=4     8.0%  q<=5     3.0%  q<=6     2.7%  q<=7     1.1%  q<=8     0.4%  q<=9     0.4%  q<=10    0.3%  q<=11    0.1%  q<=12    0.1%  q<=13    0.0%  q<=14    0.0%  q<=15    0.0%  q<=16    0.0%
+  trunc(species):q<=1    24.2%  q<=2    12.3%  q<=3    20.1%  q<=4    10.5%  q<=5     5.6%  q<=6     4.6%  q<=7     2.1%  q<=8     0.4%  q<=9     0.4%  q<=10    0.3%  q<=11    0.1%  q<=12    0.1%  q<=13    0.0%  q<=14    0.0%  q<=15    0.0%  q<=16    0.0%
+  trunc(shapley):q<=1    24.4%  q<=2    10.2%  q<=3    16.9%  q<=4     7.9%  q<=5     3.2%  q<=6     2.6%  q<=7     1.0%  q<=8     0.4%  q<=9     0.4%  q<=10    0.3%  q<=11    0.1%  q<=12    0.1%  q<=13    0.0%  q<=14    0.0%  q<=15    0.0%  q<=16    0.0%
 
 === deerpark_2017s  MDA8 ===   max|phi| = 2.4058
   window   psi: NOx0=-0.473 NOx1=-0.740 NOx2=-2.435 NOx3=-1.019 ...  max|psi|=2.4355  eff-err=-1.78e-15

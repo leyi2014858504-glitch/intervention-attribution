@@ -4,56 +4,56 @@ Stratified rates are standardised over coalition size k (see header)
 lift = standardised rate with the feature - standardised rate without it
 
 ================================================================================================
-dallas_2016w   METRIC = MDA8   max|truth| = 8.062   dominant player = NOx 12-15
-overall: flip1 = 8.90%  flip2 = 13.10%  median err1 = 8.6%  median err2 = 12.6%
+dallas_2016w   METRIC = MDA8   max|truth| = 8.182   dominant player = NOx 12-15
+overall: flip1 = 7.63%  flip2 = 10.38%  median err1 = 8.7%  median err2 = 9.8%
 ================================================================================================
 structure                                n_coal   f1_std    lift1 |   n_coal   f2_std    lift2
-contains NOx 6-9 (bit 2)                  32768   17.70%   +8.80 |    32768   25.86%  +12.76
-contains VOC 6-9 (bit 10)                 32768    7.14%   -1.76 |    32768   10.23%   -2.88
-contains either 6-9 window                49152   11.81%   +2.91 |    49152   16.91%   +3.80
-contains dominant player bit 4 (NOx 12-15)    32768    0.00%   -8.90 |    32768    0.00%  -13.10
-contains any 6-15 h window                65280    8.87%   -0.03 |    65280   13.08%   -0.02
-mixed species (NOx and VOC)               65025    8.90%   -0.00 |    65025   13.09%   -0.01
-NOx only                                    255    4.49%   -4.41 |      255    5.84%   -7.27
-VOC only                                    255    0.00%   -8.90 |      255    0.00%  -13.10
-contains all four daytime NOx windows      4096    0.00%   -8.90 |     4096    0.00%  -13.10
-  (baseline standardised: flip1 = 8.90%, flip2 = 13.10%)
+contains NOx 6-9 (bit 2)                  32768   14.49%   +6.85 |    32768   20.68%  +10.30
+contains VOC 6-9 (bit 10)                 32768    6.42%   -1.21 |    32768    7.82%   -2.56
+contains either 6-9 window                49152   10.03%   +2.40 |    49152   13.69%   +3.31
+contains dominant player bit 4 (NOx 12-15)    32768    0.00%   -7.63 |    32768    0.00%  -10.38
+contains any 6-15 h window                65280    7.64%   +0.00 |    65280   10.38%   +0.00
+mixed species (NOx and VOC)               65025    7.62%   -0.01 |    65025   10.35%   -0.03
+NOx only                                    255    7.97%   +0.34 |      255    5.62%   -4.76
+VOC only                                    255    0.00%   -7.63 |      255    0.00%  -10.38
+contains all four daytime NOx windows      4096    0.00%   -7.63 |     4096    0.00%  -10.38
+  (baseline standardised: flip1 = 7.63%, flip2 = 10.38%)
 
 worst 8 coalitions by HDDM-2 relative error:
-  err= 71.0%  k= 5  truth= -0.941  hd2= -6.667  flip=-   {NOx 3-6, NOx 6-9, NOx 12-15, NOx 18-21, NOx 21-24}
-  err= 70.4%  k= 5  truth= -1.007  hd2= -6.682  flip=-   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 12-15, NOx 18-21}
-  err= 70.3%  k= 6  truth= -1.007  hd2= -6.674  flip=-   {NOx 3-6, NOx 6-9, NOx 12-15, NOx 18-21, NOx 21-24, VOC 9-12}
-  err= 70.2%  k= 5  truth= -0.905  hd2= -6.563  flip=-   {NOx 0-3, NOx 6-9, NOx 12-15, NOx 18-21, NOx 21-24}
-  err= 70.1%  k= 6  truth= -0.994  hd2= -6.644  flip=-   {NOx 3-6, NOx 6-9, NOx 12-15, NOx 18-21, NOx 21-24, VOC 12-15}
-  err= 69.7%  k= 6  truth= -1.070  hd2= -6.689  flip=-   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 12-15, NOx 18-21, VOC 9-12}
-  err= 69.6%  k= 6  truth= -1.046  hd2= -6.661  flip=-   {NOx 3-6, NOx 6-9, NOx 12-15, NOx 18-21, NOx 21-24, VOC 21-24}
-  err= 69.6%  k= 6  truth= -1.046  hd2= -6.660  flip=-   {NOx 3-6, NOx 6-9, NOx 12-15, NOx 18-21, NOx 21-24, VOC 0-3}
+  err= 69.5%  k= 5  truth= -0.971  hd2= -6.654  flip=-   {NOx 3-6, NOx 6-9, NOx 12-15, NOx 18-21, NOx 21-24}
+  err= 69.3%  k= 5  truth= -0.994  hd2= -6.668  flip=-   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 12-15, NOx 18-21}
+  err= 68.6%  k= 6  truth= -1.051  hd2= -6.660  flip=-   {NOx 3-6, NOx 6-9, NOx 12-15, NOx 18-21, NOx 21-24, VOC 9-12}
+  err= 68.5%  k= 6  truth= -1.070  hd2= -6.674  flip=-   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 12-15, NOx 18-21, VOC 9-12}
+  err= 68.3%  k= 6  truth= -1.038  hd2= -6.628  flip=-   {NOx 3-6, NOx 6-9, NOx 12-15, NOx 18-21, NOx 21-24, VOC 12-15}
+  err= 68.3%  k= 6  truth= -1.057  hd2= -6.642  flip=-   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 12-15, NOx 18-21, VOC 12-15}
+  err= 67.8%  k= 6  truth= -1.103  hd2= -6.649  flip=-   {NOx 3-6, NOx 6-9, NOx 12-15, NOx 18-21, NOx 21-24, VOC 21-24}
+  err= 67.8%  k= 6  truth= -1.103  hd2= -6.649  flip=-   {NOx 3-6, NOx 6-9, NOx 12-15, NOx 18-21, NOx 21-24, VOC 0-3}
 
 ================================================================================================
-dallas_2016w   METRIC = d3_mean   max|truth| = 8.556   dominant player = NOx 18-21
-overall: flip1 = 12.02%  flip2 = 0.76%  median err1 = 9.7%  median err2 = 3.5%
+dallas_2016w   METRIC = d3_mean   max|truth| = 8.297   dominant player = NOx 18-21
+overall: flip1 = 13.25%  flip2 = 1.70%  median err1 = 10.7%  median err2 = 3.6%
 ================================================================================================
 structure                                n_coal   f1_std    lift1 |   n_coal   f2_std    lift2
-contains NOx 6-9 (bit 2)                  32768   10.46%   -1.56 |    32768    1.53%   +0.77
-contains VOC 6-9 (bit 10)                 32768   11.19%   -0.83 |    32768    0.63%   -0.13
-contains either 6-9 window                49152   11.22%   -0.79 |    49152    1.01%   +0.24
-contains dominant player bit 6 (NOx 18-21)    32768    4.14%   -7.88 |    32768    1.48%   +0.72
-contains any 6-15 h window                65280   12.04%   +0.02 |    65280    0.76%   +0.00
-mixed species (NOx and VOC)               65025   12.01%   -0.01 |    65025    0.76%   -0.00
-NOx only                                    255    9.29%   -2.73 |      255    0.40%   -0.37
-VOC only                                    255    0.00%  -12.02 |      255    0.00%   -0.76
-contains all four daytime NOx windows      4096   39.45%  +27.44 |     4096    0.00%   -0.76
-  (baseline standardised: flip1 = 12.02%, flip2 = 0.76%)
+contains NOx 6-9 (bit 2)                  32768   11.55%   -1.70 |    32768    2.92%   +1.22
+contains VOC 6-9 (bit 10)                 32768   12.48%   -0.77 |    32768    1.42%   -0.28
+contains either 6-9 window                49152   12.39%   -0.86 |    49152    1.98%   +0.29
+contains dominant player bit 6 (NOx 18-21)    32768    6.37%   -6.88 |    32768    3.15%   +1.45
+contains any 6-15 h window                65280   13.28%   +0.02 |    65280    1.70%   +0.00
+mixed species (NOx and VOC)               65025   13.25%   -0.00 |    65025    1.69%   -0.01
+NOx only                                    255    9.43%   -3.82 |      255    1.95%   +0.25
+VOC only                                    255    0.00%  -13.25 |      255    0.00%   -1.70
+contains all four daytime NOx windows      4096   38.64%  +25.39 |     4096    0.00%   -1.70
+  (baseline standardised: flip1 = 13.25%, flip2 = 1.70%)
 
 worst 8 coalitions by HDDM-2 relative error:
-  err= 34.2%  k= 9  truth= +0.842  hd2= +3.771  flip=-   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 9-12, NOx 12-15, NOx 15-18, NOx 18-21, NOx 21-24, VOC 12-15}
-  err= 34.1%  k= 8  truth= +0.843  hd2= +3.761  flip=-   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 9-12, NOx 12-15, NOx 15-18, NOx 18-21, NOx 21-24}
-  err= 33.7%  k=10  truth= +0.842  hd2= +3.725  flip=-   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 9-12, NOx 12-15, NOx 15-18, NOx 18-21, NOx 21-24, VOC 9-12, VOC 12-15}
-  err= 33.6%  k= 9  truth= +0.843  hd2= +3.717  flip=-   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 9-12, NOx 12-15, NOx 15-18, NOx 18-21, NOx 21-24, VOC 9-12}
-  err= 33.6%  k=10  truth= +0.842  hd2= +3.714  flip=-   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 9-12, NOx 12-15, NOx 15-18, NOx 18-21, NOx 21-24, VOC 0-3, VOC 12-15}
-  err= 33.6%  k=10  truth= +0.842  hd2= +3.714  flip=-   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 9-12, NOx 12-15, NOx 15-18, NOx 18-21, NOx 21-24, VOC 12-15, VOC 21-24}
-  err= 33.5%  k= 9  truth= +0.843  hd2= +3.705  flip=-   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 9-12, NOx 12-15, NOx 15-18, NOx 18-21, NOx 21-24, VOC 0-3}
-  err= 33.4%  k= 9  truth= +0.843  hd2= +3.704  flip=-   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 9-12, NOx 12-15, NOx 15-18, NOx 18-21, NOx 21-24, VOC 21-24}
+  err= 29.1%  k= 9  truth= +0.525  hd2= +2.939  flip=-   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 9-12, NOx 12-15, NOx 15-18, NOx 18-21, NOx 21-24, VOC 12-15}
+  err= 28.8%  k= 8  truth= +0.526  hd2= +2.918  flip=-   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 9-12, NOx 12-15, NOx 15-18, NOx 18-21, NOx 21-24}
+  err= 28.7%  k=10  truth= +0.525  hd2= +2.904  flip=-   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 9-12, NOx 12-15, NOx 15-18, NOx 18-21, NOx 21-24, VOC 9-12, VOC 12-15}
+  err= 28.5%  k=10  truth= +0.525  hd2= +2.893  flip=-   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 9-12, NOx 12-15, NOx 15-18, NOx 18-21, NOx 21-24, VOC 0-3, VOC 12-15}
+  err= 28.5%  k=10  truth= +0.525  hd2= +2.893  flip=-   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 9-12, NOx 12-15, NOx 15-18, NOx 18-21, NOx 21-24, VOC 12-15, VOC 21-24}
+  err= 28.4%  k=10  truth= +0.525  hd2= +2.883  flip=-   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 9-12, NOx 12-15, NOx 15-18, NOx 18-21, NOx 21-24, VOC 3-6, VOC 12-15}
+  err= 28.4%  k= 9  truth= +0.526  hd2= +2.884  flip=-   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 9-12, NOx 12-15, NOx 15-18, NOx 18-21, NOx 21-24, VOC 9-12}
+  err= 28.3%  k= 9  truth= +0.526  hd2= +2.873  flip=-   {NOx 0-3, NOx 3-6, NOx 6-9, NOx 9-12, NOx 12-15, NOx 15-18, NOx 18-21, NOx 21-24, VOC 0-3}
 
 ================================================================================================
 deerpark_2017s   METRIC = MDA8   max|truth| = 8.358   dominant player = NOx 6-9

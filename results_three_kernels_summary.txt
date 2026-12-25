@@ -4,24 +4,24 @@ group_err = max |sum_i in group psi_i - quotient Shapley|; expected ~0 for Owen
 sign mismatches use a 1%-of-max|phi| floor
 
 === dallas_2016w  MDA8 ===
-  total v(N)-v(0) = -8.0535 ppb   max|phi| = 4.4666 ppb
-  partition spread = 0.052; vs Shapley: window 0.015, species 0.054
+  total v(N)-v(0) = -8.1736 ppb   max|phi| = 4.5620 ppb
+  partition spread = 0.047; vs Shapley: window 0.013, species 0.048
   sign mismatches: window-vs-Shapley 0, species-vs-Shapley 0, window-vs-species 0
-  efficiency errors: window 4.09e-14, species 3.55e-14; quotient errors: window 4.62e-14, species 3.29e-14
+  efficiency errors: window 1.78e-14, species 9.06e-14; quotient errors: window 3.55e-14, species 8.88e-14
   dominant |player|: Shapley NOx@12-15, time-first NOx@12-15, species-first NOx@12-15
-  shapley  trunc peak 426.2% at q=9; q1 24.3%, q2 25.8%, q5 112.3%, q10 274.1%
-  window   trunc peak 425.5% at q=9; q1 24.1%, q2 26.3%, q5 116.9%, q10 278.6%
-  species  trunc peak 389.3% at q=9; q1 24.5%, q2 31.0%, q5 80.1%, q10 245.0%
+  shapley  trunc peak 239.7% at q=9; q1 25.9%, q2 15.3%, q5 50.1%, q10 215.1%
+  window   trunc peak 225.4% at q=9; q1 25.7%, q2 15.8%, q5 47.8%, q10 217.2%
+  species  trunc peak 239.9% at q=9; q1 26.1%, q2 20.1%, q5 60.4%, q10 200.5%
 
 === dallas_2016w  d3_mean ===
-  total v(N)-v(0) = 0.8371 ppb   max|phi| = 4.0733 ppb
-  partition spread = 0.023; vs Shapley: window 0.006, species 0.023
+  total v(N)-v(0) = 0.5208 ppb   max|phi| = 4.1742 ppb
+  partition spread = 0.022; vs Shapley: window 0.006, species 0.021
   sign mismatches: window-vs-Shapley 0, species-vs-Shapley 0, window-vs-species 0
-  efficiency errors: window 3.06e-14, species 9.77e-15; quotient errors: window 1.87e-14, species 1.02e-14
+  efficiency errors: window 2.56e-14, species 7.11e-15; quotient errors: window 4.04e-14, species 7.77e-15
   dominant |player|: Shapley NOx@12-15, time-first NOx@12-15, species-first NOx@12-15
-  shapley  trunc peak 26.1% at q=1; q1 26.1%, q2 13.9%, q5 2.0%, q10 0.1%
-  window   trunc peak 26.1% at q=1; q1 26.1%, q2 13.9%, q5 1.1%, q10 0.2%
-  species  trunc peak 26.0% at q=1; q1 26.0%, q2 16.2%, q5 7.4%, q10 0.1%
+  shapley  trunc peak 24.4% at q=1; q1 24.4%, q2 10.2%, q5 3.2%, q10 0.3%
+  window   trunc peak 24.3% at q=1; q1 24.3%, q2 10.2%, q5 3.0%, q10 0.3%
+  species  trunc peak 24.2% at q=1; q1 24.2%, q2 12.3%, q5 5.6%, q10 0.3%
 
 === deerpark_2017s  MDA8 ===
   total v(N)-v(0) = -8.3579 ppb   max|phi| = 2.4058 ppb
