@@ -173,4 +173,4 @@ Every number reported in the manuscript and Supplement traces to a `results_*.tx
 
 Code is licensed under the MIT License; released datasets and figures are licensed under CC-BY-4.0 (see [LICENSE](LICENSE)).
 
-Archive DOI: Zenodo v2.0, `10.5281/zenodo.25647880` (https://zenodo.org/records/25647880).
+Archive DOI: Zenodo v2.1, `10.5281/zenodo.25652091` (https://zenodo.org/records/25652091).
