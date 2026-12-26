@@ -2,7 +2,7 @@
 r_sat v_ppb  PR=   9400.5 N50=  3790 N90= 20611 top100=  4.7% N5=  4041 rank=99/256 rankM=189/256 peakM=9 meanpeakk=1 R1=0.005 R2=0.012 R3=0.020 R5=0.074 M1=38.1877
 r_lim1 v_mda8  PR=  16874.8 N50=  6998 N90= 30723 top100=  3.1% N5=  9207 rank=200/256 rankM=226/256 peakM=10 meanpeakk=15 R1=0.001 R2=0.002 R3=0.005 R5=0.036 M1=48.7602
 r_lim1 v_ppb  PR=  12108.1 N50=  5362 N90= 25588 top100=  4.4% N5=  4280 rank=116/256 rankM=200/256 peakM=10 meanpeakk=16 R1=0.004 R2=0.009 R3=0.013 R5=0.051 M1=45.1202
-dallas_2016w v_mda8  PR=  18177.8 N50=  7570 N90= 29627 top100=  2.9% N5=  3549 rank=111/256 rankM=181/256 peakM=9 meanpeakk=1 R1=0.002 R2=0.005 R3=0.011 R5=0.066 M1=6.3742
-dallas_2016w v_ppb  PR=     73.2 N50=    67 N90=  2049 top100= 55.4% N5=    36 rank=19/256 rankM=186/256 peakM=1 meanpeakk=1 R1=0.231 R2=0.344 R3=0.402 R5=0.661 M1=10.9245
+dallas_2016w v_mda8  PR=  17147.1 N50=  7504 N90= 30724 top100=  3.3% N5=  2251 rank=112/256 rankM=190/256 peakM=9 meanpeakk=16 R1=0.003 R2=0.005 R3=0.012 R5=0.064 M1=7.1175
+dallas_2016w v_ppb  PR=     81.2 N50=    83 N90=  2417 top100= 52.6% N5=    39 rank=19/256 rankM=187/256 peakM=1 meanpeakk=1 R1=0.215 R2=0.307 R3=0.370 R5=0.614 M1=10.8216
 deerpark_2017s v_mda8  PR=   3744.0 N50=  4250 N90= 22322 top100=  9.9% N5=    85 rank=79/256 rankM=229/256 peakM=10 meanpeakk=1 R1=0.030 R2=0.041 R3=0.058 R5=0.131 M1=9.1183
 deerpark_2017s v_ppb  PR=   1374.5 N50=  4890 N90= 25950 top100= 10.4% N5=    19 rank=55/256 rankM=233/256 peakM=9 meanpeakk=1 R1=0.065 R2=0.094 R3=0.122 R5=0.224 M1=4.9362

@@ -25,13 +25,15 @@ import sys, os, csv, json, time, threading, importlib.util
 import urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-D = "/mnt/d/atmos/data_aqs"
+ROOT = os.environ.get("ATMOS_DIR", os.path.dirname(os.path.abspath(__file__)))
+D = os.path.join(ROOT, "data_aqs")
 MON = os.path.join(D, "aqs_monitors.csv")
-CACHE = "/mnt/d/atmos/_site_param_cache.json"
-OUTDIR = "/mnt/d/atmos/aqs_sites_data"
+CACHE = os.path.join(ROOT, "_site_param_cache.json")
+OUTDIR = os.path.join(ROOT, "aqs_sites_data")
 API = "https://aqs.epa.gov/data/api/sampleData/bySite"
-EMAIL = "leyi2014858504@gmail.com"
-KEY = "ochrehare24"
+# Set AQS_EMAIL and AQS_KEY in the environment (register at https://aqs.epa.gov/aqsweb/documents/data_api.html)
+EMAIL = os.environ.get("AQS_EMAIL", "")
+KEY = os.environ.get("AQS_KEY", "")
 
 CORE = ["42101", "42601", "42602", "44201"]   # CO, NO, NO2, O3
 

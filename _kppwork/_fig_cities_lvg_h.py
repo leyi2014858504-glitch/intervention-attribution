@@ -16,8 +16,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-W = r"D:\atmos\_kppwork"
-ROOT = r"D:\atmos"
+W = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.environ.get("ATMOS_DIR", os.path.dirname(W))
 FIG = os.path.join(ROOT, "figs")
 DELTA = 0.05
 SECS = ("NOXW", "VOCW")

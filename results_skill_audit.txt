@@ -2,8 +2,8 @@ Audit against the Cantera skill's verification contract
 (provenance, numerical refinement, conservation, scope)
 
 1. Provenance
-  /root/kpp7/cb05_Main.f90           sha256:54db3deff0c8abe7  10197 bytes
-  /root/kppa/cb05_Main.f90           sha256:d03afcc02b7d76cb  10963 bytes
+  /root/kpp7/cb05_Main.f90           sha256:60b5372ca0c65dad  10600 bytes
+  /root/kppa/cb05_Main.f90           sha256:09e388fbce171ab5  11366 bytes
   cb05.kpp                           sha256:b57fb9288462218c
   cb05_sorg_aq.def                   sha256:13ce8606c90c422d
   cb05_sorg_aq.eqn                   sha256:e154e20f34bd5698
@@ -21,9 +21,9 @@ r_lim1              300    84.4837    42.0951     +0.000     +0.000
 r_lim1              600    84.5018    41.9825     +0.021     -0.268
   min over all columns of the DT=300 trajectory: 0.000e+00
 
-dallas_2016w        150    26.6058    15.3352     -0.026     +0.086
-dallas_2016w        300    26.6128    15.3220     +0.000     +0.000
-dallas_2016w        600    26.6251    15.2916     +0.046     -0.199
+dallas_2016w        150    26.7723    15.7169     -0.025     +0.086
+dallas_2016w        300    26.7791    15.7034     +0.000     +0.000
+dallas_2016w        600    26.7915    15.6720     +0.046     -0.200
   min over all columns of the DT=300 trajectory: 0.000e+00
 
 deerpark_2017s      150    30.3878    23.5407     -0.003     +0.032
@@ -32,10 +32,10 @@ deerpark_2017s      600    30.3883    23.5180     -0.002     -0.065
   min over all columns of the DT=300 trajectory: 0.000e+00
 
 3. CO budget closure, day 3 (48-72 h), Dallas all-on
-  full chemistry: dC -0.039; emission 19.095; dilution 24.507; residual 5.373 (28.1% of emission)
+  full chemistry: dC -0.038; emission 19.095; dilution 24.611; residual 5.478 (28.7% of emission)
   the residual here is net secondary CO production from VOC oxidation
-  no-VOC control:  dC 0.035; emission 19.095; dilution 19.274; residual 0.215 (1.12% of emission)
+  no-VOC control:  dC 0.030; emission 19.095; dilution 19.348; residual 0.283 (1.48% of emission)
   same control at three output spacings (is the residual numerical or chemical?)
-    DT=150 s: residual  +0.528 ppb ( +2.76% of emission)
-    DT=300 s: residual  +0.215 ppb ( +1.12% of emission)
-    DT=600 s: residual  -0.398 ppb ( -2.08% of emission)
+    DT=150 s: residual  +0.592 ppb ( +3.10% of emission)
+    DT=300 s: residual  +0.283 ppb ( +1.48% of emission)
+    DT=600 s: residual  -0.322 ppb ( -1.68% of emission)

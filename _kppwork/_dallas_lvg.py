@@ -90,13 +90,9 @@ def _metrics(traj):
 
 
 def main():
-    anchor = read_anchor(LABEL)
-    tmin, tmax = read_met_tminmax(LABEL)
-    base_cfg = dict(anchor)
-    # backgrounds the fit's cost function sets (make_cost in _fit_anchor.py);
-    # omitting BG_NO2/BG_NO inflates the steady-state O3.
-    base_cfg.update(BG_NO2=2.0, BG_NO=0.5, BG_VOC=20.0, BG_ISO=0.2,
-                    TMIN_K=tmin, TMAX_K=tmax)
+    from _gen16_city import build_base
+    base_cfg, anchor = build_base(LABEL)
+    tmin, tmax = base_cfg["TMIN_K"], base_cfg["TMAX_K"]
     L = []
     add = L.append
     add("Dallas 2016 winter: regime positioning at the anchored slice")

@@ -1,0 +1,40 @@
+MIT License (Code) and CC-BY-4.0 (Data and Figures)
+
+Copyright (c) 2026 Yi Le and Bo Zhu
+
+-------------------------------------------------------------------------------
+1. Source Code (MIT License)
+-------------------------------------------------------------------------------
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of the software and associated scripts in this repository (the "Software"), to
+deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+sell copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+2. Released Datasets and Figures (CC-BY-4.0)
+-------------------------------------------------------------------------------
+All released response tables, observation composites, meteorology composites,
+diagnostic result tables, EKMA grids, and manuscript figures in this repository
+are licensed under the Creative Commons Attribution 4.0 International License
+(CC-BY-4.0). To view a copy of this license, visit
+https://creativecommons.org/licenses/by/4.0/.
+
+-------------------------------------------------------------------------------
+3. Third-Party Components
+-------------------------------------------------------------------------------
+The CB05/SORG chemical mechanism files and KPP-generated solver routines in
+_kppwork/ retain their respective upstream attributions and licenses
+(KPP 3.5.0, Sandu et al.; CB05, Yarwood et al., 2005).

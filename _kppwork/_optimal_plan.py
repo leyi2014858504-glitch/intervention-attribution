@@ -21,7 +21,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Patch
 
-D = os.environ.get("ATMOS_DIR", "/mnt/d/atmos")
+D = os.environ.get("ATMOS_DIR", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FIG = os.path.join(D, "figs")
 N = 16
 IDX = np.arange(1 << N)

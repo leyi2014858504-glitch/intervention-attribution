@@ -1,37 +1,36 @@
 Dallas 2016 winter: regime positioning at the anchored slice
-anchor: {'EMIS_NOX': 2.7312, 'EMIS_VOC': 0.5, 'EMIS_ISO': 0.0, 'EMIS_CO': 1.0, 'KDIL_DAY': 2288.0, 'KDIL_NIGHT': 86400.0, 'BG_O3': 5.0, 'BG_CO': 215.625}  (TMIN 271.2 K, TMAX 294.6 K)
+anchor: {'EMIS_NOX': 2.7312, 'EMIS_VOC': 0.5, 'EMIS_ISO': 0.0, 'EMIS_CO': 1.0, 'KDIL_DAY': 2288.0, 'KDIL_NIGHT': 86400.0, 'BG_O3': 5.0, 'BG_CO': 209.0625}  (TMIN 271.2 K, TMAX 294.6 K)
 
-base v48 = 15.3220  mda8 = 26.6128
+base v48 = 15.7034  mda8 = 26.7791
 
 sector window      D_local   D_finite   -D_local     ratio    sign
-NOXW   0-3           0.145     -0.101     -0.145      0.69      ok
-NOXW   3-6           0.166     -0.106     -0.166      0.64      ok
-NOXW   6-9           0.468      0.094     -0.468     -0.20    FLIP
-NOXW   9-12          0.403     -0.348     -0.403      0.86      ok
-NOXW   12-15         2.940     -3.760     -2.940      1.28      ok
-NOXW   15-18        -1.469      1.179      1.469      0.80      ok
-NOXW   18-21        -0.198      0.429      0.198      2.16      ok
-NOXW   21-24         0.149     -0.100     -0.149      0.67      ok
-VOCW   0-3           0.030     -0.027     -0.030      0.91      ok
-VOCW   3-6           0.037     -0.033     -0.037      0.89      ok
-VOCW   6-9           0.117     -0.086     -0.117      0.73      ok
-VOCW   9-12          0.071     -0.066     -0.071      0.94      ok
-VOCW   12-15         0.097     -0.100     -0.097      1.02      ok
-VOCW   15-18         0.063     -0.059     -0.063      0.93      ok
-VOCW   18-21         0.070     -0.056     -0.070      0.80      ok
-VOCW   21-24         0.030     -0.027     -0.030      0.91      ok
-COW    0-3           0.001     -0.001     -0.001      0.98      ok
-COW    3-6           0.001     -0.001     -0.001      1.01      ok
-COW    6-9           0.004     -0.004     -0.004      1.01      ok
-COW    9-12          0.003     -0.003     -0.003      1.00      ok
-COW    12-15         0.003     -0.003     -0.003      0.98      ok
-COW    15-18         0.002     -0.002     -0.002      0.98      ok
+NOXW   0-3           0.197     -0.158     -0.197      0.80      ok
+NOXW   3-6           0.230     -0.169     -0.230      0.73      ok
+NOXW   6-9           0.670     -0.091     -0.670      0.14      ok
+NOXW   9-12          0.502     -0.408     -0.502      0.81      ok
+NOXW   12-15         2.993     -3.850     -2.993      1.29      ok
+NOXW   15-18        -1.705      1.298      1.705      0.76      ok
+NOXW   18-21        -0.378      0.505      0.378      1.34      ok
+NOXW   21-24         0.198     -0.155     -0.198      0.78      ok
+VOCW   0-3           0.018     -0.018     -0.018      1.00      ok
+VOCW   3-6           0.022     -0.021     -0.022      0.98      ok
+VOCW   6-9           0.071     -0.065     -0.071      0.92      ok
+VOCW   9-12          0.054     -0.053     -0.054      0.98      ok
+VOCW   12-15         0.108     -0.111     -0.108      1.02      ok
+VOCW   15-18         0.048     -0.048     -0.048      0.99      ok
+VOCW   18-21         0.042     -0.039     -0.042      0.94      ok
+VOCW   21-24         0.018     -0.018     -0.018      1.00      ok
+COW    0-3           0.001     -0.001     -0.001      1.01      ok
+COW    3-6           0.001     -0.001     -0.001      0.99      ok
+COW    6-9           0.004     -0.004     -0.004      0.99      ok
+COW    9-12          0.002     -0.002     -0.002      1.01      ok
+COW    12-15         0.004     -0.004     -0.004      1.02      ok
+COW    15-18         0.002     -0.002     -0.002      1.02      ok
 COW    18-21         0.002     -0.002     -0.002      1.02      ok
-COW    21-24         0.001     -0.001     -0.001      0.97      ok
+COW    21-24         0.001     -0.001     -0.001      1.01      ok
 
-MDA8  sign flips: 1/24   zero-effect windows: 0
-v48   sign flips: 0/24
-  NOXW@6-9  D1=+0.468  Dfin=+0.094  flip=True zero=False
+MDA8  sign flips: 0/24   zero-effect windows: 0
+v48   sign flips: 1/24
 
-NOx windows where switch-off RAISES MDA8 (saturated behaviour): 3 of 8
-=> regime read-off: NEAR RIDGE (mixed)
+NOx windows where switch-off RAISES MDA8 (saturated behaviour): 2 of 8
+=> regime read-off: LIMITED side

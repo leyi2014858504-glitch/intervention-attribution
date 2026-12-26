@@ -1,0 +1,8 @@
+# Core Python dependencies for reproducing all analyses, tables, and figures
+# from the released response tables and EKMA grids (zero chemistry runs needed).
+#
+# Re-running the KPP/CB05 box-model campaigns additionally requires a POSIX
+# environment (Linux or WSL2) with gfortran and KPP 3.5.0.
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.7

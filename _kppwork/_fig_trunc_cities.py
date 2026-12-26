@@ -16,12 +16,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-if platform.system() == "Windows":
-    W = r"D:\atmos\_kppwork"
-    ROOT = r"D:\atmos"
-else:
-    W = "/mnt/d/atmos/_kppwork"
-    ROOT = "/mnt/d/atmos"
+W = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.environ.get("ATMOS_DIR", os.path.dirname(W))
 
 N = 16
 PANELS = [
@@ -61,7 +57,8 @@ def trunc_curve(m):
 
 
 def read_vals(label, col):
-    if label in ("dallas_2016w", "deerpark_2017s"):
+    merged = os.path.join(W, "n16_vh_%s_m8.csv" % label)
+    if not os.path.exists(merged) and label in ("dallas_2016w", "deerpark_2017s"):
         v = np.zeros(65536)
         for K in range(1, 13):
             p = os.path.join(W, "n16_vh_%s_m8_%d.csv" % (label, K))
@@ -102,7 +99,7 @@ for pi, (label, title) in enumerate(PANELS):
         ax.set_xlabel("truncation order $q$", fontsize=7.2)
     ax.legend(fontsize=6.5, frameon=False)
 fig.tight_layout()
-out = os.path.join(ROOT, "ems_submission", "fig_trunc_cities.png")
+out = os.path.join(ROOT, "figs", "fig_trunc_cities.png")
 fig.savefig(out, dpi=400)
 fig.savefig(out.replace(".png", ".pdf"))
 print("wrote", out)

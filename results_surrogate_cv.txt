@@ -4,66 +4,66 @@ gain = plain error / control-variate error, same total cost
 rho = corr(Delta_true, Delta_surrogate) at the dominant player
 
 ==========================================================================================
-dallas_2016w   metric = MDA8   max|phi| = 3.5416   dominant 4
+dallas_2016w   metric = MDA8   max|phi| = 4.5620   dominant 4
 ==========================================================================================
-  surrogate gbm: own Shapley error as predictor = 14.1%
+  surrogate gbm: own Shapley error as predictor = 13.5%
     B_samp      total      plain         cv       gain      rho
-       256        768      4.55%      8.37%      0.54x    0.557
-       512       1024      4.59%      5.52%      0.83x    0.528
-      1024       1536      3.83%      3.96%      0.97x    0.499
+       256        768      4.71%      9.14%      0.52x    0.566
+       512       1024      4.00%      5.39%      0.74x    0.546
+      1024       1536      3.32%      3.72%      0.89x    0.547
 
-  surrogate mob2: own Shapley error as predictor = 19.3%
+  surrogate mob2: own Shapley error as predictor = 16.3%
     B_samp      total      plain         cv       gain      rho
-       256        768      4.55%     10.09%      0.45x    0.346
-       512       1024      4.59%      6.74%      0.68x    0.333
-      1024       1536      3.83%      4.80%      0.80x    0.337
-
-
-==========================================================================================
-dallas_2016w   metric = d3_mean   max|phi| = 3.4305   dominant 4
-==========================================================================================
-  surrogate gbm: own Shapley error as predictor = 7.1%
-    B_samp      total      plain         cv       gain      rho
-       256        768      2.26%      3.59%      0.63x    0.987
-       512       1024      2.11%      2.50%      0.85x    0.987
-      1024       1536      1.89%      1.97%      0.96x    0.987
-
-  surrogate mob2: own Shapley error as predictor = 8.4%
-    B_samp      total      plain         cv       gain      rho
-       256        768      2.26%      4.81%      0.47x    0.990
-       512       1024      2.11%      3.01%      0.70x    0.989
-      1024       1536      1.89%      2.26%      0.84x    0.990
+       256        768      4.71%      9.31%      0.51x    0.407
+       512       1024      4.00%      5.84%      0.69x    0.407
+      1024       1536      3.32%      4.23%      0.78x    0.401
 
 
 ==========================================================================================
-deerpark_2017s   metric = MDA8   max|phi| = 2.1824   dominant 2
+dallas_2016w   metric = d3_mean   max|phi| = 4.1742   dominant 4
 ==========================================================================================
-  surrogate gbm: own Shapley error as predictor = 3.5%
+  surrogate gbm: own Shapley error as predictor = 6.4%
     B_samp      total      plain         cv       gain      rho
-       256        768      2.08%      2.34%      0.89x    0.932
-       512       1024      1.43%      1.86%      0.77x    0.935
-      1024       1536      1.38%      1.20%      1.16x    0.931
+       256        768      2.16%      3.21%      0.67x    0.987
+       512       1024      2.10%      2.36%      0.89x    0.986
+      1024       1536      1.85%      1.71%      1.08x    0.986
 
-  surrogate mob2: own Shapley error as predictor = 3.8%
+  surrogate mob2: own Shapley error as predictor = 7.7%
     B_samp      total      plain         cv       gain      rho
-       256        768      2.08%      3.55%      0.59x    0.876
-       512       1024      1.43%      2.70%      0.53x    0.874
-      1024       1536      1.38%      1.70%      0.82x    0.875
+       256        768      2.16%      4.17%      0.52x    0.992
+       512       1024      2.10%      2.79%      0.75x    0.991
+      1024       1536      1.85%      2.24%      0.82x    0.991
 
 
 ==========================================================================================
-deerpark_2017s   metric = d3_mean   max|phi| = 1.4055   dominant 4
+deerpark_2017s   metric = MDA8   max|phi| = 2.4058   dominant 2
 ==========================================================================================
-  surrogate gbm: own Shapley error as predictor = 2.0%
+  surrogate gbm: own Shapley error as predictor = 3.7%
     B_samp      total      plain         cv       gain      rho
-       256        768      0.22%      1.08%      0.20x    0.847
-       512       1024      0.21%      0.77%      0.27x    0.830
-      1024       1536      0.16%      0.51%      0.31x    0.826
+       256        768      1.58%      2.25%      0.70x    0.848
+       512       1024      1.32%      1.63%      0.81x    0.850
+      1024       1536      1.13%      1.22%      0.93x    0.804
 
-  surrogate mob2: own Shapley error as predictor = 1.2%
+  surrogate mob2: own Shapley error as predictor = 4.7%
     B_samp      total      plain         cv       gain      rho
-       256        768      0.22%      0.58%      0.37x    0.996
-       512       1024      0.21%      0.33%      0.64x    0.996
-      1024       1536      0.16%      0.22%      0.73x    0.996
+       256        768      1.58%      3.01%      0.53x    0.827
+       512       1024      1.32%      2.22%      0.59x    0.825
+      1024       1536      1.13%      1.23%      0.92x    0.818
+
+
+==========================================================================================
+deerpark_2017s   metric = d3_mean   max|phi| = 1.3253   dominant 2
+==========================================================================================
+  surrogate gbm: own Shapley error as predictor = 1.8%
+    B_samp      total      plain         cv       gain      rho
+       256        768      0.51%      1.25%      0.41x    0.925
+       512       1024      0.44%      0.76%      0.58x    0.907
+      1024       1536      0.34%      0.68%      0.49x    0.909
+
+  surrogate mob2: own Shapley error as predictor = 0.7%
+    B_samp      total      plain         cv       gain      rho
+       256        768      0.51%      0.77%      0.66x    0.971
+       512       1024      0.44%      0.55%      0.81x    0.966
+      1024       1536      0.34%      0.40%      0.84x    0.969
 
 

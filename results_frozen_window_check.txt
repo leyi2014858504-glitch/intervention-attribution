@@ -1,23 +1,23 @@
 Frozen-window (DDM-style) derivative vs the derivative of the max,
 central difference delta = 0.05, production build kpp7, hourly MDA8.
 
-dallas_2016w   baseline max at window ending 19 h (A_19 = 26.5999, runner-up 26.4924)
-  p00 NOx 0-3: d(max) +0.20675  d(A_19) +0.20675  ratio 1.0000
-  p01 NOx 3-6: d(max) +0.23682  d(A_19) +0.23682  ratio 1.0000
-  p02 NOx 6-9: d(max) +0.67245  d(A_19) +0.67245  ratio 1.0000
-  p03 NOx 9-12: d(max) +0.50373  d(A_19) +0.50373  ratio 1.0000
-  p04 NOx 12-15: d(max) +3.06078  d(A_19) +3.06078  ratio 1.0000
-  p05 NOx 15-18: d(max) -1.58856  d(A_19) -1.58856  ratio 1.0000
-  p06 NOx 18-21: d(max) -0.28606  d(A_19) -0.28606  ratio 1.0000
-  p07 NOx 21-24: d(max) +0.21126  d(A_19) +0.21126  ratio 1.0000
-  p08 VOC 0-3: d(max) +0.01804  d(A_19) +0.01804  ratio 1.0000
-  p09 VOC 3-6: d(max) +0.02257  d(A_19) +0.02257  ratio 1.0000
-  p10 VOC 6-9: d(max) +0.07261  d(A_19) +0.07261  ratio 1.0000
-  p11 VOC 9-12: d(max) +0.05446  d(A_19) +0.05446  ratio 1.0000
-  p12 VOC 12-15: d(max) +0.09799  d(A_19) +0.09799  ratio 1.0000
-  p13 VOC 15-18: d(max) +0.04801  d(A_19) +0.04801  ratio 1.0000
-  p14 VOC 18-21: d(max) +0.04278  d(A_19) +0.04278  ratio 1.0000
-  p15 VOC 21-24: d(max) +0.01803  d(A_19) +0.01803  ratio 1.0000
+dallas_2016w   baseline max at window ending 19 h (A_19 = 26.7776, runner-up 26.5714)
+  p00 NOx 0-3: d(max) +0.18357  d(A_19) +0.18357  ratio 1.0000
+  p01 NOx 3-6: d(max) +0.21397  d(A_19) +0.21397  ratio 1.0000
+  p02 NOx 6-9: d(max) +0.62936  d(A_19) +0.62936  ratio 1.0000
+  p03 NOx 9-12: d(max) +0.47534  d(A_19) +0.47534  ratio 1.0000
+  p04 NOx 12-15: d(max) +2.96259  d(A_19) +2.96259  ratio 1.0000
+  p05 NOx 15-18: d(max) -1.67311  d(A_19) -1.67311  ratio 1.0000
+  p06 NOx 18-21: d(max) -0.34652  d(A_19) -0.34652  ratio 1.0000
+  p07 NOx 21-24: d(max) +0.18481  d(A_19) +0.18481  ratio 1.0000
+  p08 VOC 0-3: d(max) +0.02001  d(A_19) +0.02001  ratio 1.0000
+  p09 VOC 3-6: d(max) +0.02494  d(A_19) +0.02494  ratio 1.0000
+  p10 VOC 6-9: d(max) +0.07987  d(A_19) +0.07987  ratio 1.0000
+  p11 VOC 9-12: d(max) +0.05766  d(A_19) +0.05766  ratio 1.0000
+  p12 VOC 12-15: d(max) +0.10755  d(A_19) +0.10755  ratio 1.0000
+  p13 VOC 15-18: d(max) +0.05157  d(A_19) +0.05157  ratio 1.0000
+  p14 VOC 18-21: d(max) +0.04732  d(A_19) +0.04732  ratio 1.0000
+  p15 VOC 21-24: d(max) +0.02003  d(A_19) +0.02003  ratio 1.0000
   -> 0/16 players switch at +/-5%; worst |frozen/max-1| = 0.0000
 
 deerpark_2017s baseline max at window ending 16 h (A_16 = 30.3736, runner-up 29.8615)

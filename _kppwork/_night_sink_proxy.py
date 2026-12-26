@@ -102,9 +102,8 @@ add("")
 for label in LABELS:
     if FIT_SUF:
         anchor = read_fit(label)
-        tmin, tmax = tminmax(label)
-        base = dict(anchor, BG_NO2=2.0, BG_NO=0.5, BG_VOC=20.0, BG_ISO=0.2,
-                    TMIN_K=tmin, TMAX_K=tmax)
+        base, _ = build_base(label)
+        base.update(anchor)
     else:
         base, anchor = build_base(label)
     cfg = dict(base)

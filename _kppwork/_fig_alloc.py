@@ -12,8 +12,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-D = os.environ.get("ATMOS_DIR", "D:/atmos")
-FIG = os.path.join(D, "ems_submission")
+D = os.environ.get("ATMOS_DIR", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+FIG = os.path.join(D, "figs")
 GAMES = ("r_sat", "r_lim1", "dallas_2016w", "deerpark_2017s")
 TITLE = {"r_sat": "r_sat", "r_lim1": "r_lim1",
          "dallas_2016w": "Dallas", "deerpark_2017s": "Deer Park"}

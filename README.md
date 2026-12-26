@@ -1,8 +1,7 @@
 # intervention-attribution
 
 Code and data companion for the manuscript **"Exact response tables reveal
-high-order interactions in time-resolved ozone control"** (target journal:
-*Journal of Environmental Management*).
+high-order interactions in time-resolved ozone control"** (Yi Le and Bo Zhu).
 
 Sector-level ozone control is posed as a **finite cooperative game**. Players
 are (precursor sector x 3-h time-window) binary emission switches, the value
@@ -23,7 +22,7 @@ a host beyond the 0-D box.
 | path | what it is |
 |---|---|
 | `_kppwork/` | experiment engine: KPP/CB05 build, box-model driver, campaign sweeps, exact oracle tables, diagnostics and figure drivers |
-| `figs/` | the eight manuscript figures, as PNG and PDF |
+| `figs/` | the nine manuscript figures, as 400 dpi PNG and vector PDF |
 | `met_*.csv` | hourly meteorology per city-season (Open-Meteo): T2m, RH, pressure, wind, shortwave, boundary-layer height |
 | `obs_*_cb05.csv` | observation composites routed to CB05 species (PAMS speciated VOC + NOx/O3) per city-season |
 | `results_*.txt` | one file per reported diagnostic, written by the scripts below |
@@ -41,8 +40,9 @@ a host beyond the 0-D box.
 | `_kppwork/n16_vh_*.csv`, `co_vh_m8_*.csv` | the released n = 16 and n = 12 hourly oracles; the n = 8 game of the ladder is the 6-h sub-lattice of `n16_vh_*` (paired 3-h windows). The superseded 5e18 `n16_v_*` / `co_v_m8_*` / `co_v.csv` / `mobius_v_dummy.csv` tables were removed from the repository |
 | `_kppwork/hddm_h_v_*.csv` | 512 central-difference runs per city slice (16 players × {1±δ}, plus 120 pairs × 4 corners, δ = 0.05), hourly MDA8 |
 | `_kppwork/hddm_h_base_*.csv`, `_kppwork/hddm_h_single_*.csv` | re-runs of the all-on state and the 32 single-window cases with the production d3 metric (mean of hourly means h48–h71). The first campaign pass stored `v_ppb` as the mean of all 5-min rows with t ≥ 48 h, a 0.015–0.020 ppb offset that contaminated the diagonal second difference; the cross terms are unaffected because a constant offset cancels |
+| `_kppwork/ekma_grids.npz` | exact KPP/CB05 hourly-MDA8 EKMA ozone isopleth grids for the synthetic, Dallas winter, and Deer Park summer settings |
 | `results_three_kernels_players.csv` | Shapley / time-first Owen / species-first Owen per player, four games |
-| `results_optimal_plan.csv` | exact budget-constrained optimum per game and budget pair |
+| `results_optimal_plan.csv`, `results_optimal_trunc.csv` | exact budget-constrained optimum and order-q truncated selection per game and budget pair |
 
 ## Pipeline in one page
 
@@ -119,7 +119,7 @@ All four `n16_vh_*` oracles and the `hddm_h_v_*` Taylor sets were produced with:
 | `_hddm_cities.py`, `_hddm_amplitude.py`, `_hddm_strata.py` | T1/T2 scored on every coalition of the city games; error dependence on package composition |
 | `_frozen_window_check.py`, `_frozen_rho.py`, `_frozen_base.py` | validity of the frozen maximizing-window approximation |
 | `_error_structure.py`, `_single_vs_joint.py` | structure of the local error; single-window vs joint response |
-| `_optimal_plan.py` | exact budget-constrained optimum, greedy ranking and order-q truncated selection (writes `results_optimal_plan.*`, `figs/fig_optimal.*`) |
+| `_optimal_plan.py`, `_optimal_trunc.py` | exact budget-constrained optimum, greedy ranking, and order-q truncated selection (writes `results_optimal_plan.*`, `results_optimal_trunc.*`, `figs/fig_optimal.*`) |
 | `attrib_oracle.py` | exact Shapley / Owen values from enumeration |
 | `_shapley_taylor.py` | k-truncated Shapley–Taylor values and their error |
 
@@ -135,49 +135,42 @@ All four `n16_vh_*` oracles and the `hddm_h_v_*` Taylor sets were produced with:
 | `_diurnal_audit.py`, `_mda8_wincheck.py`, `_grid_check.sh`, `_d3_conv.py` | metric-convention and spin-up checks (window containment, 5-min grid, 288 vs 289-point daily mean) |
 | `_g3_conservation.py` | G3 closed-box elemental check from `cb05_Main.f90` dumps (`g3/cb05_t0.dat`, `g3/cb05_tend.dat`): stoichiometric validation of the N/C vectors and total C/N closure errors (`results_conservation.txt`) |
 
-### Figures and manuscript build
+### Figures
+
+All nine manuscript figures reproduce directly from the released tables and `ekma_grids.npz` with zero chemistry runs (outputs go to `figs/`):
 
 | script | output |
 |---|---|
-| `make_figs.py` | draft figure set from released tables; in the manuscript it produces `fig3_spectrum.png` |
-| `_fig_flip.py` | `fig_signflip_finite.png` (single-window shutdown effects, synthetic pair) |
-| `_fig3_with_cities.py` | `fig3b_cities.png` (spectral mass: synthetic vs anchored) |
-| `_fig_cities.py` | `fig_cities_24win.png` (single-window effects at the two cities) |
-| `_fig_trunc_cities.py` | `fig_trunc_cities.png` (truncation error, four games, both metrics) |
-| `_fig_cities_lvg_h.py` | `fig_cities_lvg.png` (T1 / T2 vs exact finite shutdown, hourly MDA8) |
-| `_fig_alloc.py` | `fig_alloc.png` (Shapley bars + Owen markers; needs `ATMOS_DIR` set to the repo root on Windows) |
-| `_build_aas.py`, `_build_aas_si.py` | assemble the AAS manuscript and SI from the npj-template source |
+| `_gen_ekma_grids.py` + `_fig_ekma.py` | `fig_ekma.{pdf,png}` (Fig. 1: hourly-MDA8 EKMA isopleths and finite-jump vectors) |
+| `_fig_obs_fit.py` | `fig_obs_fit.{pdf,png}` (Fig. 2: observed vs. calibrated diurnal composites for Dallas and Deer Park) |
+| `_fig_merged.py` | `fig_spectrum.{pdf,png}` (Fig. 3: interaction spectrum by order) and `fig_windows.{pdf,png}` (Fig. 4: single-window MDA8 effects) |
+| `_fig_trunc_cities.py` | `fig_trunc_cities.{pdf,png}` (Fig. 5: attribution-level truncation error) |
+| `_fig_cities_lvg_h.py` | `fig_cities_lvg.{pdf,png}` (Fig. 6: local $T_1$/$T_2$ vs. exact single-window shutdown) |
+| `_fig_failure_map.py` | `fig_failure_map.{pdf,png}` (Fig. 7: Dallas sign-error stratification and $n_{\mathrm{NO}_x}\times n_{\mathrm{VOC}}$ error heatmaps) |
+| `_fig_alloc.py` | `fig_alloc.{pdf,png}` (Fig. 8: Shapley and two-level Owen allocations) |
+| `_optimal_plan.py` | `fig_optimal.{pdf,png}` (Fig. 9: budget-constrained optimal control schedules) |
 
 ## Environment
 
-- Chemistry: WSL2 Ubuntu, gfortran + KPP 3.5.0; builds live in `/root/kpp7*`
-  (created by `build_kpp7.sh`), campaign workers are sharded copies.
-- Analysis: Python 3 with `numpy`, `scipy`, `matplotlib`; no other dependencies.
-- Manuscript: MiKTeX (pdflatex + bibtex).
-- Integration: 3 simulated days, 300-s outer step, first 48 h spin-up; MDA8 from
-  hourly means with 8-h right-endpoint windows.
+- Analysis & figures (zero chemistry runs): Python 3 (`pip install -r requirements.txt`: `numpy`, `scipy`, `matplotlib`).
+- Chemistry campaigns (optional, to regenerate raw tables): Linux or WSL2 Ubuntu with `gfortran` and KPP 3.5.0; builds live in `/root/kpp7*` (created by `build_kpp7.sh`).
+- Observation puller: `_aqs_pull_par.py` reads EPA AQS credentials from environment variables `AQS_EMAIL` and `AQS_KEY` (not needed to reproduce the manuscript because derived `obs_*_cb05.csv` and `met_*.csv` composites are included).
+- Integration: 3 simulated days, 300-s outer step, first 48 h spin-up; MDA8 from hourly means with 8-h right-endpoint windows.
 
 ## Reproducing
 
-1. Build the box model (`_kppwork/build_kpp7.sh`).
-2. Synthetic oracles: `gen_n16.py` + `sweep_n16.sh`; city oracles:
-   `_gen16_city.py` + `sweep_n16.sh` (65,536 runs per game). City anchoring
-   itself is `_fit_anchor.py` → `results_fit_*.txt`; the 512-run Taylor sets are
-   `_gen_hddm_city.py` + `sweep_hddm_city_h.sh` → `hddm_h_v_*.csv`.
-3. Diagnostics: `_errv_full.py`, `_city_spectrum.py`, `_city_trunc.py`,
-   `_optimal_plan.py`, `_hddm_cities.py` (each reads the released oracle tables,
-   zero chemistry runs). G3 elemental closure: the closed-box dumps in `_kppwork/g3/`
-   come from `cb05_Main.f90` (24 h, 1800-s step, fixed photolysis, no forcing);
-   `python _kppwork/_g3_conservation.py` reproduces `results_conservation.txt`.
-4. Figures: `make_figs.py` and the `_fig_*.py` drivers above; outputs go to
-   `figs/`.
-5. Manuscript: `_build_aas.py`, `_build_aas_si.py` (LaTeX sources are kept with
-   the submission, not in this repository).
+1. **All paper diagnostics and figures from released tables** (works out of the box on Windows/Linux/macOS after `pip install -r requirements.txt`):
+   - Diagnostics: run `_kppwork/_errv_full.py`, `_city_spectrum.py`, `_city_trunc.py`, `_spec_stats.py`, `_optimal_plan.py`, `_optimal_trunc.py`, `_owen_city.py`, `_hddm_cities.py`, `_hddm_strata.py`, `_hddm_amplitude.py`, `_g3_conservation.py`.
+   - Figures: run `_kppwork/_fig_ekma.py`, `_fig_obs_fit.py`, `_fig_merged.py`, `_fig_trunc_cities.py`, `_fig_cities_lvg_h.py`, `_fig_failure_map.py`, `_fig_alloc.py`, `_optimal_plan.py`.
+2. **Full chemistry campaigns from scratch** (requires KPP 3.5.0 + `gfortran` in Linux/WSL2):
+   - Build box model (`_kppwork/build_kpp6.sh`, `build_kpp7.sh`, `build_kppa.sh`).
+   - Fit city anchors (`_fit_anchor.py`, with `RH_H2O=70.845` for `dallas_2016w`).
+   - Run 65,536-coalition sweeps (`gen_n16.py` / `_gen16_city.py` + `sweep_hm.sh`), 512-run Taylor sweeps (`_gen_hddm_city.py` + `sweep_hddm_city_h.sh` + `rerun_hddm_baseline_h.sh`), EKMA grids (`_gen_ekma_grids.py`), and step-size check (`_dt150_check.py`).
 
-Every number in the manuscript traces to a `results_*.txt` written by one of
-these scripts; every such script reads either an included oracle table or an
-included observation product.
+Every number reported in the manuscript and Supplement traces to a `results_*.txt`/`.csv` file generated by these scripts from the released tables and observation composites.
 
-## Cite
+## License and Citation
 
-Placeholder — a tagged release with DOI will accompany the submission.
+Code is licensed under the MIT License; released datasets and figures are licensed under CC-BY-4.0 (see [LICENSE](LICENSE)).
+
+Archive DOI: Zenodo `10.5281/zenodo.24723736` (update to the release tag accompanying the final manuscript).
