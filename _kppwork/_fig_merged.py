@@ -26,7 +26,7 @@ if os.path.isdir(os.path.join(ROOT, "ems_submission")):
     OUT_DIRS.append(os.path.join(ROOT, "ems_submission"))
 
 N = 16
-WLAB = ["0-3", "3-6", "6-9", "9-12", "12-15", "15-18", "18-21", "21-24"]
+WLAB = ["0–3", "3–6", "6–9", "9–12", "12–15", "15–18", "18–21", "21–24"]
 
 plt.rcParams.update({
     "font.size": 8, "axes.spines.top": False, "axes.spines.right": False,
@@ -143,9 +143,9 @@ def fig_spectrum():
     fig, axes = plt.subplots(1, 2, figsize=(6.6, 3.2), sharey=True)
     panels = (
         ("r_sat", "dallas_2016w", "Dallas 2016 winter",
-         "(a) $\\mathrm{NO}_x$-saturated"),
+         "(a) Low-VOC/$\\mathrm{NO}_x$ pair"),
         ("r_lim1", "deerpark_2017s", "Deer Park 2017 summer",
-         "(b) $\\mathrm{NO}_x$-limited"),
+         "(b) High-VOC/$\\mathrm{NO}_x$ pair"),
     )
     grad = {8: "#b8c4cc", 12: "#7f8c8d", 16: "#3d4a52"}
     cityc = {"r_sat": "#c0392b", "r_lim1": "#2471a3"}
@@ -209,15 +209,18 @@ def fig_windows():
         for row, sec in enumerate(("NOx", "VOC")):
             ax = axes[row][col]
             ax.bar(x - w / 2, eff[sat][sec], width=w, color="#c0392b",
-                   label="saturated")
+                   label="r_sat / Dallas (low VOC/$\\mathrm{NO}_x$)")
             ax.bar(x + w / 2, eff[lim][sec], width=w, color="#2471a3",
-                   label="limited")
+                   label="r_lim1 / Deer Park (high VOC/$\\mathrm{NO}_x$)")
             ax.axhline(0, color="#555", lw=0.8)
             ax.grid(axis="y", lw=0.4, alpha=0.4)
             ax.set_xticks(x)
             ax.set_xticklabels(WLAB, fontsize=6.2, rotation=45)
+            plab = chr(ord("a") + row * 2 + col)
             if row == 0:
-                ax.set_title(hdr)
+                ax.set_title("(%s) %s" % (plab, hdr), loc="left", fontsize=8.0)
+            else:
+                ax.set_title("(%s)" % plab, loc="left", fontsize=8.0)
             if col == 0:
                 ax.set_ylabel("%s windows\n$\\Delta$MDA8 (ppb)" % (
                     "$\\mathrm{NO}_x$" if sec == "NOx" else "VOC"), fontsize=7.5)

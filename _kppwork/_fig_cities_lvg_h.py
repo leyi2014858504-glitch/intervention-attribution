@@ -22,7 +22,7 @@ FIG = os.path.join(ROOT, "figs")
 DELTA = 0.05
 SECS = ("NOXW", "VOCW")
 SECLAB = {"NOXW": r"NO$_x$", "VOCW": "VOC"}
-WIN = ("0-3", "3-6", "6-9", "9-12", "12-15", "15-18", "18-21", "21-24")
+WIN = ("0–3", "3–6", "6–9", "9–12", "12–15", "15–18", "18–21", "21–24")
 CITIES = (("dallas_2016w", "dallas", "Dallas 2016w"),
           ("deerpark_2017s", "deerpark", "Deer Park 2017s"))
 
@@ -81,8 +81,8 @@ for ci, (label, city, title) in enumerate(CITIES):
         ax.set_xticks(x)
         ax.set_xticklabels(WIN, fontsize=6, rotation=45)
         ax.grid(axis="y", lw=0.4, alpha=0.4)
-        if ci == 0:
-            ax.set_title(SECLAB[sec], fontsize=10)
+        plab = chr(ord("a") + ci * 2 + si)
+        ax.set_title("(%s) %s" % (plab, SECLAB[sec]), fontsize=9.5, loc="left")
         if si == 0:
             ax.set_ylabel("%s\nMDA8 change (ppb)" % title, fontsize=8.5)
         if label.startswith("dallas") and sec == "NOXW":

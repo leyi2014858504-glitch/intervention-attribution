@@ -28,7 +28,7 @@ IDX = np.arange(1 << N)
 GAMES = ("r_sat", "r_lim1", "dallas_2016w", "deerpark_2017s")
 TITLE = {"r_sat": "r_sat", "r_lim1": "r_lim1",
          "dallas_2016w": "Dallas", "deerpark_2017s": "Deer Park"}
-WIN = ("0-3", "3-6", "6-9", "9-12", "12-15", "15-18", "18-21", "21-24")
+WIN = ("0–3", "3–6", "6–9", "9–12", "12–15", "15–18", "18–21", "21–24")
 BUDGETS = ((0.10, 0.35), (0.20, 0.50))      # (R_N, R_V)
 
 
@@ -148,10 +148,11 @@ for j, g in enumerate(GAMES):
         ax.set_yticklabels(["VOC", "NO$_x$"], fontsize=6.5)
         ax.set_xticks(np.arange(8) + 0.5)
         ax.set_xticklabels(WIN, fontsize=5.6, rotation=55, ha="right")
-        ax.set_title("%s$\\quad$NO$_x\\leq$%.0f%%, VOC$\\leq$%.0f%%\n"
+        plab = chr(ord("a") + i * 4 + j)
+        ax.set_title("(%s) %s  NO$_x\\leq$%.0f %%, VOC$\\leq$%.0f %%\n"
                      "$\\Delta$MDA8 %+.2f ppb"
-                     % (TITLE[g], 100 * rn_max, 100 * rv_max, rec[7]),
-                     fontsize=6.8, loc="left")
+                     % (plab, TITLE[g], 100 * rn_max, 100 * rv_max, rec[7]),
+                     fontsize=6.6, loc="left")
         ax.tick_params(length=0)
 fig.legend(handles=[Patch(facecolor="#c44e52", label="switched off"),
                     Patch(facecolor="#e8e8e8", label="left on")],

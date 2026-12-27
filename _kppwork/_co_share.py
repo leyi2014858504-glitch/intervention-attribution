@@ -163,6 +163,8 @@ def main():
                 else:
                     add("  %5d %11s %11.4f %8s | %11s %11.4f %8s | %10.2f%%"
                         % (k, "-", M12[k], "100%*", "-", W12[k], "100%*", 100 * cnt))
+                    totM[0] += M12[k]
+                    totW[0] += W12[k]
                 totM[1] += M12[k]
                 totW[1] += W12[k]
             add("  (* for k>8 every order-k coalition must touch CO: f_CO = 1 by counting)")

@@ -85,7 +85,7 @@ for ri, (label, row_title) in enumerate(SLICES):
         omean, q25, q75 = obs[col]
         mval = mod[col]
         ax.fill_between(hours, q25, q75, color="#aec7e8", alpha=0.45,
-                        label="Observed IQR (25–75%)" if (ri == 0 and ci == 0) else None)
+                        label="Observed IQR (25–75 %)" if (ri == 0 and ci == 0) else None)
         ax.plot(hours, omean, "o-", color="#1f77b4", ms=2.4, lw=1.1,
                 label="Observed 14-day mean" if (ri == 0 and ci == 0) else None)
         ax.plot(hours, mval, "-", color="#c0392b", lw=1.6,

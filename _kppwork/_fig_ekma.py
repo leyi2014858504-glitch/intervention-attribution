@@ -7,8 +7,8 @@ anchor/corner values from n16_vh_*_m8.csv.
 Panels:
   (a) Synthetic meteorological/dilution setting with r_sat and r_lim1 baselines
       and finite all-NOx-off / all-VOC-off transition vectors.
-  (b) Dallas 2016 winter setting (RH = 70.8%) with the anchored baseline and
-      finite all-NOx-off jump crossing the ozone ridgeline.
+  (b) Dallas 2016 winter setting (RH = 70.8%) with the anchored baseline below
+      the global-maximum MDA8 ridgeline and finite all-NOx-off jump.
   (c) Deer Park 2017 summer setting (2.0% H2O) with the anchored baseline deep
       on the NOx-limited side.
 
@@ -35,29 +35,24 @@ plt.rcParams.update({
 
 
 def ridge_curve(voc, nox, Z):
-    """For each VOC column (VOC > 0), locate the photochemical ridgeline: the
-    first interior local maximum in NOx as NOx increases from zero."""
+    """For each VOC column, locate the global-maximum MDA8 ridgeline in NOx
+    (interior maxima only, with quadratic refinement). Inserts NaN across
+    downward branch jumps caused by 8-h window switching at low VOC."""
     rv, rn = [], []
-    for j in range(1, len(voc)):
+    for j in range(len(voc)):
         col = Z[:, j]
-        # Find first interior local maximum (or fall back to global interior argmax)
-        i = None
-        for k in range(1, len(nox) - 1):
-            if col[k] >= col[k - 1] and col[k] > col[k + 1]:
-                i = k
-                break
-        if i is None:
-            k = int(np.argmax(col))
-            if 0 < k < len(nox) - 1:
-                i = k
-        if i is not None:
+        i = int(np.argmax(col))
+        if 0 < i < len(nox) - 1:
             x0, x1, x2 = nox[i - 1], nox[i], nox[i + 1]
             y0, y1, y2 = col[i - 1], col[i], col[i + 1]
             denom = (x0 - x1) * (x0 - x2) * (x1 - x2)
             A = (x2 * (y1 - y0) + x1 * (y0 - y2) + x0 * (y2 - y1)) / denom
             B = (x2**2 * (y0 - y1) + x1**2 * (y2 - y0) + x0**2 * (y1 - y2)) / denom
-            xpk = np.clip(-B / (2 * A), x0, x2) if A < 0 else x1
-            rv.append(voc[j])
+            xpk = float(np.clip(-B / (2 * A), x0, x2)) if A < 0 else float(x1)
+            if rn and (xpk < rn[-1] - 0.5):
+                rv.append(np.nan)
+                rn.append(np.nan)
+            rv.append(float(voc[j]))
             rn.append(xpk)
     return np.array(rv), np.array(rn)
 
@@ -81,7 +76,7 @@ panels = [
     ),
     (
         axes[1], dal_voc, dal_nox, Z_dal,
-        "(b) Dallas (winter 2016, RH = 70.8%)",
+        "(b) Dallas (winter 2016, RH = 70.8 %)",
         np.arange(18, 56, 3),
         [
             (0.50, 2.7312, "Dallas", "#c0392b", (0.7, 0.35)),

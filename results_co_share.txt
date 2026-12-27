@@ -24,8 +24,8 @@ scenario r_sat  [MDA8]  CO-free coalitions checked: 256
      11           -      0.0188    100%* |           -      0.0017    100%* |     100.00%
      12           -      0.0019    100%* |           -      0.0002    100%* |     100.00%
   (* for k>8 every order-k coalition must touch CO: f_CO = 1 by counting)
-  TOTAL mass share touching CO: 6.70%  (M-based, manuscript formula)
-  TOTAL W-weighted share touching CO: 3.67%  (reference)
+  TOTAL mass share touching CO: 6.98%  (M-based, manuscript formula)
+  TOTAL W-weighted share touching CO: 3.76%  (reference)
 
 scenario r_lim1  [MDA8]  CO-free coalitions checked: 256
   sub-lattice gate: max|v12(CO-on) - v8| = 1.000e-06 ppb  OK
@@ -43,8 +43,8 @@ scenario r_lim1  [MDA8]  CO-free coalitions checked: 256
      11           -      0.1884    100%* |           -      0.0171    100%* |     100.00%
      12           -      0.0487    100%* |           -      0.0041    100%* |     100.00%
   (* for k>8 every order-k coalition must touch CO: f_CO = 1 by counting)
-  TOTAL mass share touching CO: 8.07%  (M-based, manuscript formula)
-  TOTAL W-weighted share touching CO: 4.92%  (reference)
+  TOTAL mass share touching CO: 8.46%  (M-based, manuscript formula)
+  TOTAL W-weighted share touching CO: 5.05%  (reference)
 
 ==============================================================================
 metric = d3_mean
@@ -66,8 +66,8 @@ scenario r_sat  [d3_mean]  CO-free coalitions checked: 256
      11           -      0.0022    100%* |           -      0.0002    100%* |     100.00%
      12           -      0.0001    100%* |           -      0.0000    100%* |     100.00%
   (* for k>8 every order-k coalition must touch CO: f_CO = 1 by counting)
-  TOTAL mass share touching CO: 3.93%  (M-based, manuscript formula)
-  TOTAL W-weighted share touching CO: 2.19%  (reference)
+  TOTAL mass share touching CO: 4.05%  (M-based, manuscript formula)
+  TOTAL W-weighted share touching CO: 2.23%  (reference)
 
 scenario r_lim1  [d3_mean]  CO-free coalitions checked: 256
   sub-lattice gate: max|v12(CO-on) - v8| = 1.000e-06 ppb  OK
@@ -85,5 +85,5 @@ scenario r_lim1  [d3_mean]  CO-free coalitions checked: 256
      11           -      0.0026    100%* |           -      0.0002    100%* |     100.00%
      12           -      0.0003    100%* |           -      0.0000    100%* |     100.00%
   (* for k>8 every order-k coalition must touch CO: f_CO = 1 by counting)
-  TOTAL mass share touching CO: 6.85%  (M-based, manuscript formula)
-  TOTAL W-weighted share touching CO: 3.89%  (reference)
+  TOTAL mass share touching CO: 7.08%  (M-based, manuscript formula)
+  TOTAL W-weighted share touching CO: 3.96%  (reference)

@@ -90,7 +90,8 @@ for pi, (label, title) in enumerate(PANELS):
         ax.plot(qs, trunc_curve(m), color=c, lw=lw, marker="o", ms=2.2,
                 label=name)
     ax.set_yscale("log")
-    ax.set_title(title, fontsize=8)
+    plab = chr(ord("a") + pi)
+    ax.set_title("(%s) %s" % (plab, title), fontsize=8, loc="left")
     ax.grid(alpha=0.35, lw=0.4)
     ax.tick_params(labelsize=6.5)
     if pi % 2 == 0:

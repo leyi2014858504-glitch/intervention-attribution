@@ -113,15 +113,15 @@ fig, axes = plt.subplots(1, 3, figsize=(9.4, 3.2),
 ax = axes[0]
 x = np.arange(len(classes))
 bw = 0.34
-b1 = ax.bar(x - bw / 2, r1, width=bw, color="#2471a3", label=r"$T_1$ (all: %.2f%%)" % all1)
-b2 = ax.bar(x + bw / 2, r2, width=bw, color="#e67e22", label=r"$T_2$ (all: %.2f%%)" % all2)
+b1 = ax.bar(x - bw / 2, r1, width=bw, color="#2471a3", label=r"$T_1$ (all: %.2f %%)" % all1)
+b2 = ax.bar(x + bw / 2, r2, width=bw, color="#e67e22", label=r"$T_2$ (all: %.2f %%)" % all2)
 ax.axhline(all1, color="#2471a3", ls="--", lw=0.8, alpha=0.8)
 ax.axhline(all2, color="#e67e22", ls=":", lw=0.9, alpha=0.9)
 for bars in (b1, b2):
     for bar in bars:
         h = bar.get_height()
-        ax.text(bar.get_x() + bar.get_width() / 2, h + 0.9, f"{h:.1f}%",
-                ha="center", va="bottom", fontsize=6.4)
+        ax.text(bar.get_x() + bar.get_width() / 2, h + 0.9, f"{h:.1f} %",
+                ha="center", va="bottom", fontsize=6.2)
 ax.set_xticks(x)
 ax.set_xticklabels([c[0] for c in classes], fontsize=6.5)
 ax.set_ylim(0, 45)

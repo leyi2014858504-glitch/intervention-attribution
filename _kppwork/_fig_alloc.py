@@ -17,7 +17,7 @@ FIG = os.path.join(D, "figs")
 GAMES = ("r_sat", "r_lim1", "dallas_2016w", "deerpark_2017s")
 TITLE = {"r_sat": "r_sat", "r_lim1": "r_lim1",
          "dallas_2016w": "Dallas", "deerpark_2017s": "Deer Park"}
-WIN = ("0-3", "3-6", "6-9", "9-12", "12-15", "15-18", "18-21", "21-24")
+WIN = ("0–3", "3–6", "6–9", "9–12", "12–15", "15–18", "18–21", "21–24")
 
 rows = {}
 with open(os.path.join(D, "results_three_kernels_players.csv"), newline="") as fh:
@@ -30,7 +30,7 @@ with open(os.path.join(D, "results_three_kernels_players.csv"), newline="") as f
              float(r["owen_species_ppb"])))
 
 fig, axes = plt.subplots(2, 2, figsize=(6.6, 5.0))
-for ax, g in zip(axes.ravel(), GAMES):
+for pi, (ax, g) in enumerate(zip(axes.ravel(), GAMES)):
     data = sorted(rows[g])
     x = np.arange(16)
     phi = np.array([d[1] for d in data])
@@ -52,8 +52,8 @@ for ax, g in zip(axes.ravel(), GAMES):
     ax.text(3.5, -lim * 0.96, "NO$_x$ windows", ha="center", fontsize=7.5)
     ax.text(11.5, -lim * 0.96, "VOC windows", ha="center", fontsize=7.5)
     joint = phi.sum()
-    ax.set_title("%s   joint effect %+.2f ppb" % (TITLE[g], joint),
-                 loc="left", fontsize=8.5)
+    ax.set_title("(%s) %s   joint effect %+.2f ppb" % (chr(ord("a") + pi), TITLE[g], joint),
+                 loc="left", fontsize=8.3)
     ax.tick_params(axis="y", labelsize=6.5)
     ax.tick_params(axis="x", length=2)
 
