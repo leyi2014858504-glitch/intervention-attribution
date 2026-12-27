@@ -129,7 +129,7 @@ with open(os.path.join(D, "results_optimal_plan.csv"), "w", newline="") as fh:
                      r[8], r[9], label_set(r[3])])
 
 # ---------------- figure: 2 budgets x 4 games, 2x8 window grid
-fig, axes = plt.subplots(2, 4, figsize=(8.4, 4.4))
+fig, axes = plt.subplots(2, 4, figsize=(8.8, 5.0))
 for j, g in enumerate(GAMES):
     for i, (rn_max, rv_max) in enumerate(BUDGETS):
         ax = axes[i, j]
@@ -145,20 +145,20 @@ for j, g in enumerate(GAMES):
         ax.set_xlim(0, 8)
         ax.set_ylim(0, 2)
         ax.set_yticks([0.5, 1.5])
-        ax.set_yticklabels(["VOC", "NO$_x$"], fontsize=6.5)
+        ax.set_yticklabels(["VOC", "NO$_x$"], fontsize=8.4)
         ax.set_xticks(np.arange(8) + 0.5)
-        ax.set_xticklabels(WIN, fontsize=5.6, rotation=55, ha="right")
+        ax.set_xticklabels(WIN, fontsize=7.4, rotation=55, ha="right")
         plab = chr(ord("a") + i * 4 + j)
-        ax.set_title("(%s) %s  NO$_x\\leq$%.0f %%, VOC$\\leq$%.0f %%\n"
+        ax.set_title("(%s) %s\nNO$_x\\leq$%.0f %%, VOC$\\leq$%.0f %%\n"
                      "$\\Delta$MDA8 %+.2f ppb"
                      % (plab, TITLE[g], 100 * rn_max, 100 * rv_max, rec[7]),
-                     fontsize=6.6, loc="left")
+                     fontsize=8.2, loc="left")
         ax.tick_params(length=0)
 fig.legend(handles=[Patch(facecolor="#c44e52", label="switched off"),
                     Patch(facecolor="#e8e8e8", label="left on")],
-           loc="lower center", ncol=2, fontsize=7, frameon=False,
+           loc="lower center", ncol=2, fontsize=9.0, frameon=False,
            bbox_to_anchor=(0.5, -0.01))
-fig.tight_layout(rect=(0, 0.05, 1, 1))
+fig.tight_layout(rect=(0, 0.055, 1, 1))
 for ext in ("png", "pdf"):
     fig.savefig(os.path.join(FIG, "fig_optimal." + ext), dpi=400, bbox_inches="tight")
 print("wrote results_optimal_plan.txt/.csv and figs/fig_optimal.png/.pdf")

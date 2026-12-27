@@ -26,9 +26,9 @@ if os.path.isdir(os.path.join(ROOT, "ems_submission")):
 DELTA = 0.05
 
 plt.rcParams.update({
-    "font.size": 8, "axes.spines.top": False, "axes.spines.right": False,
-    "axes.labelsize": 8, "axes.titlesize": 8.4, "xtick.labelsize": 7,
-    "ytick.labelsize": 7, "legend.fontsize": 7.0,
+    "font.size": 9.5, "axes.spines.top": False, "axes.spines.right": False,
+    "axes.labelsize": 9.5, "axes.titlesize": 10.0, "xtick.labelsize": 8.5,
+    "ytick.labelsize": 8.5, "legend.fontsize": 8.2,
     "legend.frameon": False, "pdf.fonttype": 42, "savefig.dpi": 400,
 })
 
@@ -106,28 +106,29 @@ for nx in range(9):
 
 vmax = max(np.nanmax(G1), np.nanmax(G2))
 
-fig, axes = plt.subplots(1, 3, figsize=(9.4, 3.2),
-                         gridspec_kw={"width_ratios": [1.18, 1.0, 1.08]})
+fig, axes = plt.subplots(1, 3, figsize=(8.8, 3.5),
+                         gridspec_kw={"width_ratios": [1.22, 1.0, 1.08]})
 
 # (a) Sign-error stratification
 ax = axes[0]
 x = np.arange(len(classes))
-bw = 0.34
+bw = 0.35
 b1 = ax.bar(x - bw / 2, r1, width=bw, color="#2471a3", label=r"$T_1$ (all: %.2f %%)" % all1)
 b2 = ax.bar(x + bw / 2, r2, width=bw, color="#e67e22", label=r"$T_2$ (all: %.2f %%)" % all2)
-ax.axhline(all1, color="#2471a3", ls="--", lw=0.8, alpha=0.8)
-ax.axhline(all2, color="#e67e22", ls=":", lw=0.9, alpha=0.9)
-for bars in (b1, b2):
+ax.axhline(all1, color="#2471a3", ls="--", lw=0.9, alpha=0.8)
+ax.axhline(all2, color="#e67e22", ls=":", lw=1.0, alpha=0.9)
+for bi, bars in enumerate((b1, b2)):
+    dx = -0.04 if bi == 0 else 0.04
     for bar in bars:
         h = bar.get_height()
-        ax.text(bar.get_x() + bar.get_width() / 2, h + 0.9, f"{h:.1f} %",
-                ha="center", va="bottom", fontsize=6.2)
+        ax.text(bar.get_x() + bar.get_width() / 2 + dx, h + 0.9, f"{h:.1f} %",
+                ha="center", va="bottom", fontsize=7.2)
 ax.set_xticks(x)
-ax.set_xticklabels([c[0] for c in classes], fontsize=6.5)
-ax.set_ylim(0, 45)
+ax.set_xticklabels([c[0] for c in classes], fontsize=7.5)
+ax.set_ylim(0, 54)
 ax.set_ylabel("Sign-error rate (%)")
 ax.set_title("(a) Sign-error stratification", loc="left")
-ax.legend(loc="upper right", fontsize=6.7)
+ax.legend(loc="upper right", fontsize=8.0)
 ax.grid(axis="y", alpha=0.3, lw=0.4)
 
 # (b) & (c) Composition heatmaps
@@ -151,11 +152,11 @@ for pi, (grid, title) in enumerate([(G1, "(b) $T_1$ median error"), (G2, "(c) $T
             if nx in (0, 2, 4, 6, 8) and nv in (0, 2, 4, 6, 8):
                 col = "black" if val > 0.58 * vmax else "white"
                 ax.text(nv, nx, f"{val:.0f}", ha="center", va="center",
-                        fontsize=5.8, color=col)
+                        fontsize=7.8, color=col)
     if pi == 1:
         cbar = fig.colorbar(im, ax=ax, fraction=0.048, pad=0.04)
-        cbar.set_label(r"Median $|\hat{v}-v|/\max|v|$ (%)", fontsize=7.0)
-        cbar.ax.tick_params(labelsize=6.5)
+        cbar.set_label(r"Median $|\hat{v}-v|/\max|v|$ (%)", fontsize=8.8)
+        cbar.ax.tick_params(labelsize=8.2)
 
 fig.tight_layout()
 for d in OUT_DIRS:

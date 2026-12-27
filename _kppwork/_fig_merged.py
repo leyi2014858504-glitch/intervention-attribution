@@ -143,9 +143,9 @@ def fig_spectrum():
     fig, axes = plt.subplots(1, 2, figsize=(6.6, 3.2), sharey=True)
     panels = (
         ("r_sat", "dallas_2016w", "Dallas 2016 winter",
-         "(a) Low-VOC/$\\mathrm{NO}_x$ pair"),
+         "(a) r_sat and Dallas"),
         ("r_lim1", "deerpark_2017s", "Deer Park 2017 summer",
-         "(b) High-VOC/$\\mathrm{NO}_x$ pair"),
+         "(b) r_lim1 and Deer Park"),
     )
     grad = {8: "#b8c4cc", 12: "#7f8c8d", 16: "#3d4a52"}
     cityc = {"r_sat": "#c0392b", "r_lim1": "#2471a3"}
@@ -169,9 +169,10 @@ def fig_spectrum():
         ax.tick_params(axis="x", labelsize=6.2)
         ax.set_title(title, loc="left")
         pk = int(np.nanargmax(y)) + 1
-        ax.annotate("x%.1f at k=%d" % (y[pk - 1], pk),
+        off_y = -24 if syn == "r_sat" else 24
+        ax.annotate("$\\times$%.1f at $k=%d$" % (y[pk - 1], pk),
                     (pk, y[pk - 1]), textcoords="offset points",
-                    xytext=(-22, 26), fontsize=6.5, color=cityc[syn])
+                    xytext=(-24, off_y), fontsize=7.0, color=cityc[syn])
     axes[0].set_ylabel("$M(k)\\,/\\,M(1)$  (MDA8)")
     fig.tight_layout(rect=[0, 0.23, 1, 1])
     fig.legend(handles=handles, loc="lower center", ncol=2, fontsize=6.8,
@@ -209,9 +210,9 @@ def fig_windows():
         for row, sec in enumerate(("NOx", "VOC")):
             ax = axes[row][col]
             ax.bar(x - w / 2, eff[sat][sec], width=w, color="#c0392b",
-                   label="r_sat / Dallas (low VOC/$\\mathrm{NO}_x$)")
+                   label="r_sat / Dallas")
             ax.bar(x + w / 2, eff[lim][sec], width=w, color="#2471a3",
-                   label="r_lim1 / Deer Park (high VOC/$\\mathrm{NO}_x$)")
+                   label="r_lim1 / Deer Park")
             ax.axhline(0, color="#555", lw=0.8)
             ax.grid(axis="y", lw=0.4, alpha=0.4)
             ax.set_xticks(x)

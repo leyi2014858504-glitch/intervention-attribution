@@ -47,10 +47,10 @@ for pi, (ax, g) in enumerate(zip(axes.ravel(), GAMES)):
     ax.axvline(7.5, color="0.75", lw=0.8, ls="--", zorder=1)
     ax.set_xticks(x)
     ax.set_xticklabels(WIN * 2, fontsize=6.3, rotation=55, ha="right")
-    lim = max(np.abs(phi).max(), np.abs(psi_t).max(), np.abs(psi_s).max()) * 1.18
+    lim = max(np.abs(phi).max(), np.abs(psi_t).max(), np.abs(psi_s).max()) * 1.28
     ax.set_ylim(-lim, lim)
-    ax.text(3.5, -lim * 0.96, "NO$_x$ windows", ha="center", fontsize=7.5)
-    ax.text(11.5, -lim * 0.96, "VOC windows", ha="center", fontsize=7.5)
+    ax.text(3.5, lim * 0.93, "NO$_x$ windows", ha="center", va="top", fontsize=7.8)
+    ax.text(11.5, lim * 0.93, "VOC windows", ha="center", va="top", fontsize=7.8)
     joint = phi.sum()
     ax.set_title("(%s) %s   joint effect %+.2f ppb" % (chr(ord("a") + pi), TITLE[g], joint),
                  loc="left", fontsize=8.3)
