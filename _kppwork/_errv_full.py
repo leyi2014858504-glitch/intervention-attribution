@@ -15,12 +15,8 @@ import platform
 
 import numpy as np
 
-if platform.system() == "Windows":
-    W = r"D:\atmos\_kppwork"
-    ROOT = r"D:\atmos"
-else:
-    W = "/mnt/d/atmos/_kppwork"
-    ROOT = "/mnt/d/atmos"
+W = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.environ.get("ATMOS_DIR", os.path.dirname(W))
 
 N = 16
 GAMES = ("r_sat", "r_lim1", "dallas_2016w", "deerpark_2017s")
@@ -49,10 +45,10 @@ def zeta(f):
 
 def read_vals(game, col):
     v = np.zeros(1 << N)
-    if game in ("r_sat", "r_lim1"):
-        files = [os.path.join(W, "n16_vh_%s_m8.csv" % game)]
-    else:
-        files = [os.path.join(W, "n16_vh_%s_m8_%d.csv" % (game, j)) for j in range(1, 13)]
+    merged = os.path.join(W, "n16_vh_%s_m8.csv" % game)
+    files = [merged] if os.path.exists(merged) else [
+        os.path.join(W, "n16_vh_%s_m8_%d.csv" % (game, j)) for j in range(1, 13)
+    ]
     for p in files:
         if not os.path.exists(p):
             continue

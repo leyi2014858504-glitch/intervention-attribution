@@ -5,7 +5,7 @@ import os
 
 import numpy as np
 
-H = r"D:\atmos\_kppwork"
+H = os.path.dirname(os.path.abspath(__file__))
 PAIRS = (
     ("r_sat", "results_r_sat_n16*"),
     ("r_lim1", "results_r_lim1_n16*"),
@@ -16,11 +16,16 @@ PAIRS = (
 
 def load(tag, col):
     v = {}
-    for f in sorted(glob.glob(os.path.join(H, "n16_vh_%s_m8_*.csv" % tag))):
-        for row in csv.DictReader(open(f)):
-            val = row.get(col, "")
-            if val not in ("", "NaN"):
-                v[int(row["name"][1:])] = float(val)
+    merged = os.path.join(H, "n16_vh_%s_m8.csv" % tag)
+    files = [merged] if os.path.exists(merged) else sorted(
+        glob.glob(os.path.join(H, "n16_vh_%s_m8_*.csv" % tag))
+    )
+    for f in files:
+        with open(f) as fh:
+            for row in csv.DictReader(fh):
+                val = row.get(col, "")
+                if val not in ("", "NaN"):
+                    v[int(row["name"][1:])] = float(val)
     return v
 
 

@@ -5,12 +5,15 @@ all-on state at DT=150 s with the production build (kpp7) and recomputes the
 hourly MDA8 exactly as the tables do (hourly means h=40..71, then 8-h rolling
 windows ending 48..71).
 """
+import csv
 import os
 import sys
-import numpy as np
 
-sys.path.insert(0, r"D:\atmos\_kppwork")
-os.environ["ATMOS_DIR"] = r"D:\atmos"
+W = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.environ.get("ATMOS_DIR", os.path.dirname(W))
+if W not in sys.path:
+    sys.path.insert(0, W)
+os.environ.setdefault("ATMOS_DIR", ROOT)
 import kpp_box                                      # noqa: E402
 from _gen16_city import build_base                  # noqa: E402
 
@@ -37,8 +40,8 @@ def hourly_mda8(traj):
 L = []
 for lab in ("dallas_2016w", "deerpark_2017s"):
     base, _ = build_base(lab)
-    z = np.load(r"D:\atmos\_kppwork\aw_h_%s.npz" % lab)
-    ref = float(z["mda8_h"][0])
+    with open(os.path.join(W, "n16_vh_%s_m8.csv" % lab)) as fh:
+        ref = float(next(r["v_mda8"] for r in csv.DictReader(fh) if r["name"] == "m00000"))
     print("=" * 60)
     print("%-14s production (300 s) all-on hourly MDA8 = %.4f" % (lab, ref))
     L.append("%-14s production (300 s) all-on hourly MDA8 = %.4f" % (lab, ref))
@@ -51,7 +54,7 @@ for lab in ("dallas_2016w", "deerpark_2017s"):
         L.append("   DT=%4d s  MDA8 %.4f  dMDA8 %+.4f ppb (%+.3f%%)"
                  % (dt, val, val - ref, 100 * (val - ref) / ref))
 
-with open(r"D:\atmos\results_dt_check.txt", "w") as fh:
+with open(os.path.join(ROOT, "results_dt_check.txt"), "w") as fh:
     fh.write("Outer-step check of the all-on hourly MDA8 (production build kpp7,\n"
              "hourly means h=40..71 then 8-h rolling windows ending 48..71).\n\n")
     fh.write("\n".join(L) + "\n")

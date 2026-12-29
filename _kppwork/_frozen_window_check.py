@@ -8,8 +8,11 @@ import os
 import sys
 import numpy as np
 
-sys.path.insert(0, r"D:\atmos\_kppwork")
-os.environ["ATMOS_DIR"] = r"D:\atmos"
+W = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.environ.get("ATMOS_DIR", os.path.dirname(W))
+if W not in sys.path:
+    sys.path.insert(0, W)
+os.environ.setdefault("ATMOS_DIR", ROOT)
 import kpp_box                                      # noqa: E402
 from _gen16_city import build_base                  # noqa: E402
 
@@ -82,7 +85,7 @@ for lab in ("dallas_2016w", "deerpark_2017s"):
     L.append("  -> %d/16 players switch at +/-%.0f%%; worst |frozen/max-1| = %.4f\n"
              % (nsw, 100 * DELTA, worst))
 
-with open(r"D:\atmos\results_frozen_window_check.txt", "w") as fh:
+with open(os.path.join(ROOT, "results_frozen_window_check.txt"), "w") as fh:
     fh.write("Frozen-window (DDM-style) derivative vs the derivative of the max,\n"
              "central difference delta = 0.05, production build kpp7, hourly MDA8.\n\n")
     fh.write("\n".join(L) + "\n")

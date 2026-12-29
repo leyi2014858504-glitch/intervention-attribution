@@ -20,6 +20,8 @@ cb05.nml
 *.traj
 *.state
 *.dat
+!_kppwork/g3/cb05_t0.dat
+!_kppwork/g3/cb05_tend.dat
 
 # ------------------------------------------------- coalitions: generated bulk
 # 19.5k namelists written by gen_scen_sweep.py / gen_co_sweep.py /

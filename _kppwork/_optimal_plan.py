@@ -46,10 +46,12 @@ SHARE = SHARE / SHARE.sum()
 
 
 def load(tag):
-    suf = ""
     v = np.full(1 << N, np.nan)
-    for k in range(1, 13):
-        p = os.path.join(D, "_kppwork", "n16_vh_%s_m8%s_%d.csv" % (tag, suf, k))
+    merged = os.path.join(D, "_kppwork", "n16_vh_%s_m8.csv" % tag)
+    files = [merged] if os.path.exists(merged) else [
+        os.path.join(D, "_kppwork", "n16_vh_%s_m8_%d.csv" % (tag, k)) for k in range(1, 13)
+    ]
+    for p in files:
         with open(p) as fh:
             for row in csv.DictReader(fh):
                 val = row.get("v_mda8", "")

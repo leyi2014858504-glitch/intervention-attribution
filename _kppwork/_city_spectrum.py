@@ -12,13 +12,8 @@ import csv
 import os
 import numpy as np
 
-import platform
-if platform.system() == "Windows":
-    W = r"D:\atmos\_kppwork"
-    ROOT = r"D:\atmos"
-else:
-    W = "/mnt/d/atmos/_kppwork"
-    ROOT = "/mnt/d/atmos"
+W = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.environ.get("ATMOS_DIR", os.path.dirname(W))
 LABELS = ["dallas_2016w", "deerpark_2017s"]
 
 
@@ -45,8 +40,11 @@ def mass_by_order(m, n):
 def read_n16(label, col):
     """Exact 2**16 table of the city slice (hourly campaign, 8 x 3 h windows)."""
     v = np.zeros(65536)
-    for K in range(1, 13):
-        p = os.path.join(W, "n16_vh_%s_m8_%d.csv" % (label, K))
+    merged = os.path.join(W, "n16_vh_%s_m8.csv" % label)
+    files = [merged] if os.path.exists(merged) else [
+        os.path.join(W, "n16_vh_%s_m8_%d.csv" % (label, K)) for K in range(1, 13)
+    ]
+    for p in files:
         if not os.path.exists(p):
             continue
         with open(p) as fh:

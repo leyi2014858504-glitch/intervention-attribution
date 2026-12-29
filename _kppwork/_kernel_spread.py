@@ -14,8 +14,8 @@ from math import comb, factorial
 
 import numpy as np
 
-D = os.environ.get("ATMOS_DIR", "/mnt/d/atmos")
-W = os.path.join(D, "_kppwork")
+W = os.path.dirname(os.path.abspath(__file__))
+D = os.environ.get("ATMOS_DIR", os.path.dirname(W))
 N = 16
 IDX = np.arange(1 << N)
 GAMES = ("r_sat", "r_lim1", "dallas_2016w", "deerpark_2017s")
@@ -31,10 +31,15 @@ PARTS = {
 
 
 def load(tag):
-    pat = ("n16_vh_%s_m8_*.csv" % tag) if tag in ("r_sat", "r_lim1") \
-        else ("n16_vh_%s_m8_[0-9]*.csv" % tag)
     v = np.full(1 << N, np.nan)
-    for p in sorted(glob.glob(os.path.join(W, pat))):
+    merged = os.path.join(W, "n16_vh_%s_m8.csv" % tag)
+    if os.path.exists(merged):
+        files = [merged]
+    else:
+        pat = ("n16_vh_%s_m8_*.csv" % tag) if tag in ("r_sat", "r_lim1") \
+            else ("n16_vh_%s_m8_[0-9]*.csv" % tag)
+        files = sorted(glob.glob(os.path.join(W, pat)))
+    for p in files:
         with open(p) as fh:
             for row in csv.DictReader(fh):
                 val = row.get("v_mda8", "")

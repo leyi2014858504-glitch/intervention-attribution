@@ -38,8 +38,11 @@ def load_frac():
 
 def load_truth():
     raw = {}
-    for K in range(1, 13):
-        p = os.path.join(HERE, "n16_vh_%s_m8_%d.csv" % (LABEL, K))
+    merged = os.path.join(HERE, "n16_vh_%s_m8.csv" % LABEL)
+    files = [merged] if os.path.exists(merged) else [
+        os.path.join(HERE, "n16_vh_%s_m8_%d.csv" % (LABEL, K)) for K in range(1, 13)
+    ]
+    for p in files:
         with open(p) as fh:
             for row in csv.DictReader(fh):
                 if row["v_mda8"] in ("", "NaN"):

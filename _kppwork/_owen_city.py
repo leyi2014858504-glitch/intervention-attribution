@@ -24,12 +24,8 @@ from math import comb, factorial
 
 import numpy as np
 
-if platform.system() == "Windows":
-    W = r"D:\atmos\_kppwork"
-    ROOT = r"D:\atmos"
-else:
-    W = "/mnt/d/atmos/_kppwork"
-    ROOT = "/mnt/d/atmos"
+W = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.environ.get("ATMOS_DIR", os.path.dirname(W))
 
 N = 16
 GAMES = {
@@ -143,24 +139,19 @@ def shapley(m):
 
 
 def read_vals(label, col):
-    if label in ("dallas_2016w", "deerpark_2017s"):
-        v = np.zeros(65536)
-        for K in range(1, 13):
-            p = os.path.join(W, "n16_vh_%s_m8_%d.csv" % (label, K))
-            if not os.path.exists(p):
-                continue
-            with open(p) as fh:
-                for row in csv.DictReader(fh):
-                    val = row.get(col, "")
-                    if val not in ("", "NaN"):
-                        v[int(row["name"][1:])] = float(val)
-        return v
     v = np.zeros(65536)
-    with open(os.path.join(W, "n16_vh_%s_m8.csv" % label)) as fh:
-        for row in csv.DictReader(fh):
-            val = row.get(col, "")
-            if val not in ("", "NaN"):
-                v[int(row["name"][1:])] = float(val)
+    merged = os.path.join(W, "n16_vh_%s_m8.csv" % label)
+    files = [merged] if os.path.exists(merged) else [
+        os.path.join(W, "n16_vh_%s_m8_%d.csv" % (label, K)) for K in range(1, 13)
+    ]
+    for p in files:
+        if not os.path.exists(p):
+            continue
+        with open(p) as fh:
+            for row in csv.DictReader(fh):
+                val = row.get(col, "")
+                if val not in ("", "NaN"):
+                    v[int(row["name"][1:])] = float(val)
     return v
 
 

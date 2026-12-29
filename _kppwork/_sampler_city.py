@@ -39,11 +39,16 @@ BUDGETS = (64, 128, 256, 512, 1024, 2048, 4096, 8192)
 
 def load_table(label, col):
     v = np.full(1 << 16, np.nan)
-    for f in sorted(glob.glob(os.path.join(HERE, "n16_vh_%s_m8_*.csv" % label))):
-        for row in csv.DictReader(open(f)):
-            if row[col] in ("", "NaN"):
-                continue
-            v[int(row["name"][1:])] = float(row[col])
+    merged = os.path.join(HERE, "n16_vh_%s_m8.csv" % label)
+    files = [merged] if os.path.exists(merged) else sorted(
+        glob.glob(os.path.join(HERE, "n16_vh_%s_m8_*.csv" % label))
+    )
+    for f in files:
+        with open(f) as fh:
+            for row in csv.DictReader(fh):
+                if row[col] in ("", "NaN"):
+                    continue
+                v[int(row["name"][1:])] = float(row[col])
     if np.isnan(v).any():
         raise RuntimeError("%s incomplete for %s" % (label, col))
     return v

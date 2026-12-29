@@ -2,30 +2,30 @@ Nocturnal-sink test: comparison = published anchor
 anchor = results_fit_<label>_night2.txt (re-optimised with the pinned sink)
 
 ========================================================================
-dallas_2016w   all-on MDA8 26.7791 -> 26.2019  (-0.5772 ppb)
+dallas_2016w   all-on MDA8 26.7776 -> 26.1579  (-0.6198 ppb)
   window     published   proxy     delta
-  0-3        -0.158     0.172    +0.330
-  3-6        -0.169     0.249    +0.418
-  6-9        -0.091     1.166    +1.257
-  9-12       -0.408     0.026    +0.434
-  12-15      -3.850    -2.897    +0.953
-  15-18       1.298     0.653    -0.645
-  18-21       0.505     0.380    -0.125
-  21-24      -0.155     0.148    +0.303
-  NOx windows raising MDA8: 2/8 (published 6/8 Dallas, 0/8 Deer Park)
-  max |finite effect shift| = 1.257 ppb
+  0-3        -0.200     0.105    +0.305
+  3-6        -0.217     0.146    +0.363
+  6-9        -0.130     1.200    +1.330
+  9-12       -0.444    -0.079    +0.364
+  12-15      -3.849    -2.984    +0.865
+  15-18       1.214     0.695    -0.519
+  18-21       0.453     0.361    -0.092
+  21-24      -0.196     0.092    +0.288
+  NOx windows raising MDA8: 6/8 (published 2/8 Dallas, 0/8 Deer Park)
+  max |finite effect shift| = 1.330 ppb
 
 ========================================================================
-deerpark_2017s   all-on MDA8 30.3888 -> 32.7807  (+2.3919 ppb)
+deerpark_2017s   all-on MDA8 30.3736 -> 32.7119  (+2.3384 ppb)
   window     published   proxy     delta
-  0-3        -0.644    -0.342    +0.302
-  3-6        -0.990    -0.541    +0.449
-  6-9        -2.607    -2.108    +0.499
-  9-12       -1.046    -1.176    -0.130
-  12-15      -0.912    -0.928    -0.016
-  15-18      -0.584    -0.318    +0.266
-  18-21      -0.948    -0.476    +0.472
-  21-24      -0.420    -0.264    +0.156
-  NOx windows raising MDA8: 0/8 (published 6/8 Dallas, 0/8 Deer Park)
-  max |finite effect shift| = 0.499 ppb
+  0-3        -0.630    -0.375    +0.255
+  3-6        -0.975    -0.600    +0.375
+  6-9        -2.623    -2.049    +0.574
+  9-12       -1.055    -1.158    -0.103
+  12-15      -0.946    -0.875    +0.072
+  15-18      -0.576    -0.317    +0.259
+  18-21      -0.933    -0.520    +0.413
+  21-24      -0.411    -0.288    +0.124
+  NOx windows raising MDA8: 0/8 (published 2/8 Dallas, 0/8 Deer Park)
+  max |finite effect shift| = 0.574 ppb
 

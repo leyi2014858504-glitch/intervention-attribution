@@ -13,14 +13,17 @@ here is an UPPER bound (re-optimisation would absorb part of it).
 Usage: python3 _night_sink_proxy.py
 Writes results_night_sink_proxy.txt
 """
+import csv
 import os
 import sys
 
-sys.path.insert(0, "/mnt/d/atmos/_kppwork")
+W = os.path.dirname(os.path.abspath(__file__))
+D = os.environ.get("ATMOS_DIR", os.path.dirname(W))
+if W not in sys.path:
+    sys.path.insert(0, W)
 import kpp_box  # noqa: E402
 from _gen16_city import build_base  # noqa: E402
 
-D = "/mnt/d/atmos"
 LABELS = ("dallas_2016w", "deerpark_2017s")
 NW = 8
 FIT_SUF = os.environ.get("FIT_SUF", "")     # e.g. "_night2" (pinned-sink refit)
@@ -61,33 +64,33 @@ def run(cfg, tag):
 
 
 def metrics(traj):
-    tt = [r[0] for r in traj]
-    o3 = [r[1] for r in traj]
-    dt = tt[1] - tt[0]
-    w = max(1, int(round(8.0 / dt)))
-    best = float("-inf")
-    for i in range(w - 1, len(o3)):
-        if tt[i] < 48.0:
-            continue
-        a = sum(o3[i - w + 1:i + 1]) / w
-        if a > best:
-            best = a
-    sel = [i for i in range(len(tt)) if tt[i] >= 48.0]
-    return best, sum(o3[i] for i in sel) / len(sel)
+    """Hourly MDA8 (h40..71 hourly means -> 24 rolling 8-h windows ending h48..71)
+    and day-3 hourly mean (h48..71), matching the production n16_vh_* tables."""
+    hm = {}
+    for row in traj:
+        h = int(row[0])
+        if 40 <= h <= 71:
+            hm.setdefault(h, []).append(row[1])
+    hm = {h: sum(v) / len(v) for h, v in hm.items()}
+    mda8 = max(sum(hm[e - 7 + j] for j in range(8)) / 8.0 for e in range(48, 72))
+    d3 = sum(hm[h] for h in range(48, 72)) / 24.0
+    return mda8, d3
 
 
 def published(label):
-    path = os.path.join(D, "results_%s_lvg.txt" % label.split("_")[0])
-    mda8, rows = None, {}
-    with open(path) as fh:
-        for line in fh:
-            if "base v48" in line and "mda8" in line:
-                mda8 = float(line.split("mda8 =")[1].split()[0])
-                continue
-            p = line.split()
-            if len(p) >= 6 and p[0] == "NOXW":
-                rows[p[1]] = float(p[3])
-    return mda8, rows
+    """Baseline hourly MDA8 and 8 NOx single-window effects from the production table."""
+    merged = os.path.join(W, "n16_vh_%s_m8.csv" % label)
+    vals = {}
+    want = {0} | {1 << i for i in range(NW)}
+    with open(merged) as fh:
+        for row in csv.DictReader(fh):
+            m = int(row["name"][1:])
+            if m in want:
+                vals[m] = float(row["v_mda8"])
+    base = vals[0]
+    wins = ("0-3", "3-6", "6-9", "9-12", "12-15", "15-18", "18-21", "21-24")
+    rows = {wins[i]: vals[1 << i] - base for i in range(NW)}
+    return base, rows
 
 
 L = []
@@ -126,10 +129,10 @@ for label in LABELS:
         mi8, _ = metrics(mi["traj"])
         d = mi8 - mda8
         ref = refrows[wl]
-        pos += 1 if ref > 0 else 0
+        pos += 1 if d > 0 else 0
         maxd = max(maxd, abs(d - ref))
         add("  %-6s %10.3f %9.3f %+9.3f" % (wl, ref, d, d - ref))
-    add("  NOx windows raising MDA8: %d/8 (published 6/8 Dallas, 0/8 Deer Park)" % pos)
+    add("  NOx windows raising MDA8: %d/8 (published 2/8 Dallas, 0/8 Deer Park)" % pos)
     add("  max |finite effect shift| = %.3f ppb" % maxd)
     add("")
 
